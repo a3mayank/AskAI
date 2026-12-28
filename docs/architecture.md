@@ -78,7 +78,7 @@ To add an action or module, follow this pattern. Add a Prisma migration if the d
 
 ## Provider, voice, and user interface
 
-The provider interface gives the backend an async stream of normalized events. The current factory selects Codex. The CLI uses its existing login and receives an ephemeral turn with the application prompt and saved conversation history. Its CLI thread ID is distinct from the application conversation ID.
+The provider interface gives the backend an async stream of normalized events. The current factory defaults to Antigravity CLI (`agy`) and also supports Codex (`AGENT_PROVIDER=codex`). The CLI uses its existing login and receives an ephemeral turn with the application prompt and saved conversation history. Its CLI thread ID is distinct from the application conversation ID.
 
 [ContactsView.vue](../frontend/src/views/ContactsView.vue) searches records through the existing Contacts action and uses the profile and activity APIs to display the saved data. It refreshes when opened, on a manual refresh, and when an agent run finishes while the view is open.
 
@@ -86,8 +86,8 @@ The provider interface gives the backend an async stream of normalized events. T
 
 ## Design scope and limits
 
-- The CRM uses synthetic fixtures and local SQLite. The Codex CLI supplies the live model reasoning.
-- The optimized provider preloads input schemas for up to ten candidates. Larger catalogs use action search and recent context for the shortlist, with MCP discovery available when an action is missing. Retrieval quality and workflow reliability at 500 actions are still unmeasured.
+- The CRM uses synthetic fixtures and local SQLite. Antigravity CLI (`agy`, default) or Codex CLI supplies the live model reasoning.
+- The optimized provider preloads input schemas for up to ten candidates. Larger catalogs use action search and recent context for the shortlist, with MCP discovery available when an action is missing. All 500 actions pass handler smoke tests ([actions.json](../artifacts/evaluation-results/actions.json)), and both providers have completed 100-workflow paired evaluations ([agy-benchmark-results.md](agy-benchmark-results.md), [benchmark-audit.md](benchmark-audit.md)).
 - The app is configured for a local single-workspace demo. Its conversation and contact routes have no application-level user authentication or tenant isolation.
 - Chat stores the actual action trace, including arguments and returned data. Treat the SQLite file and benchmark traces as workspace data.
 

@@ -2,7 +2,7 @@
 
 ## Live comparison
 
-The [paired Codex report](benchmark-audit.md) covers 100 cases per strategy. Both passed 84 cases. Preloading schemas reduced median completion from 20.04 to 14.07 seconds. The 29.77% reduction missed the 30% target. Complex p95 fell from 69.95 to 39.76 seconds. Direct p95 stayed above 15 seconds. Neither strategy triggered the unintended-write flag. Pricing was missing, so the report gives token counts and a worked cost estimate using explicit illustrative prices. The [Antigravity pilot](agy-benchmark-results.md) covers five cases using the default runtime.
+The [paired Antigravity report](agy-benchmark-results.md) covers 100 cases per strategy on the default `agy` runtime (96/100 baseline, 97/100 optimized; median completion dropped 20.44 s → 13.60 s, **−33.45%**, meeting the 30% target). The [paired Codex report](benchmark-audit.md) covers 100 cases per strategy (84/100 both; median completion 20.04 s → 14.07 s, −29.77%, missed the 30% target). Neither provider triggered the unintended-write flag. API-equivalent cost estimates use explicit documented rates (`gpt-6-luna` Standard tier and pilot sensitivity weights).
 
 ## Reproduce the evidence
 
