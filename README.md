@@ -4,11 +4,79 @@ Ask AI is a local CRM prototype. You describe a task in chat, Antigravity CLI (a
 
 ## Submission materials
 
+- [100-workflow Antigravity (`agy`) paired benchmark](docs/agy-benchmark-results.md) (`96/100` baseline, `97/100` optimized, **−33.45%** median completion)
+- [100-workflow Codex paired benchmark & failure audit](docs/benchmark-audit.md) (`84/100` both, −29.77% median completion)
 - [100 workflow cases and automated grading](docs/workflow-evaluation.md)
 - [Submission guide and video script](docs/submission.md)
 - [Action catalog with input and output schemas](docs/generated/catalog.json)
 - [Workflow prompts and expected actions](docs/generated/workflows.json) and [executable state assertions](evaluations/scenarios/workflows.ts)
-- [Discovery probes](docs/generated/discovery.json) and [100-workflow comparison with failure review](docs/benchmark-audit.md)
+- [Discovery probes](docs/generated/discovery.json)
+- [Demo video](artifacts/AskAI-replay.mp4)
+
+## Architecture and agent design
+
+```mermaid
+flowchart LR
+    Browser["Vue 3 chat UI"] -->|"HTTP + SSE"| API["Fastify backend"]
+    API -->|"AgentProvider.execute"| Agent["Agent wrapper (agy default / codex)"]
+    Agent -.->|"Optional candidate schema prefetch"| API
+    Agent -->|"stdio MCP"| MCP["Ask AI MCP server"]
+    MCP -->|"HTTP catalog & execute"| API
+    API -->|"Zod-validated handlers"| Registry["ActionRegistry (50 modules, 500 actions)"]
+    Registry --> Prisma["Prisma + SQLite"]
+```
+
+- **Frontend (`frontend/`):** Vue 3 + Vite chat interface with SSE progress streaming, saved conversation history, in-chat approval cards for sensitive writes, browser dictation/read-aloud, and views to inspect CRM records directly.
+- **Backend (`backend/`):** Fastify API owning the [ActionRegistry](backend/src/registry/index.ts), Zod input/output validation, confirmation gating (`ActionConfirmation`), conversation persistence, local delivery/automation workers, and SQLite state via Prisma.
+- **Agent (`agent/`):** Provider abstraction ([provider.factory.ts](agent/src/providers/provider.factory.ts)) defaulting to Antigravity CLI (`agy`) with optional Codex (`AGENT_PROVIDER=codex`). Translates CLI JSONL streams into normalized chat/tool/usage events.
+- **MCP (`mcp/`):** Thin stdio bridge exposing `list_modules`, `search_actions`, `describe_action`, and `execute_action` to the agent CLI by forwarding to Fastify.
+
+## Module catalog, schemas, and registration
+
+The registry contains **50 business modules × 10 actions = 500 executable actions** with machine-readable Zod input/output schemas exported to [catalog.json](docs/generated/catalog.json). Every action has a stable catalog ID (e.g. `M01.A04`), key (`contacts.update`), description, risk level (`read` or write/confirmation-gated), input/output schemas, and a stateful handler.
+
+To register a new module without rewriting the core agent:
+1. Add any required Prisma models and migration under `backend/src/database/`.
+2. Define 10 actions with `defineAction` (typed Zod schemas, risk category, stateful handler) following [tasks.ts](backend/src/modules/crm/tasks.ts).
+3. Register the module in [backend/src/registry/index.ts](backend/src/registry/index.ts).
+4. Add handler tests, workflow assertions, and regenerate [catalog.json](docs/generated/catalog.json) with `bun run export:catalog`.
+
+Once registered, the action is automatically searchable and executable through MCP and chat.
+
+## Tool selection, context management, and execution
+
+- **Tool selection (`optimized` vs. `baseline`):** In `baseline` mode, the model discovers actions through MCP (`list_modules` → `search_actions` → `describe_action`). In `optimized` mode (default), the agent wrapper prefetches likely candidate action schemas via `POST /actions/candidates` (up to 10 shortlisted candidates) while keeping full MCP discovery available as a fallback when an action is missing.
+- **Context management:** Each turn runs an ephemeral CLI session seeded with the system prompt, saved conversation history, and candidate schemas. Messages, tool arguments, tool results, and approvals are persisted in SQLite (`Conversation`, `ChatMessage`, `ChatExecution`, `ChatExecutionEvent`, `ActionConfirmation`).
+- **Execution & safety:** Fastify validates every action input and output with Zod, executes mutations in Prisma transactions paired with audit/activity rows, and pauses destructive or outbound actions (archive, merge, send, launch, publish) for explicit in-chat approval bound to the previewed payload.
+
+## What is real versus mocked
+
+| Real (end-to-end) | Mocked / simulated locally |
+| --- | --- |
+| Live LLM reasoning via signed-in `agy` (default) or `codex` CLI | External CRM integrations (no live HighLevel account required) |
+| Node.js/Fastify API, Zod validation, MCP stdio protocol | SMS & Email delivery (local simulator + background worker; no carrier/SMTP) |
+| Persistent SQLite database via Prisma (records, history, approvals, audit logs) | Payments, quotes, refunds, publishing, webhooks, and open/click tracking |
+| Vue 3 chat UI, SSE streaming, browser speech recognition/synthesis | Synthetic fixtures generated by `bun run db:seed` |
+
+## Latency, cost, and quality trade-offs
+
+Both providers were benchmarked on the same **100-workflow paired suite** (200 isolated SQLite trials per provider, alternating `baseline` / `optimized` order, no automatic retries). Declared targets: `direct p95 ≤ 15 s`, `complex p95 ≤ 60 s`, `100%` strict success, `0` unintended writes, `≥ 30%` median completion reduction.
+
+| Provider & strategy | Strict pass | Selection | Flagged writes | First useful p50 / p95 | Direct p50 / p95 | Complex p50 / p95 | Completion median | Tool calls | Input tokens (cached) | Output tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `agy` baseline | 96 / 100 | 100 / 100 | 0 | 14.28 s / 21.25 s | 18.83 s / 31.08 s | 38.05 s / 53.55 s | 20.44 s | 660 | 8.39M (5.66M) | 122.0K |
+| `agy` optimized | **97 / 100** | **100 / 100** | **0** | **8.71 s / 12.67 s** | **12.63 s / 21.01 s** | **27.27 s / 46.89 s** | **13.60 s (−33.45%)** | **220 (−66.7%)** | **4.54M (2.41M)** | **85.3K (−30.1%)** |
+| `codex` baseline | 84 / 100 | 96 / 100 | 0 | 15.87 s / 20.16 s | 19.74 s / 28.41 s | 41.66 s / 69.95 s | 20.04 s | 476 | 5.86M (5.44M) | 25.4K |
+| `codex` optimized | 84 / 100 | 100 / 100 | 0 | 9.84 s / 15.15 s | 13.78 s / 20.30 s | 27.52 s / 39.76 s | 14.07 s (−29.77%) | 184 (−61.3%) | 4.02M (3.60M) | 16.2K (−36.2%) |
+
+- **Trade-off summary:** Preloading candidate schemas eliminates discovery round-trips (cutting tool calls by 61–67% and input tokens by 31–46%) without losing action-selection accuracy (`100/100` on both providers). `agy` met the `≥ 30%` median reduction (**−33.45%**), `complex p95 ≤ 60 s`, and `0` unintended writes; `direct p95 ≤ 15 s` remained missed (21.01 s `agy`, 20.30 s `codex`) largely due to per-turn CLI subprocess/model overhead.
+- **Cost accounting:** Neither CLI exposes exact subscription spend, internal model call counts, hidden retries, or cache-write tokens. For Codex, [benchmark-audit.md](docs/benchmark-audit.md) reports API-equivalent estimates using OpenAI `gpt-6-luna` Standard-tier rates (`$0.10` uncached input / `$0.01` cached / `$0.50` output per 1M tokens, checked `2026-12-28`): `$0.1090` baseline (`$0.00130`/pass) vs. `$0.0866` optimized (`$0.00103`/pass). Both reports also include illustrative pilot sensitivity weights (`$1 / $0.10 / $4`).
+- **Failure review:** On `agy`, all 7/200 strict failures were rubric strictness mismatches (trailing period, UTC `.000Z` suffix, lowercase industry string, and an honest refusal missing the answer regex)—zero execution errors, timeouts, or unintended writes. On `codex`, 31 of 32 failures were similar formatting/alternate-read strictness issues plus 1 CLI timeout.
+
+## Known limitations & scaling beyond 500 actions
+
+- **Limitations:** Single-workspace local prototype with no app-level authentication or multi-tenant isolation; per-turn CLI startup limits direct-request tail latency (`direct p95 > 15 s`); CLI runtimes do not expose internal model-call counts, hidden retries, or exact invoice charges; `check:actions` invokes handlers directly in tests while separate approval tests cover confirmation cards; browser mic capture/playback depend on browser support.
+- **Scaling beyond 500 actions:** Precompute a versioned hybrid search index (lexical + embedding) over action metadata, retrieve a bounded shortlist (top-`k` schemas) with wider MCP discovery fallback on misses, keep Zod validation and confirmation enforcement strictly on the server, run evaluations in isolated databases with bounded concurrency, and track retrieval recall/misses and added round trips against independent paraphrases as the catalog grows.
 
 ## Reading guide
 
@@ -95,11 +163,11 @@ The seed command inserts missing fixtures by ID and preserves edits to existing 
 | `bun run benchmark:contacts-latency` | Live baseline and optimized comparisons on contact lookup and update |
 | `CODEX_MODEL=gpt-6-luna bun run benchmark:contacts-latency -- --optimized-only` | Live optimized runs with the specified model |
 
-The live evaluation and benchmark use the signed-in agent CLI and consume account usage. They start their own backend with synthetic fixtures. The [latest Contacts evaluation](artifacts/evaluation-results/contacts-e2e-optimized.json) passed five scenarios. The [Luna latency run](artifacts/benchmark-reports/contacts-latency-fast.json) measured 8.9 seconds for lookup and 11.5 seconds for search and update in its two samples. The [baseline comparison](artifacts/benchmark-reports/contacts-latency.json) includes the original CLI-default results and the schema-prefetch comparison.
+The live evaluation and benchmark use the signed-in agent CLI and consume account usage. They start their own backend with synthetic fixtures. See the [100-workflow Antigravity results](docs/agy-benchmark-results.md) (`96/100` baseline, `97/100` optimized, −33.45% median completion) and [100-workflow Codex comparison](docs/benchmark-audit.md) (`84/100` both, −29.77% median completion) for full paired measurements. Older pilot traces (`contacts-e2e-optimized.json`, `contacts-latency-fast.json`) remain under `artifacts/`.
 
 ## Current scope
 
-The assignment in [assignment PDF](HighLevel%20Hiring%20Assignment%20Ask%20AI%20Framework.pdf) calls for 50 modules and 500 actions. The current implementation registers **500 actions across fifty modules (Contacts, Companies, Leads, Opportunities, Pipelines, Tasks, Notes, Tags, Smart Lists, Custom Fields, Conversations, SMS, Email, Message Templates, Campaigns, Workflows, Event Triggers, Forms, Surveys, Calendars, Appointments, Availability, Booking Pages, Events, Products, Prices, Quotes, Invoices, Payments, Subscriptions, Coupons, Orders, Refunds, Tax Rules, Websites, Funnels, Landing Pages, Blogs, Media Assets, Courses, Lessons, Enrollments, Communities, Memberships, Reviews, Business Listings, Support Tickets, Users, Teams and Reports)**. See the [commerce and publishing walkthrough](docs/orders-content.md). See the [Courses through Reports walkthrough](docs/workspace.md). Chat history, execution traces, the Contacts page, dictation, and read-aloud are implemented. Contact archive and merge require an [in-chat review](docs/chat-lifecycle.md#reviewing-an-archive-or-merge). The [Companies walkthrough](docs/companies.md) covers cross-module chat and verification. Both Codex strategies passed 84 of 100 workflows. Read the [failure analysis and measurement limits](docs/benchmark-audit.md).
+The assignment in [assignment PDF](HighLevel%20Hiring%20Assignment%20Ask%20AI%20Framework.pdf) calls for 50 modules and 500 actions. The current implementation registers **500 actions across fifty modules (Contacts, Companies, Leads, Opportunities, Pipelines, Tasks, Notes, Tags, Smart Lists, Custom Fields, Conversations, SMS, Email, Message Templates, Campaigns, Workflows, Event Triggers, Forms, Surveys, Calendars, Appointments, Availability, Booking Pages, Events, Products, Prices, Quotes, Invoices, Payments, Subscriptions, Coupons, Orders, Refunds, Tax Rules, Websites, Funnels, Landing Pages, Blogs, Media Assets, Courses, Lessons, Enrollments, Communities, Memberships, Reviews, Business Listings, Support Tickets, Users, Teams and Reports)**. See the [commerce and publishing walkthrough](docs/orders-content.md). See the [Courses through Reports walkthrough](docs/workspace.md). Chat history, execution traces, the Contacts page, dictation, and read-aloud are implemented. Contact archive and merge require an [in-chat review](docs/chat-lifecycle.md#reviewing-an-archive-or-merge). The [Companies walkthrough](docs/companies.md) covers cross-module chat and verification. On the 100-workflow paired suite, `agy` passed **96/100** (baseline) and **97/100** (optimized); Codex passed **84/100** on both strategies. Read the [Antigravity report](docs/agy-benchmark-results.md) and [Codex failure analysis](docs/benchmark-audit.md).
 
 ### M03 Leads
 
