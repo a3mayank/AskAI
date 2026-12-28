@@ -50,6 +50,8 @@ const lines=[
   '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|',
 ];
 const usageRows:string[]=[];
+const lunaRates = { input: 0.10, cached: 0.01, output: 0.50 };
+const pilotRates = { input: 1, cached: 0.10, output: 4 };
 for(const strategy of ['baseline','optimized']){
   const trials=rows.filter(r=>r.strategy===strategy);
   for(const group of ['all','direct','complex','edge']){
@@ -60,10 +62,11 @@ for(const strategy of ['baseline','optimized']){
   }
   const usage=trials.flatMap(r=>r.turns.flatMap(t=>t.events.filter(e=>e.type==='usage')));
   const totals=usage.reduce((sum,e)=>({inputTokens:sum.inputTokens+e.inputTokens,cachedInputTokens:sum.cachedInputTokens+e.cachedInputTokens,outputTokens:sum.outputTokens+e.outputTokens}),{inputTokens:0,cachedInputTokens:0,outputTokens:0});
-  const cost=estimateCost(totals,{input:1,cached:0.10,output:4})!;
+  const lunaCost=estimateCost(totals,lunaRates)!;
+  const pilotCost=estimateCost(totals,pilotRates)!;
   const calls=trials.reduce((n,r)=>n+r.invocations,0);
   const wins=trials.filter(r=>r.passed).length;
-  usageRows.push('| '+[strategy,calls,usage.length,trials.reduce((n,r)=>n+r.toolCalls,0),...Object.values(totals),cost.toFixed(4),(cost/calls).toFixed(5),(cost/wins).toFixed(5)].join(' | ')+' |');
+  usageRows.push('| '+[strategy,calls,usage.length,trials.reduce((n,r)=>n+r.toolCalls,0),...Object.values(totals),lunaCost.toFixed(4),(lunaCost/calls).toFixed(5),(lunaCost/wins).toFixed(5),pilotCost.toFixed(4)].join(' | ')+' |');
 }
 lines.push('', 'Completion sums elapsed time across submitted turns. First useful time counts the first successful business action or useful response recorded by the server. Percentiles use nearest rank. Missing times are excluded. The optimized median saved '+seconds(median('baseline')-median('optimized'))+' s. The grader checks required actions, requested fields, response patterns and final state. An early assertion can prevent later checks, so a zero may indicate a skipped check. The write flag tracks unexpected actions and extra writes. Incorrect values in a requested write can still fail grading.','',
   '## Targets declared before the run','',
@@ -77,10 +80,13 @@ for(const [group,goal] of [['direct',suite.goals.directP95Ms],['complex',suite.g
 }
 lines.push('| 100% success | Missed | Missed |','| Zero flagged unintended writes | Met | Met |','| 30% lower median | Reference | Missed |','',
   '## Usage and cost','',
-  'The trace reports **'+suite.model+'** with **'+suite.reasoning+'** reasoning. It does not identify the exact model or supply a price schedule. Actual spend and internal model call counts are unknown. The example below uses the original pilot weights in USD per million tokens: $1 uncached input, $0.10 cached input, $4 output. These illustrate sensitivity to cache use. CLI account billing may differ.','',
-  '| Strategy | CLI invocations | Usage records | Tool calls | Input incl. cache | Cached | Output | Example USD | Per invocation | Per strict success |',
-  '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|',...usageRows,'',
-  'For each reported turn, deduct cached input from total input before applying the uncached rate. Include reported consumption from failed trials. The timed-out baseline request lacks a usage event, so the baseline estimate omits any unreported consumption. Quota refusals are excluded from the paired comparison.','',
+  'The trace reports **'+suite.model+'** with **'+suite.reasoning+'** reasoning. It does not identify the exact model or supply a billing receipt, so actual CLI subscription spend, internal model call counts, hidden retries, and cache-write tokens are unknown.','',
+  'Two API-equivalent USD estimates per 1M tokens are shown below:',
+  '- **`gpt-6-luna` Standard tier (≤272K context):** `$0.10` uncached input, `$0.01` cached input, `$0.50` output (source: OpenAI API pricing, checked 2026-12-28).',
+  '- **Pilot sensitivity weights:** `$1.00` uncached input, `$0.10` cached input, `$4.00` output (illustrative comparison baseline retained from earlier pilots).','',
+  '| Strategy | CLI invocations | Usage records | Tool calls | Input incl. cache | Cached | Output | `gpt-6-luna` eq. USD | Per invocation | Per strict success | Pilot weights USD |',
+  '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',...usageRows,'',
+  'Formula: `((inputTokens - cachedInputTokens) * inputRate + cachedInputTokens * cachedRate + outputTokens * outputRate) / 1_000_000`. Include reported consumption from failed trials. The timed-out baseline request lacks a usage event, so the baseline estimate omits any unreported consumption. Quota refusals are excluded from the paired comparison.','',
   '## Failure review','',
   'Each row cites an observation by its one-based position in the [paired trace](../artifacts/benchmark-reports/core-suite.json). The original scores are frozen. The review uses recorded arguments, tool results and answers. The runner removed the temporary databases after execution.','',
   '| # | Strategy | Workflow | Evidence and interpretation |','|---:|---|---|---|');

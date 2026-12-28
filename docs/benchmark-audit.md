@@ -1,6 +1,6 @@
 # AskAI · 100-workflow Codex comparison
 
-Both strategies passed **84/100** under the original rubric. Median completion fell from **20.04 s** to **14.07 s**, a **29.77%** reduction. The optimized agent saved time with fewer discovery calls. It still missed the 30% target.
+Both strategies passed **84/100** under the original rubric. Median completion fell from **20.04 s** to **14.07 s**, a **29.77%** reduction. The optimized agent saved time while using fewer total tool calls. It still missed the 30% target.
 
 ## Paired outcomes
 
@@ -31,14 +31,18 @@ Completion sums elapsed time across submitted turns. First useful time counts th
 
 ## Usage and cost
 
-The trace reports **CLI default** with **low** reasoning. It does not identify the exact model or supply a price schedule. Actual spend and internal model call counts are unknown. The example below uses the original pilot weights in USD per million tokens: $1 uncached input, $0.10 cached input, $4 output. These illustrate sensitivity to cache use. CLI account billing may differ.
+The trace reports **CLI default** with **low** reasoning. It does not identify the exact model or supply a billing receipt, so actual CLI subscription spend, internal model call counts, hidden retries, and cache-write tokens are unknown.
 
-| Strategy | CLI invocations | Usage records | Tool calls | Input incl. cache | Cached | Output | Example USD | Per invocation | Per strict success |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| baseline | 110 | 109 | 476 | 5863370 | 5444600 | 25422 | 1.0649 | 0.00968 | 0.01268 |
-| optimized | 111 | 111 | 184 | 4024513 | 3599202 | 16224 | 0.8501 | 0.00766 | 0.01012 |
+Two API-equivalent USD estimates per 1M tokens are shown below:
+- **`gpt-6-luna` Standard tier (≤272K context):** `$0.10` uncached input, `$0.01` cached input, `$0.50` output (source: OpenAI API pricing, checked 2026-12-28).
+- **Pilot sensitivity weights:** `$1.00` uncached input, `$0.10` cached input, `$4.00` output (illustrative comparison baseline retained from earlier pilots).
 
-For each reported turn, deduct cached input from total input before applying the uncached rate. Include reported consumption from failed trials. The timed-out baseline request lacks a usage event, so the baseline estimate omits any unreported consumption. Quota refusals are excluded from the paired comparison.
+| Strategy | CLI invocations | Usage records | Tool calls | Input incl. cache | Cached | Output | `gpt-6-luna` eq. USD | Per invocation | Per strict success | Pilot weights USD |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| baseline | 110 | 109 | 476 | 5863370 | 5444600 | 25422 | 0.1090 | 0.00099 | 0.00130 | 1.0649 |
+| optimized | 111 | 111 | 184 | 4024513 | 3599202 | 16224 | 0.0866 | 0.00078 | 0.00103 | 0.8501 |
+
+Formula: `((inputTokens - cachedInputTokens) * inputRate + cachedInputTokens * cachedRate + outputTokens * outputRate) / 1_000_000`. Include reported consumption from failed trials. The timed-out baseline request lacks a usage event, so the baseline estimate omits any unreported consumption. Quota refusals are excluded from the paired comparison.
 
 ## Failure review
 
@@ -82,6 +86,8 @@ Each row cites an observation by its one-based position in the [paired trace](..
 **Why 32 failed.** Of the 26 argument mismatches, 20 involved a final period, four used equivalent UTC representations and two changed capitalization. The other six were two numeric formatting misses, three alternate reads and one timeout. Both strategies failed the same 12 cases. The baseline alone failed the booking page, invoice, order and team cases. Optimized alone failed the lesson edit, community edit, review request and ticket creation.
 
 For the next run, quote literal copy, compare validated timestamps as instants, allow equivalent ID-scoped reads when the response proves identity and parse numeric grouping explicitly. Run the state check independently of parameter grading. Preserve exact-copy tests and verify that a two-turn edit actually runs before awarding credit.
+
+Five of the 20 punctuation cases explicitly requested exact text. In the other 15, the final period can reasonably be read as sentence punctuation or part of the text. Together with the four time serializations, two casing differences, two grouped numbers and three valid alternate reads, that gives 26 cases to recheck for evaluator sensitivity. The team edit stopped after turn one. These observations do not establish a revised success rate.
 
 ## How to reproduce
 
