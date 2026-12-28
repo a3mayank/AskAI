@@ -1,0 +1,228 @@
+{
+  "targets": {
+    "improvementPercent": 30,
+    "directCompletionMs": 15000,
+    "taskSuccessPercent": 100
+  },
+  "model": "gpt-6-luna",
+  "reasoningEffort": {
+    "baseline": "CLI default",
+    "optimized": "low"
+  },
+  "results": [
+    {
+      "strategy": "optimized",
+      "scenario": "direct-search",
+      "passed": true,
+      "durationMs": 8874,
+      "firstUsefulResponseMs": 6287,
+      "toolCalls": 1,
+      "usage": {
+        "type": "usage",
+        "inputTokens": 29354,
+        "cachedInputTokens": 25676,
+        "outputTokens": 107
+      },
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "ea6dd97b-c7f6-4e69-ad1d-92471536105b",
+          "userMessageId": "636d08fd-dd06-45cb-b0f9-0c479e72f701",
+          "assistantMessageId": "84563e3a-e422-4742-9d3c-8f2028f96786",
+          "executionId": "4ae5ac64-d573-41e2-b2c7-6e6ebb559c20"
+        },
+        {
+          "type": "session",
+          "id": "01a2a299-e120-77e2-beda-de5742834ee3"
+        },
+        {
+          "type": "tool_started",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Sarah Morgan",
+              "includeArchived": false,
+              "limit": 20,
+              "offset": 0
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Sarah Morgan",
+              "includeArchived": false,
+              "limit": 20,
+              "offset": 0
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"benchmark-sarah\",\"firstName\":\"Sarah\",\"lastName\":\"Morgan\",\"email\":\"sarah@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T11:12:02.895Z\",\"updatedAt\":\"2026-12-23T11:12:02.895Z\"}],\"total\":1,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Sarah Morgan’s email address is **sarah@example.test**."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 29354,
+          "cachedInputTokens": 25676,
+          "outputTokens": 107
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 8874,
+          "firstUsefulResponseMs": 6287
+        }
+      ]
+    },
+    {
+      "strategy": "optimized",
+      "scenario": "search-then-update",
+      "passed": true,
+      "durationMs": 11476,
+      "firstUsefulResponseMs": 7472,
+      "toolCalls": 2,
+      "usage": {
+        "type": "usage",
+        "inputTokens": 38810,
+        "cachedInputTokens": 35198,
+        "outputTokens": 155
+      },
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "31cd7097-2e32-4ded-bd63-2c61598eaa92",
+          "userMessageId": "1fbf05c6-a548-4f7e-b201-65c3f11552b6",
+          "assistantMessageId": "6c34598e-3ed3-4496-847f-901a5ec69448",
+          "executionId": "46acfab2-be65-474d-b52e-f0366bfa84e9"
+        },
+        {
+          "type": "session",
+          "id": "01a2a29a-02a1-7ca3-a5b8-dea389f27bf9"
+        },
+        {
+          "type": "tool_started",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M01.A03",
+            "input": {
+              "query": "Sarah Morgan",
+              "includeArchived": false,
+              "limit": 100,
+              "offset": 0
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M01.A03",
+            "input": {
+              "query": "Sarah Morgan",
+              "includeArchived": false,
+              "limit": 100,
+              "offset": 0
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"benchmark-sarah\",\"firstName\":\"Sarah\",\"lastName\":\"Morgan\",\"email\":\"sarah@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T11:12:11.849Z\",\"updatedAt\":\"2026-12-23T11:12:11.849Z\"}],\"total\":1,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_4",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M01.A04",
+            "input": {
+              "contactId": "benchmark-sarah",
+              "phone": "+15550101999"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_4",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M01.A04",
+            "input": {
+              "contactId": "benchmark-sarah",
+              "phone": "+15550101999"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A04\",\"actionKey\":\"contacts.update\",\"result\":{\"id\":\"benchmark-sarah\",\"firstName\":\"Sarah\",\"lastName\":\"Morgan\",\"email\":\"sarah@example.test\",\"phone\":\"+15550101999\",\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T11:12:11.849Z\",\"updatedAt\":\"2026-12-23T11:12:21.375Z\"}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Updated Sarah Morgan’s phone number to +15550101999."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 38810,
+          "cachedInputTokens": 35198,
+          "outputTokens": 155
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 11476,
+          "firstUsefulResponseMs": 7472
+        }
+      ]
+    }
+  ]
+}

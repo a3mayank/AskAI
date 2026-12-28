@@ -1,0 +1,24 @@
+{
+  "name": "@ask-ai/frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.0",
+    "markdown-it": "^14.1.0",
+    "@ask-ai/agent": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "vue-tsc": "^3.1.0",
+    "@types/markdown-it": "^14.1.0",
+    "@types/node": "^24.0.0"
+  }
+}

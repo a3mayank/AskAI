@@ -1,0 +1,861 @@
+generator client {
+  provider = "prisma-client"
+  output = "../generated"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Contact {
+  crmThreads CrmThread[]
+  tasks Task[]
+  leads Lead[]
+  id           String   @id @default(uuid())
+  firstName    String
+  lastName     String?
+  email        String?  @unique
+  phone        String?
+  ownerId      String?
+  owner        User?    @relation(fields: [ownerId], references: [id])
+  emailAllowed Boolean  @default(true)
+  smsAllowed   Boolean  @default(true)
+  phoneAllowed Boolean  @default(true)
+  archivedAt   DateTime?
+  mergedIntoId String?
+  mergedInto   Contact? @relation("ContactMerge", fields: [mergedIntoId], references: [id])
+  mergedFrom   Contact[] @relation("ContactMerge")
+  relationships ContactRelationship[] @relation("ContactSource")
+  relatedTo     ContactRelationship[] @relation("ContactTarget")
+  activities    ContactActivity[]
+  companies     CompanyContact[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([ownerId])
+}
+
+model User {
+  crmThreads CrmThread[]
+  tasks Task[]
+  leads Lead[]
+  opportunities Opportunity[]
+  id       String @id @default(uuid())
+  name     String
+  email    String @unique
+  active   Boolean @default(true)
+  contacts Contact[]
+  companies Company[]
+}
+
+model ContactRelationship {
+  id        String @id @default(uuid())
+  contactId String
+  relatedContactId String
+  type      String
+  contact   Contact @relation("ContactSource", fields: [contactId], references: [id])
+  relatedContact Contact @relation("ContactTarget", fields: [relatedContactId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@unique([contactId, relatedContactId, type])
+  @@index([relatedContactId])
+}
+
+model ContactActivity {
+  id        String @id @default(uuid())
+  contactId String
+  contact   Contact @relation(fields: [contactId], references: [id])
+  action    String
+  details   String
+  createdAt DateTime @default(now())
+
+  @@index([contactId, createdAt])
+}
+
+model Conversation {
+  id                       String        @id @default(uuid())
+  title                    String
+  createdAt                DateTime      @default(now())
+  updatedAt                DateTime      @updatedAt
+  activeExecutionId        String?
+  activeExecutionExpiresAt DateTime?
+  messages                 ChatMessage[]
+
+  @@index([updatedAt])
+}
+
+model ChatMessage {
+  id             String        @id @default(uuid())
+  conversationId String
+  conversation   Conversation  @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  position       Int
+  role           String
+  content        String
+  createdAt      DateTime      @default(now())
+  execution      ChatExecution?
+
+  @@unique([conversationId, position])
+}
+
+model ChatExecution {
+  id                    String               @id @default(uuid())
+  messageId             String               @unique
+  message               ChatMessage          @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  status                String               @default("running")
+  provider              String
+  startedAt             DateTime             @default(now())
+  finishedAt            DateTime?
+  durationMs            Int?
+  firstUsefulResponseMs Int?
+  error                 String?
+  events                ChatExecutionEvent[]
+  confirmations         ActionConfirmation[]
+}
+
+model ChatExecutionEvent {
+  id          String        @id @default(uuid())
+  executionId String
+  execution   ChatExecution @relation(fields: [executionId], references: [id], onDelete: Cascade)
+  position    Int
+  type        String
+  payload     Json
+  createdAt   DateTime      @default(now())
+
+  @@unique([executionId, position])
+}
+
+model ActionConfirmation {
+  id          String        @id @default(uuid())
+  executionId String
+  execution   ChatExecution @relation(fields: [executionId], references: [id], onDelete: Cascade)
+  actionKey   String
+  input       String
+  preview     Json
+  status      String        @default("pending")
+  outcome     String?
+  createdAt   DateTime      @default(now())
+  decidedAt   DateTime?
+
+  @@unique([executionId, actionKey, input])
+}
+
+model Company {
+  tasks Task[]
+  leads Lead[]
+  id           String    @id @default(uuid())
+  name         String
+  domain       String?
+  industry     String?
+  email        String?
+  phone        String?
+  managerId    String?
+  manager      User?     @relation(fields: [managerId], references: [id])
+  archivedAt   DateTime?
+  mergedIntoId String?
+  mergedInto   Company?  @relation("CompanyMerge", fields: [mergedIntoId], references: [id])
+  mergedFrom   Company[] @relation("CompanyMerge")
+  contacts     CompanyContact[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([name])
+  @@index([managerId])
+  @@index([domain])
+}
+
+model CompanyContact {
+  companyId String
+  contactId String
+  company   Company @relation(fields: [companyId], references: [id])
+  contact   Contact @relation(fields: [contactId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@id([companyId, contactId])
+  @@index([contactId])
+}
+
+model Lead {
+  tasks Task[]
+  id String @id @default(uuid())
+  name String
+  email String?
+  phone String?
+  source String?
+  notes String?
+  ownerId String?
+  owner User? @relation(fields: [ownerId], references: [id])
+  contactId String?
+  contact Contact? @relation(fields: [contactId], references: [id])
+  companyId String?
+  company Company? @relation(fields: [companyId], references: [id])
+  answers Json @default("{}")
+  score Int @default(0)
+  status String @default("new")
+  reason String?
+  opportunity Opportunity?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model Opportunity {
+  amount Decimal @default(0)
+  status String @default("open")
+  stageId String?
+  stage Stage? @relation(fields: [stageId], references: [id])
+  expectedClose DateTime?
+  updatedAt DateTime @default(now()) @updatedAt
+  tasks Task[]
+  id String @id @default(uuid())
+  name String
+  leadId String? @unique
+  lead Lead? @relation(fields: [leadId], references: [id])
+  ownerId String?
+  owner User? @relation(fields: [ownerId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Pipeline {
+  id String @id @default(uuid())
+  name String
+  archivedAt DateTime?
+  stages Stage[]
+  updatedAt DateTime @updatedAt
+}
+
+model Stage {
+  id String @id @default(uuid())
+  name String
+  pipelineId String
+  pipeline Pipeline @relation(fields: [pipelineId], references: [id])
+  position Int
+  probability Int @default(0)
+  opportunities Opportunity[]
+  @@unique([pipelineId, position])
+}
+
+model Task {
+  id String @id @default(uuid())
+  title String
+  description String?
+  status String @default("open")
+  priority String @default("normal")
+  dueAt DateTime?
+  ownerId String?
+  owner User? @relation(fields: [ownerId], references: [id])
+  contactId String?
+  contact Contact? @relation(fields: [contactId], references: [id])
+  companyId String?
+  company Company? @relation(fields: [companyId], references: [id])
+  leadId String?
+  lead Lead? @relation(fields: [leadId], references: [id])
+  opportunityId String?
+  opportunity Opportunity? @relation(fields: [opportunityId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status, dueAt])
+}
+
+model Note {
+  id String @id @default(uuid())
+  body String
+  pinned Boolean @default(false)
+  version Int @default(1)
+  revisions NoteRevision[]
+  links NoteLink[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model NoteRevision {
+  noteId String
+  note Note @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  version Int
+  body String
+  createdAt DateTime @default(now())
+  @@id([noteId, version])
+}
+
+model NoteLink {
+  noteId String
+  note Note @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  recordType String
+  recordId String
+  @@id([noteId, recordType, recordId])
+  @@index([recordType, recordId])
+}
+
+model Tag {
+  id String @id @default(uuid())
+  name String
+  normalizedName String @unique
+  color String @default("#64748b")
+  links TagLink[]
+  updatedAt DateTime @updatedAt
+}
+
+model TagLink {
+  tagId String
+  tag Tag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  recordType String
+  recordId String
+  @@id([tagId, recordType, recordId])
+  @@index([recordType, recordId])
+}
+
+model SmartList {
+  id String @id @default(uuid())
+  name String
+  recordType String
+  mode String
+  rules Json
+  updatedAt DateTime @updatedAt
+}
+
+model CustomField {
+  id String @id @default(uuid())
+  recordType String
+  label String
+  normalizedLabel String
+  type String
+  helpText String @default("")
+  validation Json
+  options Json
+  archivedAt DateTime?
+  updatedAt DateTime @updatedAt
+  values FieldValue[]
+  @@unique([recordType, normalizedLabel])
+}
+
+model FieldValue {
+  fieldId String
+  field CustomField @relation(fields: [fieldId], references: [id])
+  recordId String
+  value Json
+  updatedAt DateTime @updatedAt
+  @@id([fieldId, recordId])
+  @@index([recordId])
+}
+
+model CrmThread {
+  id String @id @default(uuid())
+  channel String @default("sms")
+  contactId String
+  contact Contact @relation(fields: [contactId], references: [id])
+  ownerId String?
+  owner User? @relation(fields: [ownerId], references: [id])
+  unread Boolean @default(false)
+  unanswered Boolean @default(false)
+  closedAt DateTime?
+  updatedAt DateTime @updatedAt
+  entries CrmEntry[]
+  @@unique([contactId, channel])
+  @@index([closedAt, unanswered])
+}
+
+model CrmEntry {
+  subject String?
+  email String?
+  templateVersionId String?
+  templateVersion TemplateVersion? @relation(fields: [templateVersionId], references: [id])
+  id String @id @default(uuid())
+  threadId String
+  thread CrmThread @relation(fields: [threadId], references: [id])
+  direction String
+  body String
+  phone String?
+  status String
+  scheduledAt DateTime?
+  occurredAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([threadId, occurredAt])
+  @@index([status, scheduledAt])
+}
+
+
+model MessageTemplate {
+  id String @id @default(uuid())
+  name String
+  normalizedName String
+  channel String
+  version Int @default(1)
+  versions TemplateVersion[]
+  archivedAt DateTime?
+  updatedAt DateTime @updatedAt
+  @@unique([channel, normalizedName])
+}
+
+model TemplateVersion {
+  id String @id @default(uuid())
+  templateId String
+  template MessageTemplate @relation(fields: [templateId], references: [id])
+  version Int
+  subject String?
+  body String
+  variables Json
+  createdAt DateTime @default(now())
+  entries CrmEntry[]
+  @@unique([templateId, version])
+}
+
+model Automation {
+  eventPlan Json?
+  parentId String?
+  @@index([parentId, status])
+  id String @id @default(uuid())
+  kind String
+  name String
+  status String @default("draft")
+  listId String?
+  contactIds Json
+  steps Json
+  startsAt DateTime?
+  updatedAt DateTime @updatedAt
+  jobs AutomationJob[]
+  @@index([kind, status])
+}
+
+model AutomationJob {
+  id String @id @default(uuid())
+  automationId String
+  automation Automation @relation(fields: [automationId], references: [id])
+  contactId String
+  position Int
+  runAt DateTime
+  status String @default("pending")
+  resultId String?
+  reason String?
+  finishedAt DateTime?
+  payload Json
+  @@unique([automationId, contactId, position])
+  @@index([status, runAt])
+}
+
+
+model EventTrigger {
+  id String @id @default(uuid())
+  name String
+  eventType String
+  conditions Json
+  workflowId String?
+  enabled Boolean @default(false)
+  updatedAt DateTime @updatedAt
+  firings TriggerFiring[]
+  @@index([eventType, enabled])
+}
+
+model TriggerFiring {
+  id String @id @default(uuid())
+  triggerId String
+  trigger EventTrigger @relation(fields: [triggerId], references: [id])
+  workflowId String?
+  eventId String
+  contactId String
+  eventType String
+  outcome String
+  reason String?
+  runId String? @unique
+  createdAt DateTime @default(now())
+  @@unique([triggerId, eventId])
+  @@index([triggerId, createdAt])
+}
+
+model CrmForm {
+  id String @id @default(uuid())
+  name String
+  fields Json
+  revision Int @default(1)
+  published Json?
+  publishedRevision Int?
+  updatedAt DateTime @updatedAt
+  submissions FormSubmission[]
+}
+
+model FormSubmission {
+  id String @id @default(uuid())
+  formId String
+  form CrmForm @relation(fields: [formId], references: [id])
+  contactId String
+  revision Int
+  fields Json
+  answers Json
+  requestId String
+  createdAt DateTime @default(now())
+  @@unique([formId, requestId])
+  @@index([formId, createdAt])
+}
+
+model CrmSurvey {
+  id String @id @default(uuid())
+  name String
+  questions Json
+  branches Json
+  status String @default("draft")
+  revision Int @default(1)
+  updatedAt DateTime @updatedAt
+  responses SurveyResponse[]
+}
+
+model SurveyResponse {
+  id String @id @default(uuid())
+  surveyId String
+  survey CrmSurvey @relation(fields: [surveyId], references: [id])
+  contactId String
+  requestId String
+  answers Json
+  createdAt DateTime @default(now())
+
+  @@unique([surveyId, requestId])
+}
+
+model BookingCalendar {
+  id String @id @default(uuid())
+  name String
+  description String @default("")
+  timezone String @default("UTC")
+  hostId String?
+  durationMinutes Int @default(30)
+  bufferMinutes Int @default(0)
+  visibility String @default("private")
+  archivedAt DateTime?
+  updatedAt DateTime @updatedAt
+}
+
+model Appointment {
+  id String @id @default(uuid())
+  calendarId String
+  title String
+  hostId String
+  startsAt DateTime
+  endsAt DateTime
+  bufferMinutes Int
+  status String @default("scheduled")
+  updatedAt DateTime @updatedAt
+  attendees AppointmentAttendee[]
+  @@index([status, startsAt])
+}
+
+model AppointmentAttendee {
+  appointmentId String
+  appointment Appointment @relation(fields: [appointmentId], references: [id])
+  contactId String
+  noShow Boolean @default(false)
+  @@id([appointmentId, contactId])
+}
+
+model SchedulingPolicy {
+  calendarId String @id
+  weekly Json
+  noticeMinutes Int @default(0)
+  horizonDays Int @default(90)
+  updatedAt DateTime @updatedAt
+}
+
+model ScheduleException {
+  id String @id @default(uuid())
+  calendarId String
+  localDate String?
+  hours Json?
+  startsAt DateTime?
+  endsAt DateTime?
+  reason String?
+  @@unique([calendarId, localDate])
+}
+
+model BookingPage {
+  id String @id @default(uuid())
+  name String
+  slug String @unique
+  description String @default("")
+  calendarId String?
+  intake Json
+  message String @default("Your booking is confirmed.")
+  redirectUrl String?
+  publishedAt DateTime?
+  updatedAt DateTime @updatedAt
+}
+
+model GroupEvent {
+  id String @id @default(uuid())
+  name String
+  description String @default("")
+  location String @default("")
+  startsAt DateTime
+  endsAt DateTime
+  capacity Int
+  updatedAt DateTime @updatedAt
+  registrations EventRegistration[]
+  @@index([startsAt])
+}
+
+model EventRegistration {
+  id String @id @default(uuid())
+  eventId String
+  event GroupEvent @relation(fields: [eventId], references: [id])
+  contactId String
+  status String
+  joinedAt DateTime @default(now())
+  checkedInAt DateTime?
+  cancelledAt DateTime?
+  @@unique([eventId, contactId])
+  @@index([eventId, status, joinedAt])
+}
+
+model CatalogProduct {
+  taxCategory String?
+  id String @id @default(uuid())
+  name String
+  description String @default("")
+  sku String? @unique
+  quantity Int @default(0)
+  archivedAt DateTime?
+  updatedAt DateTime @updatedAt
+  variants ProductVariant[]
+  prices CatalogPrice[]
+}
+
+model ProductVariant {
+  id String @id @default(uuid())
+  productId String
+  product CatalogProduct @relation(fields: [productId], references: [id])
+  name String
+  sku String? @unique
+  quantity Int @default(0)
+  active Boolean @default(true)
+  updatedAt DateTime @updatedAt
+  @@unique([productId, name])
+}
+
+model CatalogPrice {
+  id String @id @default(uuid())
+  productId String
+  product CatalogProduct @relation(fields: [productId], references: [id])
+  name String
+  amountMinor Int
+  currency String
+  interval String @default("once")
+  trialDays Int @default(0)
+  isDefault Boolean @default(false)
+  archivedAt DateTime?
+  updatedAt DateTime @updatedAt
+  @@index([productId])
+}
+
+model BillingDocument {
+  id String @id @default(uuid())
+  kind String
+  name String
+  contactId String
+  currency String
+  notes String @default("")
+  status String @default("draft")
+  lines Json
+  discountBps Int @default(0)
+  totalMinor Int @default(0)
+  paidMinor Int @default(0)
+  expiresAt DateTime?
+  dueAt DateTime?
+  sentAt DateTime?
+  acceptedAt DateTime?
+  issuedAt DateTime?
+  voidedAt DateTime?
+  lastReminderAt DateTime?
+  reminders Int @default(0)
+  quoteId String? @unique
+  updatedAt DateTime @updatedAt
+  allocations PaymentAllocation[]
+  requests PaymentRequest[]
+  @@index([kind, status, contactId])
+}
+
+model PaymentRequest {
+  id String @id @default(uuid())
+  invoiceId String
+  invoice BillingDocument @relation(fields: [invoiceId], references: [id])
+  amountMinor Int
+  status String @default("open")
+  updatedAt DateTime @updatedAt
+  attempts SimulatedPayment[]
+  @@index([invoiceId, status])
+}
+
+model SimulatedPayment {
+  refundedMinor Int @default(0)
+  id String @id @default(uuid())
+  requestId String
+  request PaymentRequest @relation(fields: [requestId], references: [id])
+  reference String @unique
+  amountMinor Int
+  allocatedMinor Int @default(0)
+  contactId String
+  currency String
+  status String
+  failureReason String?
+  receipt String? @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  allocations PaymentAllocation[]
+  @@index([contactId, status])
+}
+
+model PaymentAllocation {
+  id String @id @default(uuid())
+  paymentId String
+  payment SimulatedPayment @relation(fields: [paymentId], references: [id])
+  invoiceId String
+  invoice BillingDocument @relation(fields: [invoiceId], references: [id])
+  amountMinor Int
+  @@unique([paymentId, invoiceId])
+  @@index([invoiceId])
+}
+
+model CrmSubscription {
+  id String @id @default(uuid())
+  name String
+  contactId String
+  priceId String
+  productId String
+  quantity Int
+  amountMinor Int
+  currency String
+  interval String
+  status String @default("active")
+  trialEndsAt DateTime?
+  startsAt DateTime
+  pausedAt DateTime?
+  cancelledAt DateTime?
+  updatedAt DateTime @updatedAt
+  @@index([contactId, status])
+}
+
+model SalesCoupon {
+  id String @id @default(uuid())
+  code String @unique
+  name String
+  description String @default("")
+  discountBps Int?
+  amountMinor Int?
+  currency String?
+  validFrom DateTime?
+  validUntil DateTime?
+  maxUses Int?
+  uses Int @default(0)
+  productIds Json
+  active Boolean @default(true)
+  updatedAt DateTime @updatedAt
+}
+
+model SalesOrder {
+  id String @id @default(uuid())
+  name String
+  contactId String
+  currency String
+  status String @default("draft")
+  address Json?
+  lines Json
+  couponId String?
+  subtotalMinor Int @default(0)
+  discountMinor Int @default(0)
+  taxMinor Int @default(0)
+  includedMinor Int @default(0)
+  totalMinor Int @default(0)
+  breakdown Json
+  submittedAt DateTime?
+  cancelledAt DateTime?
+  fulfilledAt DateTime?
+  updatedAt DateTime @updatedAt
+  @@index([contactId, status])
+}
+
+model CrmRefund {
+  id String @id @default(uuid())
+  name String
+  paymentId String
+  contactId String
+  currency String
+  amountMinor Int
+  status String @default("pending")
+  reason String
+  decisionNote String?
+  executedAt DateTime?
+  updatedAt DateTime @updatedAt
+  @@index([paymentId, status])
+}
+
+model SalesTaxRule {
+  id String @id @default(uuid())
+  name String
+  rateBps Int
+  region String
+  category String?
+  inclusive Boolean @default(false)
+  active Boolean @default(true)
+  updatedAt DateTime @updatedAt
+  @@index([region, active])
+}
+
+model TaxExemption {
+  ruleId String
+  contactId String
+  reason String
+  @@id([ruleId, contactId])
+}
+
+model WebContent {
+  id String @id @default(uuid())
+  kind String
+  name String
+  slug String
+  draft Json
+  published Json?
+  publishedAt DateTime?
+  scheduledAt DateTime?
+  updatedAt DateTime @updatedAt
+  @@unique([kind, slug])
+  @@index([kind, updatedAt])
+}
+
+model FunnelVisit {
+  funnelId String
+  stepId String
+  visitor String
+  revision String
+  createdAt DateTime @default(now())
+  @@id([funnelId, revision, stepId, visitor])
+}
+
+model MediaFile {
+  id String @id @default(uuid())
+  name String
+  folder String @default("/")
+  mime String
+  alt String @default("")
+  size Int
+  bytes Bytes
+  version Int @default(1)
+  updatedAt DateTime @updatedAt
+  links AssetLink[]
+}
+
+model AssetLink {
+  tokenHash String @id
+  assetId String
+  asset MediaFile @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  version Int
+  expiresAt DateTime
+  @@index([assetId])
+}
+
+// Module-specific payloads are validated by the workspace registry before persistence.
+model WorkspaceRecord {
+  id String @id @default(uuid())
+  kind String
+  name String
+  status String
+  data Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([kind, updatedAt])
+}

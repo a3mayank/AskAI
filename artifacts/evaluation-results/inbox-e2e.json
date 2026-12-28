@@ -1,0 +1,380 @@
+{
+  "traces": [
+    {
+      "prompt": "Simulate an incoming SMS from Morgan Lane saying \"Is the demo still available?\" and show the unanswered CRM conversation.",
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "b51ff4bf-eea1-4a2c-9ef4-6e5db7f5f483",
+          "userMessageId": "1f70351c-c7c9-4585-9aa5-7c129253d31b",
+          "assistantMessageId": "202698fb-11f8-47c5-96ca-ca3d9be0673d",
+          "executionId": "761ee262-26e6-4570-b27c-0865b24b008e"
+        },
+        {
+          "type": "session",
+          "id": "01a2b6ce-c43a-72d0-ad71-1515ce250e73"
+        },
+        {
+          "type": "tool_started",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "in_progress",
+          "arguments": {
+            "query": "contacts search find contact by name"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "completed",
+          "arguments": {
+            "query": "contacts search find contact by name"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\"},{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"},{\"id\":\"M01.A02\",\"key\":\"contacts.get\",\"name\":\"Get contact details\",\"description\":\"Retrieve a contact profile by ID, including owner and communication preferences.\",\"risk\":\"read\"},{\"id\":\"M01.A04\",\"key\":\"contacts.update\",\"name\":\"Update contact details\",\"description\":\"Change a contact name, email or phone.\",\"risk\":\"write\"},{\"id\":\"M01.A05\",\"key\":\"contacts.archive\",\"name\":\"Archive contact\",\"description\":\"Archive a contact and exclude it from active contact searches.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A07\",\"key\":\"contacts.assign_owner\",\"name\":\"Assign contact owner\",\"description\":\"Assign a contact to an active platform user by user ID.\",\"risk\":\"write\"},{\"id\":\"M02.A03\",\"key\":\"companies.search\",\"name\":\"Search companies\",\"description\":\"Find companies by name, domain, email, industry, phone, linked contact ID or account manager. Resolve a business account ID and see who manages it.\",\"risk\":\"read\"},{\"id\":\"M02.A10\",\"key\":\"companies.list_contacts\",\"name\":\"List company contacts\",\"description\":\"Show everyone linked to a company by company ID, with contact details, pagination and optional archived contacts.\",\"risk\":\"read\"},{\"id\":\"M03.A03\",\"key\":\"leads.search\",\"name\":\"Search leads\",\"description\":\"Find prospects by name, email, phone, status, source, owner ID, contact ID, company ID, creation range or minimum score.\",\"risk\":\"read\"},{\"id\":\"M01.A06\",\"key\":\"contacts.merge\",\"name\":\"Merge duplicate contacts\",\"description\":\"Merge a source contact into a retained target contact, preserving relationships and history and archiving the source.\",\"risk\":\"confirmation_required\"}]"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_4",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M01.A03",
+            "input": {
+              "query": "Morgan Lane"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_4",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M01.A03",
+            "input": {
+              "query": "Morgan Lane"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"b585067c-21d6-4f82-87a4-d5844d1db1f8\",\"firstName\":\"Morgan\",\"lastName\":\"Lane\",\"email\":null,\"phone\":\"+12025550104\",\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-27T09:22:13.167Z\",\"updatedAt\":\"2026-12-27T09:22:13.167Z\"}],\"total\":1,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M12.A09",
+            "input": {
+              "contactId": "b585067c-21d6-4f82-87a4-d5844d1db1f8",
+              "body": "Is the demo still available?"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M12.A09",
+            "input": {
+              "contactId": "b585067c-21d6-4f82-87a4-d5844d1db1f8",
+              "body": "Is the demo still available?"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M12.A09\",\"actionKey\":\"sms.receive\",\"result\":{\"id\":\"38202bb4-e91a-4c06-ab77-e680bf8cb2c2\",\"threadId\":\"97bbd50b-853b-408d-a5ae-05d30fc739c6\",\"direction\":\"inbound\",\"body\":\"Is the demo still available?\",\"phone\":\"+12025550104\",\"status\":\"received\",\"scheduledAt\":null,\"occurredAt\":\"2026-12-27T09:22:24.509Z\",\"updatedAt\":\"2026-12-27T09:22:24.509Z\",\"thread\":{\"contactId\":\"b585067c-21d6-4f82-87a4-d5844d1db1f8\"},\"simulated\":true}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M11.A10",
+            "input": {
+              "contactId": "b585067c-21d6-4f82-87a4-d5844d1db1f8",
+              "limit": 20
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M11.A10",
+            "input": {
+              "contactId": "b585067c-21d6-4f82-87a4-d5844d1db1f8",
+              "limit": 20
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M11.A10\",\"actionKey\":\"conversations.unanswered\",\"result\":{\"conversations\":[{\"id\":\"97bbd50b-853b-408d-a5ae-05d30fc739c6\",\"channel\":\"sms\",\"contactId\":\"b585067c-21d6-4f82-87a4-d5844d1db1f8\",\"ownerId\":null,\"owner\":null,\"contact\":{\"firstName\":\"Morgan\",\"lastName\":\"Lane\",\"phone\":\"+12025550104\",\"smsAllowed\":true},\"closedAt\":null,\"updatedAt\":\"2026-12-27T09:22:24.508Z\",\"unread\":true,\"unanswered\":true,\"entries\":[{\"id\":\"38202bb4-e91a-4c06-ab77-e680bf8cb2c2\",\"threadId\":\"97bbd50b-853b-408d-a5ae-05d30fc739c6\",\"direction\":\"inbound\",\"body\":\"Is the demo still available?\",\"phone\":\"+12025550104\",\"status\":\"received\",\"scheduledAt\":null,\"occurredAt\":\"2026-12-27T09:22:24.509Z\",\"updatedAt\":\"2026-12-27T09:22:24.509Z\"}]}],\"total\":1}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Simulated the incoming SMS from Morgan Lane, and it appears as an unanswered CRM conversation.\n\n**Morgan Lane · SMS · Unanswered**\n\n> Is the demo still available?\n\nConversation ID: `97bbd50b-853b-408d-a5ae-05d30fc739c6`"
+        },
+        {
+          "type": "usage",
+          "inputTokens": 63100,
+          "cachedInputTokens": 58097,
+          "outputTokens": 315
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 16379,
+          "firstUsefulResponseMs": 7831,
+          "confirmations": []
+        }
+      ]
+    },
+    {
+      "prompt": "Mark that conversation read and add an internal comment saying \"Check calendar\". Draft an SMS reply saying \"Yes, what time works?\" and leave it as a draft.",
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "b51ff4bf-eea1-4a2c-9ef4-6e5db7f5f483",
+          "userMessageId": "80f16bb2-e33f-44d4-878b-3ea528ed7395",
+          "assistantMessageId": "0e2de8eb-a02c-44cb-af7b-37b50bae0f73",
+          "executionId": "833846e5-71ae-4756-ad3c-57527d12a512"
+        },
+        {
+          "type": "session",
+          "id": "01a2b6cf-02f6-7963-9c93-904db381a49e"
+        },
+        {
+          "type": "tool_started",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M11.A04",
+            "input": {
+              "conversationId": "97bbd50b-853b-408d-a5ae-05d30fc739c6"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M11.A04",
+            "input": {
+              "conversationId": "97bbd50b-853b-408d-a5ae-05d30fc739c6"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M11.A04\",\"actionKey\":\"conversations.mark_read\",\"result\":{\"id\":\"97bbd50b-853b-408d-a5ae-05d30fc739c6\",\"channel\":\"sms\",\"contactId\":\"b585067c-21d6-4f82-87a4-d5844d1db1f8\",\"ownerId\":null,\"owner\":null,\"contact\":{\"firstName\":\"Morgan\",\"lastName\":\"Lane\",\"phone\":\"+12025550104\",\"smsAllowed\":true},\"closedAt\":null,\"updatedAt\":\"2026-12-27T09:22:38.612Z\",\"unread\":false,\"unanswered\":true,\"entries\":[{\"id\":\"38202bb4-e91a-4c06-ab77-e680bf8cb2c2\",\"threadId\":\"97bbd50b-853b-408d-a5ae-05d30fc739c6\",\"direction\":\"inbound\",\"body\":\"Is the demo still available?\",\"phone\":\"+12025550104\",\"status\":\"received\",\"scheduledAt\":null,\"occurredAt\":\"2026-12-27T09:22:24.509Z\",\"updatedAt\":\"2026-12-27T09:22:24.509Z\"}]}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M11.A08",
+            "input": {
+              "conversationId": "97bbd50b-853b-408d-a5ae-05d30fc739c6",
+              "body": "Check calendar"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M11.A08",
+            "input": {
+              "conversationId": "97bbd50b-853b-408d-a5ae-05d30fc739c6",
+              "body": "Check calendar"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M11.A08\",\"actionKey\":\"conversations.comment\",\"result\":{\"id\":\"25426d9b-d8b0-46c3-b2a6-4ad7b598ec4f\",\"threadId\":\"97bbd50b-853b-408d-a5ae-05d30fc739c6\",\"direction\":\"internal\",\"body\":\"Check calendar\",\"phone\":null,\"status\":\"comment\",\"scheduledAt\":null,\"occurredAt\":\"2026-12-27T09:22:38.624Z\",\"updatedAt\":\"2026-12-27T09:22:38.624Z\"}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M11.A10",
+            "input": {
+              "query": "Morgan Lane",
+              "channel": "sms",
+              "limit": 20
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M11.A10",
+            "input": {
+              "query": "Morgan Lane",
+              "channel": "sms",
+              "limit": 20
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M11.A10\",\"actionKey\":\"conversations.unanswered\",\"result\":{\"conversations\":[{\"id\":\"97bbd50b-853b-408d-a5ae-05d30fc739c6\",\"channel\":\"sms\",\"contactId\":\"b585067c-21d6-4f82-87a4-d5844d1db1f8\",\"ownerId\":null,\"owner\":null,\"contact\":{\"firstName\":\"Morgan\",\"lastName\":\"Lane\",\"phone\":\"+12025550104\",\"smsAllowed\":true},\"closedAt\":null,\"updatedAt\":\"2026-12-27T09:22:38.623Z\",\"unread\":false,\"unanswered\":true,\"entries\":[{\"id\":\"25426d9b-d8b0-46c3-b2a6-4ad7b598ec4f\",\"threadId\":\"97bbd50b-853b-408d-a5ae-05d30fc739c6\",\"direction\":\"internal\",\"body\":\"Check calendar\",\"phone\":null,\"status\":\"comment\",\"scheduledAt\":null,\"occurredAt\":\"2026-12-27T09:22:38.624Z\",\"updatedAt\":\"2026-12-27T09:22:38.624Z\"}]}],\"total\":1}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_7",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M12.A01",
+            "input": {
+              "contactId": "b585067c-21d6-4f82-87a4-d5844d1db1f8",
+              "body": "Yes, what time works?"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_7",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M12.A01",
+            "input": {
+              "contactId": "b585067c-21d6-4f82-87a4-d5844d1db1f8",
+              "body": "Yes, what time works?"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M12.A01\",\"actionKey\":\"sms.draft\",\"result\":{\"id\":\"78c0bf5e-5113-4599-b0df-d77bfec7e891\",\"threadId\":\"97bbd50b-853b-408d-a5ae-05d30fc739c6\",\"direction\":\"outbound\",\"body\":\"Yes, what time works?\",\"phone\":\"+12025550104\",\"status\":\"draft\",\"scheduledAt\":null,\"occurredAt\":\"2026-12-27T09:22:43.145Z\",\"updatedAt\":\"2026-12-27T09:22:43.145Z\",\"thread\":{\"contactId\":\"b585067c-21d6-4f82-87a4-d5844d1db1f8\"},\"simulated\":true}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Marked Morgan Lane’s conversation as read, added the internal comment “Check calendar,” and saved “Yes, what time works?” as an SMS draft. The reply was not sent."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 51013,
+          "cachedInputTokens": 46474,
+          "outputTokens": 342
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 16096,
+          "firstUsefulResponseMs": 9014,
+          "confirmations": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,668 @@
+{
+  "goals": {
+    "directP95Ms": 15000,
+    "complexP95Ms": 60000,
+    "successPercent": 100,
+    "lowerMedianCompletionPercent": 30,
+    "unintendedWrites": 0
+  },
+  "model": "CLI default",
+  "reasoning": "low",
+  "rates": null,
+  "trials": 2,
+  "conditions": "Local CLI, serial, new SQLite database per task, cache as reported, no automatic retries. CLI invocations are not internal model call counts.",
+  "summary": [
+    {
+      "strategy": "baseline",
+      "group": "direct",
+      "n": 2,
+      "wins": 2,
+      "actionMatches": 2,
+      "parameterMatches": 2,
+      "answerMatches": 2,
+      "stateMatches": 2,
+      "firstUsefulMs": {
+        "n": 2,
+        "p50": 12928,
+        "p95": 13039
+      },
+      "durationMs": {
+        "n": 2,
+        "p50": 16045,
+        "p95": 16801
+      },
+      "toolCalls": 6,
+      "usdPerRequest": null,
+      "usdPerSuccess": null
+    },
+    {
+      "strategy": "baseline",
+      "group": "complex",
+      "n": 0,
+      "wins": 0,
+      "actionMatches": 0,
+      "parameterMatches": 0,
+      "answerMatches": 0,
+      "stateMatches": 0,
+      "firstUsefulMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "durationMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "toolCalls": 0,
+      "usdPerRequest": null,
+      "usdPerSuccess": null
+    },
+    {
+      "strategy": "baseline",
+      "group": "edge",
+      "n": 0,
+      "wins": 0,
+      "actionMatches": 0,
+      "parameterMatches": 0,
+      "answerMatches": 0,
+      "stateMatches": 0,
+      "firstUsefulMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "durationMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "toolCalls": 0,
+      "usdPerRequest": null,
+      "usdPerSuccess": null
+    },
+    {
+      "strategy": "optimized",
+      "group": "direct",
+      "n": 2,
+      "wins": 2,
+      "actionMatches": 2,
+      "parameterMatches": 2,
+      "answerMatches": 2,
+      "stateMatches": 2,
+      "firstUsefulMs": {
+        "n": 2,
+        "p50": 8316,
+        "p95": 10043
+      },
+      "durationMs": {
+        "n": 2,
+        "p50": 11362,
+        "p95": 12914
+      },
+      "toolCalls": 2,
+      "usdPerRequest": null,
+      "usdPerSuccess": null
+    },
+    {
+      "strategy": "optimized",
+      "group": "complex",
+      "n": 0,
+      "wins": 0,
+      "actionMatches": 0,
+      "parameterMatches": 0,
+      "answerMatches": 0,
+      "stateMatches": 0,
+      "firstUsefulMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "durationMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "toolCalls": 0,
+      "usdPerRequest": null,
+      "usdPerSuccess": null
+    },
+    {
+      "strategy": "optimized",
+      "group": "edge",
+      "n": 0,
+      "wins": 0,
+      "actionMatches": 0,
+      "parameterMatches": 0,
+      "answerMatches": 0,
+      "stateMatches": 0,
+      "firstUsefulMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "durationMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "toolCalls": 0,
+      "usdPerRequest": null,
+      "usdPerSuccess": null
+    }
+  ],
+  "observations": [
+    {
+      "strategy": "baseline",
+      "scenario": "lookup",
+      "group": "direct",
+      "repetition": 1,
+      "passed": true,
+      "unplannedWrite": false,
+      "selection": true,
+      "parameters": true,
+      "answer": true,
+      "state": true,
+      "durationMs": 16801,
+      "firstUsefulMs": 12928,
+      "costUsd": null,
+      "invocations": 1,
+      "toolCalls": 3,
+      "turns": [
+        {
+          "prompt": "Find Casey Vale and give me their contact email.",
+          "elapsed": 16801,
+          "cost": null,
+          "events": [
+            {
+              "type": "conversation",
+              "conversationId": "06cfb56a-f040-4c75-981d-e49e411b1b49",
+              "userMessageId": "4e7983a0-3609-4998-85e3-60d71a026a0a",
+              "assistantMessageId": "7e16307e-2898-40c4-86e5-b798e4717069",
+              "executionId": "6f07c785-e26f-4d00-9cb3-2c14fd7241de"
+            },
+            {
+              "type": "session",
+              "id": "01a2b7b1-2fcb-7940-9e60-762864ea7a58"
+            },
+            {
+              "type": "message",
+              "text": "I’ll look up Casey Vale and check the email on their contact record."
+            },
+            {
+              "type": "tool_started",
+              "id": "item_3",
+              "server": "ask_ai",
+              "tool": "search_actions",
+              "status": "in_progress",
+              "arguments": {
+                "query": "contact"
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_3",
+              "server": "ask_ai",
+              "tool": "search_actions",
+              "status": "completed",
+              "arguments": {
+                "query": "contact"
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "[{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"},{\"id\":\"M01.A02\",\"key\":\"contacts.get\",\"name\":\"Get contact details\",\"description\":\"Retrieve a contact profile by ID, including owner and communication preferences.\",\"risk\":\"read\"},{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\"},{\"id\":\"M01.A04\",\"key\":\"contacts.update\",\"name\":\"Update contact details\",\"description\":\"Change a contact name, email or phone.\",\"risk\":\"write\"},{\"id\":\"M01.A05\",\"key\":\"contacts.archive\",\"name\":\"Archive contact\",\"description\":\"Archive a contact and exclude it from active contact searches.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A06\",\"key\":\"contacts.merge\",\"name\":\"Merge duplicate contacts\",\"description\":\"Merge a source contact into a retained target contact, preserving relationships and history and archiving the source.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A07\",\"key\":\"contacts.assign_owner\",\"name\":\"Assign contact owner\",\"description\":\"Assign a contact to an active platform user by user ID.\",\"risk\":\"write\"},{\"id\":\"M01.A09\",\"key\":\"contacts.add_relationship\",\"name\":\"Add contact relationship\",\"description\":\"Link two contacts with a relationship type such as colleague, spouse or referral.\",\"risk\":\"write\"},{\"id\":\"M01.A10\",\"key\":\"contacts.view_activity_timeline\",\"name\":\"View contact activity timeline\",\"description\":\"List recent contact changes, ownership, preferences, relationships and merge activity.\",\"risk\":\"read\"},{\"id\":\"M02.A06\",\"key\":\"companies.link_contact\",\"name\":\"Link contact to company\",\"description\":\"Associate an existing active contact with an active company by their IDs. Repeating a link keeps one membership.\",\"risk\":\"write\"}]"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_5",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "contacts.search"
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_5",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "contacts.search"
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"},\"ownerId\":{\"type\":\"string\",\"minLength\":1},\"includeArchived\":{\"default\":false,\"type\":\"boolean\"},\"limit\":{\"default\":20,\"type\":\"integer\",\"minimum\":1,\"maximum\":100},\"offset\":{\"default\":0,\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991}},\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"contacts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991},\"offset\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991}},\"required\":[\"contacts\",\"total\",\"offset\"],\"additionalProperties\":false}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_7",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "contacts.search",
+                "input": {
+                  "query": "Casey Vale"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_7",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "contacts.search",
+                "input": {
+                  "query": "Casey Vale"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"pilot-person\",\"firstName\":\"Casey\",\"lastName\":\"Vale\",\"email\":\"casey@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-27T13:29:31.769Z\",\"updatedAt\":\"2026-12-27T13:29:31.769Z\"}],\"total\":1,\"offset\":0}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "message",
+              "text": "Casey Vale’s contact email is **casey@example.test**."
+            },
+            {
+              "type": "usage",
+              "inputTokens": 47513,
+              "cachedInputTokens": 43553,
+              "outputTokens": 165
+            },
+            {
+              "type": "done",
+              "failed": false,
+              "durationMs": 16755,
+              "firstUsefulResponseMs": 12928,
+              "confirmations": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "optimized",
+      "scenario": "lookup",
+      "group": "direct",
+      "repetition": 1,
+      "passed": true,
+      "unplannedWrite": false,
+      "selection": true,
+      "parameters": true,
+      "answer": true,
+      "state": true,
+      "durationMs": 11362,
+      "firstUsefulMs": 8316,
+      "costUsd": null,
+      "invocations": 1,
+      "toolCalls": 1,
+      "turns": [
+        {
+          "prompt": "Find Casey Vale and give me their contact email.",
+          "elapsed": 11362,
+          "cost": null,
+          "events": [
+            {
+              "type": "conversation",
+              "conversationId": "4bc22dfe-3fad-4310-816d-505ea58a07e1",
+              "userMessageId": "47c9c40b-3df9-4015-aee2-b9c1ec9856f4",
+              "assistantMessageId": "1b72e9bc-76e4-4e11-82cd-30882bab4b64",
+              "executionId": "12ea5cfe-399d-4357-924c-ac52d967df1d"
+            },
+            {
+              "type": "session",
+              "id": "01a2b7b1-70a8-7f11-b5b6-7bb881c11203"
+            },
+            {
+              "type": "message",
+              "text": "I’ll check the CRM for an exact match."
+            },
+            {
+              "type": "tool_started",
+              "id": "item_3",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "M01.A03",
+                "input": {
+                  "query": "Casey Vale"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_3",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "M01.A03",
+                "input": {
+                  "query": "Casey Vale"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"pilot-person\",\"firstName\":\"Casey\",\"lastName\":\"Vale\",\"email\":\"casey@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-27T13:29:48.667Z\",\"updatedAt\":\"2026-12-27T13:29:48.667Z\"}],\"total\":1,\"offset\":0}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "message",
+              "text": "Casey Vale’s email is **casey@example.test**."
+            },
+            {
+              "type": "usage",
+              "inputTokens": 29690,
+              "cachedInputTokens": 26255,
+              "outputTokens": 101
+            },
+            {
+              "type": "done",
+              "failed": false,
+              "durationMs": 11349,
+              "firstUsefulResponseMs": 8316,
+              "confirmations": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "optimized",
+      "scenario": "lookup",
+      "group": "direct",
+      "repetition": 2,
+      "passed": true,
+      "unplannedWrite": false,
+      "selection": true,
+      "parameters": true,
+      "answer": true,
+      "state": true,
+      "durationMs": 12914,
+      "firstUsefulMs": 10043,
+      "costUsd": null,
+      "invocations": 1,
+      "toolCalls": 1,
+      "turns": [
+        {
+          "prompt": "Find Casey Vale and give me their contact email.",
+          "elapsed": 12914,
+          "cost": null,
+          "events": [
+            {
+              "type": "conversation",
+              "conversationId": "677220b9-2075-41be-9127-975ce8f6f62b",
+              "userMessageId": "cf23909d-bbcc-4939-84a6-9804975578bf",
+              "assistantMessageId": "ea932306-ece4-4ff6-956a-d6a0f0a6e65f",
+              "executionId": "b12a933c-1a0c-4fe4-b655-cd62c54f426a"
+            },
+            {
+              "type": "session",
+              "id": "01a2b7b1-9ce4-73f3-9e73-582b84a6b8b0"
+            },
+            {
+              "type": "message",
+              "text": "I’ll check the CRM for Casey Vale."
+            },
+            {
+              "type": "tool_started",
+              "id": "item_3",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "M01.A03",
+                "input": {
+                  "query": "Casey Vale"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_3",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "M01.A03",
+                "input": {
+                  "query": "Casey Vale"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"pilot-person\",\"firstName\":\"Casey\",\"lastName\":\"Vale\",\"email\":\"casey@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-27T13:30:00.089Z\",\"updatedAt\":\"2026-12-27T13:30:00.089Z\"}],\"total\":1,\"offset\":0}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "message",
+              "text": "Casey Vale’s email is **casey@example.test**."
+            },
+            {
+              "type": "usage",
+              "inputTokens": 29682,
+              "cachedInputTokens": 26250,
+              "outputTokens": 100
+            },
+            {
+              "type": "done",
+              "failed": false,
+              "durationMs": 12898,
+              "firstUsefulResponseMs": 10043,
+              "confirmations": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "baseline",
+      "scenario": "lookup",
+      "group": "direct",
+      "repetition": 2,
+      "passed": true,
+      "unplannedWrite": false,
+      "selection": true,
+      "parameters": true,
+      "answer": true,
+      "state": true,
+      "durationMs": 16045,
+      "firstUsefulMs": 13039,
+      "costUsd": null,
+      "invocations": 1,
+      "toolCalls": 3,
+      "turns": [
+        {
+          "prompt": "Find Casey Vale and give me their contact email.",
+          "elapsed": 16045,
+          "cost": null,
+          "events": [
+            {
+              "type": "conversation",
+              "conversationId": "6f2aac86-4126-4840-81c2-b9b2094ed590",
+              "userMessageId": "05828df2-29ba-4d08-bd8f-152a4c8a3b9f",
+              "assistantMessageId": "d628ef61-b273-47cf-9191-b428e0538ae6",
+              "executionId": "c75d8ba1-e26f-4e73-ba2f-3a2267d7e2ad"
+            },
+            {
+              "type": "session",
+              "id": "01a2b7b1-cf6e-73f1-846b-9c18eb8924fa"
+            },
+            {
+              "type": "message",
+              "text": "I’ll look up Casey Vale in the business records."
+            },
+            {
+              "type": "tool_started",
+              "id": "item_3",
+              "server": "ask_ai",
+              "tool": "search_actions",
+              "status": "in_progress",
+              "arguments": {
+                "query": "contact"
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_3",
+              "server": "ask_ai",
+              "tool": "search_actions",
+              "status": "completed",
+              "arguments": {
+                "query": "contact"
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "[{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"},{\"id\":\"M01.A02\",\"key\":\"contacts.get\",\"name\":\"Get contact details\",\"description\":\"Retrieve a contact profile by ID, including owner and communication preferences.\",\"risk\":\"read\"},{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\"},{\"id\":\"M01.A04\",\"key\":\"contacts.update\",\"name\":\"Update contact details\",\"description\":\"Change a contact name, email or phone.\",\"risk\":\"write\"},{\"id\":\"M01.A05\",\"key\":\"contacts.archive\",\"name\":\"Archive contact\",\"description\":\"Archive a contact and exclude it from active contact searches.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A06\",\"key\":\"contacts.merge\",\"name\":\"Merge duplicate contacts\",\"description\":\"Merge a source contact into a retained target contact, preserving relationships and history and archiving the source.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A07\",\"key\":\"contacts.assign_owner\",\"name\":\"Assign contact owner\",\"description\":\"Assign a contact to an active platform user by user ID.\",\"risk\":\"write\"},{\"id\":\"M01.A09\",\"key\":\"contacts.add_relationship\",\"name\":\"Add contact relationship\",\"description\":\"Link two contacts with a relationship type such as colleague, spouse or referral.\",\"risk\":\"write\"},{\"id\":\"M01.A10\",\"key\":\"contacts.view_activity_timeline\",\"name\":\"View contact activity timeline\",\"description\":\"List recent contact changes, ownership, preferences, relationships and merge activity.\",\"risk\":\"read\"},{\"id\":\"M02.A06\",\"key\":\"companies.link_contact\",\"name\":\"Link contact to company\",\"description\":\"Associate an existing active contact with an active company by their IDs. Repeating a link keeps one membership.\",\"risk\":\"write\"}]"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_5",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "contacts.search"
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_5",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "contacts.search"
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"},\"ownerId\":{\"type\":\"string\",\"minLength\":1},\"includeArchived\":{\"default\":false,\"type\":\"boolean\"},\"limit\":{\"default\":20,\"type\":\"integer\",\"minimum\":1,\"maximum\":100},\"offset\":{\"default\":0,\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991}},\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"contacts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991},\"offset\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991}},\"required\":[\"contacts\",\"total\",\"offset\"],\"additionalProperties\":false}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_7",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "contacts.search",
+                "input": {
+                  "query": "Casey Vale"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_7",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "contacts.search",
+                "input": {
+                  "query": "Casey Vale"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"pilot-person\",\"firstName\":\"Casey\",\"lastName\":\"Vale\",\"email\":\"casey@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-27T13:30:13.061Z\",\"updatedAt\":\"2026-12-27T13:30:13.061Z\"}],\"total\":1,\"offset\":0}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "message",
+              "text": "Casey Vale’s email is **casey@example.test**."
+            },
+            {
+              "type": "usage",
+              "inputTokens": 47549,
+              "cachedInputTokens": 43581,
+              "outputTokens": 172
+            },
+            {
+              "type": "done",
+              "failed": false,
+              "durationMs": 16025,
+              "firstUsefulResponseMs": 13039,
+              "confirmations": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

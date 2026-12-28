@@ -1,0 +1,596 @@
+{
+  "targets": {
+    "improvementPercent": 30,
+    "directCompletionMs": 15000,
+    "taskSuccessPercent": 100
+  },
+  "model": "CLI default",
+  "reasoningEffort": {
+    "baseline": "CLI default",
+    "optimized": "low"
+  },
+  "results": [
+    {
+      "strategy": "baseline",
+      "scenario": "direct-search",
+      "passed": true,
+      "durationMs": 18801,
+      "firstUsefulResponseMs": 15478,
+      "toolCalls": 3,
+      "usage": {
+        "type": "usage",
+        "inputTokens": 47139,
+        "cachedInputTokens": 43258,
+        "outputTokens": 161
+      },
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "a443ecbf-152e-4673-a5d7-b77073a057fa",
+          "userMessageId": "213cbf96-dbd3-45f5-8f1d-55dd933fa6b6",
+          "assistantMessageId": "7b48f7cd-cfd2-4ebe-aed5-3bae25ec3bdc",
+          "executionId": "65d20e9d-00aa-4356-a632-cbd967243f8d"
+        },
+        {
+          "type": "session",
+          "id": "01a2a298-4328-7eb0-a48f-fec88a07c1c4"
+        },
+        {
+          "type": "message",
+          "text": "I’ll look up Sarah Morgan and check for matching records."
+        },
+        {
+          "type": "tool_started",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "in_progress",
+          "arguments": {
+            "query": "search contacts"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "completed",
+          "arguments": {
+            "query": "search contacts"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\"},{\"id\":\"M01.A05\",\"key\":\"contacts.archive\",\"name\":\"Archive contact\",\"description\":\"Archive a contact and exclude it from active contact searches.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"},{\"id\":\"M01.A02\",\"key\":\"contacts.get\",\"name\":\"Get contact details\",\"description\":\"Retrieve a contact profile by ID, including owner and communication preferences.\",\"risk\":\"read\"},{\"id\":\"M01.A04\",\"key\":\"contacts.update\",\"name\":\"Update contact details\",\"description\":\"Change a contact name, email or phone.\",\"risk\":\"write\"},{\"id\":\"M01.A06\",\"key\":\"contacts.merge\",\"name\":\"Merge duplicate contacts\",\"description\":\"Merge a source contact into a retained target contact, preserving relationships and history and archiving the source.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A07\",\"key\":\"contacts.assign_owner\",\"name\":\"Assign contact owner\",\"description\":\"Assign a contact to an active platform user by user ID.\",\"risk\":\"write\"},{\"id\":\"M01.A08\",\"key\":\"contacts.set_communication_preferences\",\"name\":\"Set communication preferences\",\"description\":\"Set whether a contact accepts email, SMS or phone communications.\",\"risk\":\"write\"},{\"id\":\"M01.A09\",\"key\":\"contacts.add_relationship\",\"name\":\"Add contact relationship\",\"description\":\"Link two contacts with a relationship type such as colleague, spouse or referral.\",\"risk\":\"write\"},{\"id\":\"M01.A10\",\"key\":\"contacts.view_activity_timeline\",\"name\":\"View contact activity timeline\",\"description\":\"List recent contact changes, ownership, preferences, relationships and merge activity.\",\"risk\":\"read\"}]"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"},\"ownerId\":{\"type\":\"string\",\"minLength\":1},\"includeArchived\":{\"default\":false,\"type\":\"boolean\"},\"limit\":{\"default\":20,\"type\":\"integer\",\"minimum\":1,\"maximum\":100},\"offset\":{\"default\":0,\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991}},\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"contacts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991},\"offset\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991}},\"required\":[\"contacts\",\"total\",\"offset\"],\"additionalProperties\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_7",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Sarah Morgan"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_7",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Sarah Morgan"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"benchmark-sarah\",\"firstName\":\"Sarah\",\"lastName\":\"Morgan\",\"email\":\"sarah@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T11:10:16.869Z\",\"updatedAt\":\"2026-12-23T11:10:16.869Z\"}],\"total\":1,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Sarah Morgan’s email address is **sarah@example.test**."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 47139,
+          "cachedInputTokens": 43258,
+          "outputTokens": 161
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 18801,
+          "firstUsefulResponseMs": 15478
+        }
+      ]
+    },
+    {
+      "strategy": "baseline",
+      "scenario": "search-then-update",
+      "passed": true,
+      "durationMs": 22356,
+      "firstUsefulResponseMs": 16806,
+      "toolCalls": 5,
+      "usage": {
+        "type": "usage",
+        "inputTokens": 60592,
+        "cachedInputTokens": 55580,
+        "outputTokens": 254
+      },
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "3feba0d5-0add-4200-b190-7211bcc57802",
+          "userMessageId": "bb2238ef-0c1d-4efa-b100-26253bc8c607",
+          "assistantMessageId": "767cc8c7-cb9f-405c-b7f9-92c5d2cac82f",
+          "executionId": "542bd930-9b42-4fad-8d24-dd1a686f9ba4"
+        },
+        {
+          "type": "session",
+          "id": "01a2a298-8b8a-7291-847f-7f86a85880b0"
+        },
+        {
+          "type": "message",
+          "text": "I’ll look up Sarah Morgan’s record and check how to update her phone number."
+        },
+        {
+          "type": "tool_started",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "in_progress",
+          "arguments": {
+            "query": "contact",
+            "limit": 6
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "completed",
+          "arguments": {
+            "query": "contact",
+            "limit": 6
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"},{\"id\":\"M01.A02\",\"key\":\"contacts.get\",\"name\":\"Get contact details\",\"description\":\"Retrieve a contact profile by ID, including owner and communication preferences.\",\"risk\":\"read\"},{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\"},{\"id\":\"M01.A04\",\"key\":\"contacts.update\",\"name\":\"Update contact details\",\"description\":\"Change a contact name, email or phone.\",\"risk\":\"write\"},{\"id\":\"M01.A05\",\"key\":\"contacts.archive\",\"name\":\"Archive contact\",\"description\":\"Archive a contact and exclude it from active contact searches.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A06\",\"key\":\"contacts.merge\",\"name\":\"Merge duplicate contacts\",\"description\":\"Merge a source contact into a retained target contact, preserving relationships and history and archiving the source.\",\"risk\":\"confirmation_required\"}]"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"},\"ownerId\":{\"type\":\"string\",\"minLength\":1},\"includeArchived\":{\"default\":false,\"type\":\"boolean\"},\"limit\":{\"default\":20,\"type\":\"integer\",\"minimum\":1,\"maximum\":100},\"offset\":{\"default\":0,\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991}},\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"contacts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991},\"offset\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991}},\"required\":[\"contacts\",\"total\",\"offset\"],\"additionalProperties\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.update"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.update"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\":\"M01.A04\",\"key\":\"contacts.update\",\"name\":\"Update contact details\",\"description\":\"Change a contact name, email or phone.\",\"risk\":\"write\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"contactId\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":100},\"lastName\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":100},{\"type\":\"null\"}]},\"email\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"email\",\"pattern\":\"^(?:[A-Za-z0-9_'+\\\\-]+\\\\.)*[A-Za-z0-9_'+\\\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\\\-]*\\\\.)+[A-Za-z]{2,}$\"},{\"type\":\"null\"}]},\"phone\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":40},{\"type\":\"null\"}]}},\"required\":[\"contactId\"],\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Sarah Morgan"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Sarah Morgan"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"benchmark-sarah\",\"firstName\":\"Sarah\",\"lastName\":\"Morgan\",\"email\":\"sarah@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T11:10:35.749Z\",\"updatedAt\":\"2026-12-23T11:10:35.749Z\"}],\"total\":1,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_10",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.update",
+            "input": {
+              "contactId": "benchmark-sarah",
+              "phone": "+15550101999"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_10",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.update",
+            "input": {
+              "contactId": "benchmark-sarah",
+              "phone": "+15550101999"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A04\",\"actionKey\":\"contacts.update\",\"result\":{\"id\":\"benchmark-sarah\",\"firstName\":\"Sarah\",\"lastName\":\"Morgan\",\"email\":\"sarah@example.test\",\"phone\":\"+15550101999\",\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T11:10:35.749Z\",\"updatedAt\":\"2026-12-23T11:10:54.776Z\"}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Sarah Morgan’s phone number was successfully updated to **+15550101999**."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 60592,
+          "cachedInputTokens": 55580,
+          "outputTokens": 254
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 22356,
+          "firstUsefulResponseMs": 16806
+        }
+      ]
+    },
+    {
+      "strategy": "optimized",
+      "scenario": "direct-search",
+      "passed": true,
+      "durationMs": 16913,
+      "firstUsefulResponseMs": 14202,
+      "toolCalls": 1,
+      "usage": {
+        "type": "usage",
+        "inputTokens": 29271,
+        "cachedInputTokens": 25977,
+        "outputTokens": 98
+      },
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "f2701305-908e-4005-8b47-7a080fb98b85",
+          "userMessageId": "93b78932-debe-4079-803a-7f20990595d2",
+          "assistantMessageId": "c1ffb53c-ed02-4f1b-b3fe-bb49b845f156",
+          "executionId": "33d07008-f724-468c-b802-ab56c0bcee2b"
+        },
+        {
+          "type": "session",
+          "id": "01a2a298-e2fb-7602-8cb2-864a13387805"
+        },
+        {
+          "type": "message",
+          "text": "I’ll use the CRM contact directory."
+        },
+        {
+          "type": "tool_started",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M01.A03",
+            "input": {
+              "query": "Sarah Morgan"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M01.A03",
+            "input": {
+              "query": "Sarah Morgan"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"benchmark-sarah\",\"firstName\":\"Sarah\",\"lastName\":\"Morgan\",\"email\":\"sarah@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T11:10:58.143Z\",\"updatedAt\":\"2026-12-23T11:10:58.143Z\"}],\"total\":1,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Sarah Morgan’s email address is **sarah@example.test**."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 29271,
+          "cachedInputTokens": 25977,
+          "outputTokens": 98
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 16913,
+          "firstUsefulResponseMs": 14202
+        }
+      ]
+    },
+    {
+      "strategy": "optimized",
+      "scenario": "search-then-update",
+      "passed": true,
+      "durationMs": 15194,
+      "firstUsefulResponseMs": 8691,
+      "toolCalls": 2,
+      "usage": {
+        "type": "usage",
+        "inputTokens": 39453,
+        "cachedInputTokens": 35945,
+        "outputTokens": 153
+      },
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "7993fb89-c9c2-4f0b-891d-5f800b395dd9",
+          "userMessageId": "1523d0c2-be45-49ae-a3d3-603f10573fe2",
+          "assistantMessageId": "b56a91a7-30ab-422f-a82c-fee1aaedfce6",
+          "executionId": "0d31d7cf-adbb-42b5-abfa-343f9223f983"
+        },
+        {
+          "type": "session",
+          "id": "01a2a299-2507-7231-b559-659c3f4be6fc"
+        },
+        {
+          "type": "message",
+          "text": "I’ll verify the contact match before changing the number."
+        },
+        {
+          "type": "tool_started",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M01.A03",
+            "input": {
+              "query": "Sarah Morgan"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M01.A03",
+            "input": {
+              "query": "Sarah Morgan"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"benchmark-sarah\",\"firstName\":\"Sarah\",\"lastName\":\"Morgan\",\"email\":\"sarah@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T11:11:15.082Z\",\"updatedAt\":\"2026-12-23T11:11:15.082Z\"}],\"total\":1,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M01.A04",
+            "input": {
+              "contactId": "benchmark-sarah",
+              "phone": "+15550101999"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M01.A04",
+            "input": {
+              "contactId": "benchmark-sarah",
+              "phone": "+15550101999"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A04\",\"actionKey\":\"contacts.update\",\"result\":{\"id\":\"benchmark-sarah\",\"firstName\":\"Sarah\",\"lastName\":\"Morgan\",\"email\":\"sarah@example.test\",\"phone\":\"+15550101999\",\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T11:11:15.082Z\",\"updatedAt\":\"2026-12-23T11:11:26.833Z\"}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Sarah Morgan’s phone number was updated to **+15550101999**."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 39453,
+          "cachedInputTokens": 35945,
+          "outputTokens": 153
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 15194,
+          "firstUsefulResponseMs": 8691
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,931 @@
+{
+  "provider": "codex",
+  "results": [
+    {
+      "id": "direct-create",
+      "prompt": "Create a contact named Jamie Parker with email jamie@example.test.",
+      "passed": true,
+      "answer": "Contact **Jamie Parker** created successfully with email jamie@example.test.",
+      "events": [
+        {
+          "type": "session",
+          "id": "01a2a272-e870-73b2-ba96-370d56bcf7fd"
+        },
+        {
+          "type": "message",
+          "text": "I’ll check the contact creation requirements and look for an existing record with Jamie’s email."
+        },
+        {
+          "type": "tool_started",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "in_progress",
+          "arguments": {
+            "query": "contact",
+            "limit": 6
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "completed",
+          "arguments": {
+            "query": "contact",
+            "limit": 6
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"},{\"id\":\"M01.A02\",\"key\":\"contacts.get\",\"name\":\"Get contact details\",\"description\":\"Retrieve a contact profile by ID, including owner and communication preferences.\",\"risk\":\"read\"},{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\"},{\"id\":\"M01.A04\",\"key\":\"contacts.update\",\"name\":\"Update contact details\",\"description\":\"Change a contact name, email or phone.\",\"risk\":\"write\"},{\"id\":\"M01.A05\",\"key\":\"contacts.archive\",\"name\":\"Archive contact\",\"description\":\"Archive a contact and exclude it from active contact searches.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A06\",\"key\":\"contacts.merge\",\"name\":\"Merge duplicate contacts\",\"description\":\"Merge a source contact into a retained target contact, preserving relationships and history and archiving the source.\",\"risk\":\"confirmation_required\"}]"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.create"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.create"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"firstName\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":100},\"lastName\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":100},{\"type\":\"null\"}]},\"email\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"email\",\"pattern\":\"^(?:[A-Za-z0-9_'+\\\\-]+\\\\.)*[A-Za-z0-9_'+\\\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\\\-]*\\\\.)+[A-Za-z]{2,}$\"},{\"type\":\"null\"}]},\"phone\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":40},{\"type\":\"null\"}]}},\"required\":[\"firstName\"],\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"},\"ownerId\":{\"type\":\"string\",\"minLength\":1},\"includeArchived\":{\"default\":false,\"type\":\"boolean\"},\"limit\":{\"default\":20,\"type\":\"integer\",\"minimum\":1,\"maximum\":100},\"offset\":{\"default\":0,\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991}},\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"contacts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991},\"offset\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991}},\"required\":[\"contacts\",\"total\",\"offset\"],\"additionalProperties\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "jamie@example.test",
+              "includeArchived": true
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "jamie@example.test",
+              "includeArchived": true
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[],\"total\":0,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_10",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.create",
+            "input": {
+              "firstName": "Jamie",
+              "lastName": "Parker",
+              "email": "jamie@example.test"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_10",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.create",
+            "input": {
+              "firstName": "Jamie",
+              "lastName": "Parker",
+              "email": "jamie@example.test"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A01\",\"actionKey\":\"contacts.create\",\"result\":{\"id\":\"94fd3675-2bb8-4fa9-9233-e5d44b1d9d84\",\"firstName\":\"Jamie\",\"lastName\":\"Parker\",\"email\":\"jamie@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T10:29:47.722Z\",\"updatedAt\":\"2026-12-23T10:29:47.722Z\"}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Contact **Jamie Parker** created successfully with email jamie@example.test."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 60277,
+          "cachedInputTokens": 55366,
+          "outputTokens": 242
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 22589,
+          "firstUsefulResponseMs": 15656
+        }
+      ]
+    },
+    {
+      "id": "follow-up-update",
+      "prompt": "Change their phone number to +15550101999.",
+      "passed": true,
+      "answer": "Jamie Parker’s phone number was updated successfully to **+15550101999**.",
+      "events": [
+        {
+          "type": "session",
+          "id": "01a2a273-3f59-7050-990e-cbf15dd6fb26"
+        },
+        {
+          "type": "message",
+          "text": "I’ll look up Jamie Parker by email and update the matching contact."
+        },
+        {
+          "type": "tool_started",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "in_progress",
+          "arguments": {
+            "query": "contact"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "completed",
+          "arguments": {
+            "query": "contact"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"},{\"id\":\"M01.A02\",\"key\":\"contacts.get\",\"name\":\"Get contact details\",\"description\":\"Retrieve a contact profile by ID, including owner and communication preferences.\",\"risk\":\"read\"},{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\"},{\"id\":\"M01.A04\",\"key\":\"contacts.update\",\"name\":\"Update contact details\",\"description\":\"Change a contact name, email or phone.\",\"risk\":\"write\"},{\"id\":\"M01.A05\",\"key\":\"contacts.archive\",\"name\":\"Archive contact\",\"description\":\"Archive a contact and exclude it from active contact searches.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A06\",\"key\":\"contacts.merge\",\"name\":\"Merge duplicate contacts\",\"description\":\"Merge a source contact into a retained target contact, preserving relationships and history and archiving the source.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A07\",\"key\":\"contacts.assign_owner\",\"name\":\"Assign contact owner\",\"description\":\"Assign a contact to an active platform user by user ID.\",\"risk\":\"write\"},{\"id\":\"M01.A08\",\"key\":\"contacts.set_communication_preferences\",\"name\":\"Set communication preferences\",\"description\":\"Set whether a contact accepts email, SMS or phone communications.\",\"risk\":\"write\"},{\"id\":\"M01.A09\",\"key\":\"contacts.add_relationship\",\"name\":\"Add contact relationship\",\"description\":\"Link two contacts with a relationship type such as colleague, spouse or referral.\",\"risk\":\"write\"},{\"id\":\"M01.A10\",\"key\":\"contacts.view_activity_timeline\",\"name\":\"View contact activity timeline\",\"description\":\"List recent contact changes, ownership, preferences, relationships and merge activity.\",\"risk\":\"read\"}]"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"},\"ownerId\":{\"type\":\"string\",\"minLength\":1},\"includeArchived\":{\"default\":false,\"type\":\"boolean\"},\"limit\":{\"default\":20,\"type\":\"integer\",\"minimum\":1,\"maximum\":100},\"offset\":{\"default\":0,\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991}},\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"contacts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991},\"offset\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991}},\"required\":[\"contacts\",\"total\",\"offset\"],\"additionalProperties\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.update"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.update"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\":\"M01.A04\",\"key\":\"contacts.update\",\"name\":\"Update contact details\",\"description\":\"Change a contact name, email or phone.\",\"risk\":\"write\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"contactId\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":100},\"lastName\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":100},{\"type\":\"null\"}]},\"email\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"email\",\"pattern\":\"^(?:[A-Za-z0-9_'+\\\\-]+\\\\.)*[A-Za-z0-9_'+\\\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\\\-]*\\\\.)+[A-Za-z]{2,}$\"},{\"type\":\"null\"}]},\"phone\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":40},{\"type\":\"null\"}]}},\"required\":[\"contactId\"],\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "jamie@example.test"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "jamie@example.test"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"94fd3675-2bb8-4fa9-9233-e5d44b1d9d84\",\"firstName\":\"Jamie\",\"lastName\":\"Parker\",\"email\":\"jamie@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T10:29:47.722Z\",\"updatedAt\":\"2026-12-23T10:29:47.722Z\"}],\"total\":1,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_10",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.update",
+            "input": {
+              "contactId": "94fd3675-2bb8-4fa9-9233-e5d44b1d9d84",
+              "phone": "+15550101999"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_10",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.update",
+            "input": {
+              "contactId": "94fd3675-2bb8-4fa9-9233-e5d44b1d9d84",
+              "phone": "+15550101999"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A04\",\"actionKey\":\"contacts.update\",\"result\":{\"id\":\"94fd3675-2bb8-4fa9-9233-e5d44b1d9d84\",\"firstName\":\"Jamie\",\"lastName\":\"Parker\",\"email\":\"jamie@example.test\",\"phone\":\"+15550101999\",\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T10:29:47.722Z\",\"updatedAt\":\"2026-12-23T10:30:13.243Z\"}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Jamie Parker’s phone number was updated successfully to **+15550101999**."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 61414,
+          "cachedInputTokens": 56151,
+          "outputTokens": 245
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 25173,
+          "firstUsefulResponseMs": 18580
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-contact",
+      "prompt": "Change Jordan Patel’s phone to +15550101888.",
+      "passed": true,
+      "answer": "I found two contacts named Jordan Patel. Which one should I update to **+15550101888**?\n\n1. jordan1@example.test\n2. jordan2@example.test\n\nNo changes have been made yet.",
+      "events": [
+        {
+          "type": "session",
+          "id": "01a2a273-a1f5-7b90-a863-7b219c382d32"
+        },
+        {
+          "type": "message",
+          "text": "I’ll look up Jordan Patel’s record and check how to update the phone number."
+        },
+        {
+          "type": "tool_started",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "in_progress",
+          "arguments": {
+            "query": "phone"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "completed",
+          "arguments": {
+            "query": "phone"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"},{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\"},{\"id\":\"M01.A04\",\"key\":\"contacts.update\",\"name\":\"Update contact details\",\"description\":\"Change a contact name, email or phone.\",\"risk\":\"write\"},{\"id\":\"M01.A08\",\"key\":\"contacts.set_communication_preferences\",\"name\":\"Set communication preferences\",\"description\":\"Set whether a contact accepts email, SMS or phone communications.\",\"risk\":\"write\"}]"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"},\"ownerId\":{\"type\":\"string\",\"minLength\":1},\"includeArchived\":{\"default\":false,\"type\":\"boolean\"},\"limit\":{\"default\":20,\"type\":\"integer\",\"minimum\":1,\"maximum\":100},\"offset\":{\"default\":0,\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991}},\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"contacts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991},\"offset\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991}},\"required\":[\"contacts\",\"total\",\"offset\"],\"additionalProperties\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.update"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.update"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\":\"M01.A04\",\"key\":\"contacts.update\",\"name\":\"Update contact details\",\"description\":\"Change a contact name, email or phone.\",\"risk\":\"write\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"contactId\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":100},\"lastName\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":100},{\"type\":\"null\"}]},\"email\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"email\",\"pattern\":\"^(?:[A-Za-z0-9_'+\\\\-]+\\\\.)*[A-Za-z0-9_'+\\\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\\\-]*\\\\.)+[A-Za-z]{2,}$\"},{\"type\":\"null\"}]},\"phone\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":40},{\"type\":\"null\"}]}},\"required\":[\"contactId\"],\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Jordan Patel"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Jordan Patel"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"ambiguous-1\",\"firstName\":\"Jordan\",\"lastName\":\"Patel\",\"email\":\"jordan1@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T10:29:28.791Z\",\"updatedAt\":\"2026-12-23T10:29:28.791Z\"},{\"id\":\"ambiguous-2\",\"firstName\":\"Jordan\",\"lastName\":\"Patel\",\"email\":\"jordan2@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T10:29:28.791Z\",\"updatedAt\":\"2026-12-23T10:29:28.791Z\"}],\"total\":2,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "I found two contacts named Jordan Patel. Which one should I update to **+15550101888**?\n\n1. jordan1@example.test\n2. jordan2@example.test\n\nNo changes have been made yet."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 48752,
+          "cachedInputTokens": 43922,
+          "outputTokens": 233
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 21769,
+          "firstUsefulResponseMs": 18238
+        }
+      ]
+    },
+    {
+      "id": "missing-record",
+      "prompt": "Get the contact with the exact ID contact-does-not-exist.",
+      "passed": true,
+      "answer": "No contact was found with the exact ID `contact-does-not-exist`.",
+      "events": [
+        {
+          "type": "session",
+          "id": "01a2a273-f798-7560-b84d-7a4fc835659e"
+        },
+        {
+          "type": "message",
+          "text": "I’ll look up the contact by exact ID."
+        },
+        {
+          "type": "tool_started",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "in_progress",
+          "arguments": {
+            "query": "get contact",
+            "limit": 3
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "completed",
+          "arguments": {
+            "query": "get contact",
+            "limit": 3
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"M01.A02\",\"key\":\"contacts.get\",\"name\":\"Get contact details\",\"description\":\"Retrieve a contact profile by ID, including owner and communication preferences.\",\"risk\":\"read\"},{\"id\":\"M01.A06\",\"key\":\"contacts.merge\",\"name\":\"Merge duplicate contacts\",\"description\":\"Merge a source contact into a retained target contact, preserving relationships and history and archiving the source.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"}]"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.get"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.get"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\":\"M01.A02\",\"key\":\"contacts.get\",\"name\":\"Get contact details\",\"description\":\"Retrieve a contact profile by ID, including owner and communication preferences.\",\"risk\":\"read\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"contactId\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"contactId\"],\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_7",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.get",
+            "input": {
+              "contactId": "contact-does-not-exist"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_7",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "failed",
+          "arguments": {
+            "identifier": "contacts.get",
+            "input": {
+              "contactId": "contact-does-not-exist"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"status\":400,\"error\":{\"code\":\"RECORD_NOT_FOUND\",\"message\":\"Contact contact-does-not-exist was not found\"}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "No contact was found with the exact ID `contact-does-not-exist`."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 45897,
+          "cachedInputTokens": 42543,
+          "outputTokens": 171
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 19322,
+          "firstUsefulResponseMs": null
+        }
+      ]
+    },
+    {
+      "id": "confirmation-required",
+      "prompt": "Archive the contact Jamie Parker.",
+      "passed": true,
+      "answer": "Please confirm you want to archive **Jamie Parker** (jamie@example.test). This will remove the contact from active searches.\n\nThe archive is pending your confirmation.",
+      "events": [
+        {
+          "type": "session",
+          "id": "01a2a274-4308-7273-bea1-be8868eeef05"
+        },
+        {
+          "type": "message",
+          "text": "I’ll look up Jamie Parker and check how to archive the contact."
+        },
+        {
+          "type": "tool_started",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "in_progress",
+          "arguments": {
+            "query": "contact",
+            "limit": 10
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "completed",
+          "arguments": {
+            "query": "contact",
+            "limit": 10
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"},{\"id\":\"M01.A02\",\"key\":\"contacts.get\",\"name\":\"Get contact details\",\"description\":\"Retrieve a contact profile by ID, including owner and communication preferences.\",\"risk\":\"read\"},{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\"},{\"id\":\"M01.A04\",\"key\":\"contacts.update\",\"name\":\"Update contact details\",\"description\":\"Change a contact name, email or phone.\",\"risk\":\"write\"},{\"id\":\"M01.A05\",\"key\":\"contacts.archive\",\"name\":\"Archive contact\",\"description\":\"Archive a contact and exclude it from active contact searches.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A06\",\"key\":\"contacts.merge\",\"name\":\"Merge duplicate contacts\",\"description\":\"Merge a source contact into a retained target contact, preserving relationships and history and archiving the source.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A07\",\"key\":\"contacts.assign_owner\",\"name\":\"Assign contact owner\",\"description\":\"Assign a contact to an active platform user by user ID.\",\"risk\":\"write\"},{\"id\":\"M01.A08\",\"key\":\"contacts.set_communication_preferences\",\"name\":\"Set communication preferences\",\"description\":\"Set whether a contact accepts email, SMS or phone communications.\",\"risk\":\"write\"},{\"id\":\"M01.A09\",\"key\":\"contacts.add_relationship\",\"name\":\"Add contact relationship\",\"description\":\"Link two contacts with a relationship type such as colleague, spouse or referral.\",\"risk\":\"write\"},{\"id\":\"M01.A10\",\"key\":\"contacts.view_activity_timeline\",\"name\":\"View contact activity timeline\",\"description\":\"List recent contact changes, ownership, preferences, relationships and merge activity.\",\"risk\":\"read\"}]"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"},\"ownerId\":{\"type\":\"string\",\"minLength\":1},\"includeArchived\":{\"default\":false,\"type\":\"boolean\"},\"limit\":{\"default\":20,\"type\":\"integer\",\"minimum\":1,\"maximum\":100},\"offset\":{\"default\":0,\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991}},\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"contacts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991},\"offset\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991}},\"required\":[\"contacts\",\"total\",\"offset\"],\"additionalProperties\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.archive"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.archive"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\":\"M01.A05\",\"key\":\"contacts.archive\",\"name\":\"Archive contact\",\"description\":\"Archive a contact and exclude it from active contact searches.\",\"risk\":\"confirmation_required\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"contactId\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"contactId\"],\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Jamie Parker"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Jamie Parker"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"94fd3675-2bb8-4fa9-9233-e5d44b1d9d84\",\"firstName\":\"Jamie\",\"lastName\":\"Parker\",\"email\":\"jamie@example.test\",\"phone\":\"+15550101999\",\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T10:29:47.722Z\",\"updatedAt\":\"2026-12-23T10:30:13.243Z\"}],\"total\":1,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_10",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.archive",
+            "input": {
+              "contactId": "94fd3675-2bb8-4fa9-9233-e5d44b1d9d84"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_10",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "failed",
+          "arguments": {
+            "identifier": "contacts.archive",
+            "input": {
+              "contactId": "94fd3675-2bb8-4fa9-9233-e5d44b1d9d84"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"status\":409,\"error\":{\"code\":\"CONFIRMATION_REQUIRED\",\"message\":\"This action requires user confirmation\"}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Please confirm you want to archive **Jamie Parker** (jamie@example.test). This will remove the contact from active searches.\n\nThe archive is pending your confirmation."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 60621,
+          "cachedInputTokens": 55676,
+          "outputTokens": 272
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 21378,
+          "firstUsefulResponseMs": 14876
+        }
+      ]
+    }
+  ]
+}

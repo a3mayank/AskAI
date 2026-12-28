@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { rm } from 'node:fs/promises';
+import { testDatabase } from './helpers/database.ts';
+import { createActionRegistry } from '../src/registry/index.ts';
+
+test('M03 qualifies and closes leads with distinct outcomes', async context => {
+  const { directory, db } = await testDatabase();
+  context.after(async () => { await db.$disconnect(); await rm(directory, { recursive: true, force: true }); });
+  const registry = createActionRegistry();
+  const run = (key: string, input: unknown, confirmed = false) =>
+    registry.get('leads.' + key).execute(input, { db, confirmed });
+  await db.user.create({ data: { name: 'Taylor Reed', email: 'taylor@example.test' } });
+  const contact = await db.contact.create({ data: { firstName: 'Sarah' } });
+  const company = await db.company.create({ data: { name: 'Acme' } });
+  const { id } = await run('create', { name: 'Sarah', contactId: contact.id, companyId: company.id }) as { id: string };
+  const input = { leadId: id };
+  await run('update', { ...input, notes: 'Call Monday' });
+  await run('assign_owner', { ...input, owner: 'Taylor Reed' });
+  await run('set_source', { ...input, source: 'Facebook' });
+  await run('record_answers', { ...input, answers: { budget: 500 } });
+  await run('record_answers', { ...input, answers: { ready: true } });
+  await run('update_score', { ...input, score: 80 });
+  await assert.rejects(run('update_score', { ...input, score: 101 }));
+  const result = await run('search', { query: 'Sarah', minScore: 80, source: 'Facebook' }) as { total: number };
+  assert.equal(result.total, 1);
+  assert.deepEqual(await run('get', input), (await run('search', {}) as { leads: unknown[] }).leads[0]);
+  assert.deepEqual((await db.lead.findUniqueOrThrow({ where: { id } })).answers, { budget: 500, ready: true });
+  await assert.rejects(run('convert', input), { code: 'CONFIRMATION_REQUIRED' });
+  assert.equal(await db.opportunity.count(), 0);
+  await run('convert', input, true);
+  await assert.rejects(run('convert', input, true), { code: 'LEAD_CLOSED' });
+  const opportunity = await db.opportunity.findUniqueOrThrow({ where: { leadId: id }, include: { owner: true } });
+  assert.equal(opportunity.owner?.name, 'Taylor Reed');
+  const second = await run('create', { name: 'Alex' }) as { id: string };
+  const close = { leadId: second.id, reason: 'Outside service area' };
+  await assert.rejects(run('disqualify', close), { code: 'CONFIRMATION_REQUIRED' });
+  await run('disqualify', close, true);
+  assert.equal((await db.lead.findUniqueOrThrow({ where: { id: second.id } })).reason, close.reason);
+  await assert.rejects(run('convert', { leadId: second.id }, true), { code: 'LEAD_CLOSED' });
+});

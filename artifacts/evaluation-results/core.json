@@ -1,0 +1,4507 @@
+{
+  "scope": "Offline catalog, HTTP contracts, one read per module and first-pass schema retrieval. No model invoked.",
+  "modules": 50,
+  "actions": 500,
+  "checks": [
+    {
+      "id": "catalog",
+      "passed": true
+    },
+    {
+      "id": "M01 catalog",
+      "passed": true
+    },
+    {
+      "id": "contacts.create",
+      "passed": true
+    },
+    {
+      "id": "contacts.get",
+      "passed": true
+    },
+    {
+      "id": "contacts.search",
+      "passed": true
+    },
+    {
+      "id": "contacts.update",
+      "passed": true
+    },
+    {
+      "id": "contacts.archive",
+      "passed": true
+    },
+    {
+      "id": "contacts.merge",
+      "passed": true
+    },
+    {
+      "id": "contacts.assign_owner",
+      "passed": true
+    },
+    {
+      "id": "contacts.set_communication_preferences",
+      "passed": true
+    },
+    {
+      "id": "contacts.add_relationship",
+      "passed": true
+    },
+    {
+      "id": "contacts.view_activity_timeline",
+      "passed": true
+    },
+    {
+      "id": "M01 read",
+      "passed": true
+    },
+    {
+      "id": "M02 catalog",
+      "passed": true
+    },
+    {
+      "id": "companies.create",
+      "passed": true
+    },
+    {
+      "id": "companies.get",
+      "passed": true
+    },
+    {
+      "id": "companies.search",
+      "passed": true
+    },
+    {
+      "id": "companies.update",
+      "passed": true
+    },
+    {
+      "id": "companies.archive",
+      "passed": true
+    },
+    {
+      "id": "companies.link_contact",
+      "passed": true
+    },
+    {
+      "id": "companies.unlink_contact",
+      "passed": true
+    },
+    {
+      "id": "companies.assign_manager",
+      "passed": true
+    },
+    {
+      "id": "companies.merge",
+      "passed": true
+    },
+    {
+      "id": "companies.list_contacts",
+      "passed": true
+    },
+    {
+      "id": "M02 read",
+      "passed": true
+    },
+    {
+      "id": "M03 catalog",
+      "passed": true
+    },
+    {
+      "id": "leads.create",
+      "passed": true
+    },
+    {
+      "id": "leads.get",
+      "passed": true
+    },
+    {
+      "id": "leads.search",
+      "passed": true
+    },
+    {
+      "id": "leads.update",
+      "passed": true
+    },
+    {
+      "id": "leads.assign_owner",
+      "passed": true
+    },
+    {
+      "id": "leads.set_source",
+      "passed": true
+    },
+    {
+      "id": "leads.record_answers",
+      "passed": true
+    },
+    {
+      "id": "leads.update_score",
+      "passed": true
+    },
+    {
+      "id": "leads.disqualify",
+      "passed": true
+    },
+    {
+      "id": "leads.convert",
+      "passed": true
+    },
+    {
+      "id": "M03 read",
+      "passed": true
+    },
+    {
+      "id": "M04 catalog",
+      "passed": true
+    },
+    {
+      "id": "opportunities.create",
+      "passed": true
+    },
+    {
+      "id": "opportunities.get",
+      "passed": true
+    },
+    {
+      "id": "opportunities.search",
+      "passed": true
+    },
+    {
+      "id": "opportunities.update_value",
+      "passed": true
+    },
+    {
+      "id": "opportunities.move_stage",
+      "passed": true
+    },
+    {
+      "id": "opportunities.assign_owner",
+      "passed": true
+    },
+    {
+      "id": "opportunities.set_close_date",
+      "passed": true
+    },
+    {
+      "id": "opportunities.mark_won",
+      "passed": true
+    },
+    {
+      "id": "opportunities.mark_lost",
+      "passed": true
+    },
+    {
+      "id": "opportunities.reopen",
+      "passed": true
+    },
+    {
+      "id": "M04 read",
+      "passed": true
+    },
+    {
+      "id": "M05 catalog",
+      "passed": true
+    },
+    {
+      "id": "pipelines.create",
+      "passed": true
+    },
+    {
+      "id": "pipelines.get",
+      "passed": true
+    },
+    {
+      "id": "pipelines.list",
+      "passed": true
+    },
+    {
+      "id": "pipelines.rename",
+      "passed": true
+    },
+    {
+      "id": "pipelines.archive",
+      "passed": true
+    },
+    {
+      "id": "pipelines.add_stage",
+      "passed": true
+    },
+    {
+      "id": "pipelines.rename_stage",
+      "passed": true
+    },
+    {
+      "id": "pipelines.reorder_stages",
+      "passed": true
+    },
+    {
+      "id": "pipelines.remove_stage",
+      "passed": true
+    },
+    {
+      "id": "pipelines.set_probability",
+      "passed": true
+    },
+    {
+      "id": "M05 read",
+      "passed": true
+    },
+    {
+      "id": "M06 catalog",
+      "passed": true
+    },
+    {
+      "id": "tasks.create",
+      "passed": true
+    },
+    {
+      "id": "tasks.get",
+      "passed": true
+    },
+    {
+      "id": "tasks.search",
+      "passed": true
+    },
+    {
+      "id": "tasks.update_description",
+      "passed": true
+    },
+    {
+      "id": "tasks.assign_owner",
+      "passed": true
+    },
+    {
+      "id": "tasks.set_due_date",
+      "passed": true
+    },
+    {
+      "id": "tasks.set_priority",
+      "passed": true
+    },
+    {
+      "id": "tasks.complete",
+      "passed": true
+    },
+    {
+      "id": "tasks.reopen",
+      "passed": true
+    },
+    {
+      "id": "tasks.cancel",
+      "passed": true
+    },
+    {
+      "id": "M06 read",
+      "passed": true
+    },
+    {
+      "id": "M07 catalog",
+      "passed": true
+    },
+    {
+      "id": "notes.create",
+      "passed": true
+    },
+    {
+      "id": "notes.get",
+      "passed": true
+    },
+    {
+      "id": "notes.search",
+      "passed": true
+    },
+    {
+      "id": "notes.update",
+      "passed": true
+    },
+    {
+      "id": "notes.delete",
+      "passed": true
+    },
+    {
+      "id": "notes.attach",
+      "passed": true
+    },
+    {
+      "id": "notes.detach",
+      "passed": true
+    },
+    {
+      "id": "notes.pin",
+      "passed": true
+    },
+    {
+      "id": "notes.unpin",
+      "passed": true
+    },
+    {
+      "id": "notes.history",
+      "passed": true
+    },
+    {
+      "id": "M07 read",
+      "passed": true
+    },
+    {
+      "id": "M08 catalog",
+      "passed": true
+    },
+    {
+      "id": "tags.create",
+      "passed": true
+    },
+    {
+      "id": "tags.list",
+      "passed": true
+    },
+    {
+      "id": "tags.rename",
+      "passed": true
+    },
+    {
+      "id": "tags.set_color",
+      "passed": true
+    },
+    {
+      "id": "tags.delete_unused",
+      "passed": true
+    },
+    {
+      "id": "tags.apply",
+      "passed": true
+    },
+    {
+      "id": "tags.remove",
+      "passed": true
+    },
+    {
+      "id": "tags.list_records",
+      "passed": true
+    },
+    {
+      "id": "tags.merge",
+      "passed": true
+    },
+    {
+      "id": "tags.usage",
+      "passed": true
+    },
+    {
+      "id": "M08 read",
+      "passed": true
+    },
+    {
+      "id": "M09 catalog",
+      "passed": true
+    },
+    {
+      "id": "smart_lists.create",
+      "passed": true
+    },
+    {
+      "id": "smart_lists.get",
+      "passed": true
+    },
+    {
+      "id": "smart_lists.list",
+      "passed": true
+    },
+    {
+      "id": "smart_lists.rename",
+      "passed": true
+    },
+    {
+      "id": "smart_lists.update_rules",
+      "passed": true
+    },
+    {
+      "id": "smart_lists.preview",
+      "passed": true
+    },
+    {
+      "id": "smart_lists.count",
+      "passed": true
+    },
+    {
+      "id": "smart_lists.export",
+      "passed": true
+    },
+    {
+      "id": "smart_lists.duplicate",
+      "passed": true
+    },
+    {
+      "id": "smart_lists.delete",
+      "passed": true
+    },
+    {
+      "id": "M09 read",
+      "passed": true
+    },
+    {
+      "id": "M10 catalog",
+      "passed": true
+    },
+    {
+      "id": "custom_fields.create",
+      "passed": true
+    },
+    {
+      "id": "custom_fields.get",
+      "passed": true
+    },
+    {
+      "id": "custom_fields.list",
+      "passed": true
+    },
+    {
+      "id": "custom_fields.rename",
+      "passed": true
+    },
+    {
+      "id": "custom_fields.set_help",
+      "passed": true
+    },
+    {
+      "id": "custom_fields.set_validation",
+      "passed": true
+    },
+    {
+      "id": "custom_fields.add_option",
+      "passed": true
+    },
+    {
+      "id": "custom_fields.retire_option",
+      "passed": true
+    },
+    {
+      "id": "custom_fields.set_value",
+      "passed": true
+    },
+    {
+      "id": "custom_fields.archive",
+      "passed": true
+    },
+    {
+      "id": "M10 read",
+      "passed": true
+    },
+    {
+      "id": "M11 catalog",
+      "passed": true
+    },
+    {
+      "id": "conversations.get",
+      "passed": true
+    },
+    {
+      "id": "conversations.search",
+      "passed": true
+    },
+    {
+      "id": "conversations.assign_owner",
+      "passed": true
+    },
+    {
+      "id": "conversations.mark_read",
+      "passed": true
+    },
+    {
+      "id": "conversations.mark_unread",
+      "passed": true
+    },
+    {
+      "id": "conversations.close",
+      "passed": true
+    },
+    {
+      "id": "conversations.reopen",
+      "passed": true
+    },
+    {
+      "id": "conversations.comment",
+      "passed": true
+    },
+    {
+      "id": "conversations.summarize",
+      "passed": true
+    },
+    {
+      "id": "conversations.unanswered",
+      "passed": true
+    },
+    {
+      "id": "M11 read",
+      "passed": true
+    },
+    {
+      "id": "M12 catalog",
+      "passed": true
+    },
+    {
+      "id": "sms.draft",
+      "passed": true
+    },
+    {
+      "id": "sms.preview",
+      "passed": true
+    },
+    {
+      "id": "sms.send",
+      "passed": true
+    },
+    {
+      "id": "sms.schedule",
+      "passed": true
+    },
+    {
+      "id": "sms.cancel",
+      "passed": true
+    },
+    {
+      "id": "sms.get",
+      "passed": true
+    },
+    {
+      "id": "sms.search",
+      "passed": true
+    },
+    {
+      "id": "sms.status",
+      "passed": true
+    },
+    {
+      "id": "sms.receive",
+      "passed": true
+    },
+    {
+      "id": "sms.opt_out",
+      "passed": true
+    },
+    {
+      "id": "M12 read",
+      "passed": true
+    },
+    {
+      "id": "M13 catalog",
+      "passed": true
+    },
+    {
+      "id": "email.draft",
+      "passed": true
+    },
+    {
+      "id": "email.preview",
+      "passed": true
+    },
+    {
+      "id": "email.send",
+      "passed": true
+    },
+    {
+      "id": "email.schedule",
+      "passed": true
+    },
+    {
+      "id": "email.cancel",
+      "passed": true
+    },
+    {
+      "id": "email.get",
+      "passed": true
+    },
+    {
+      "id": "email.search",
+      "passed": true
+    },
+    {
+      "id": "email.status",
+      "passed": true
+    },
+    {
+      "id": "email.receive",
+      "passed": true
+    },
+    {
+      "id": "email.unsubscribe",
+      "passed": true
+    },
+    {
+      "id": "M13 read",
+      "passed": true
+    },
+    {
+      "id": "M14 catalog",
+      "passed": true
+    },
+    {
+      "id": "templates.create",
+      "passed": true
+    },
+    {
+      "id": "templates.get",
+      "passed": true
+    },
+    {
+      "id": "templates.search",
+      "passed": true
+    },
+    {
+      "id": "templates.update",
+      "passed": true
+    },
+    {
+      "id": "templates.archive",
+      "passed": true
+    },
+    {
+      "id": "templates.duplicate",
+      "passed": true
+    },
+    {
+      "id": "templates.define_variables",
+      "passed": true
+    },
+    {
+      "id": "templates.validate",
+      "passed": true
+    },
+    {
+      "id": "templates.render",
+      "passed": true
+    },
+    {
+      "id": "templates.restore",
+      "passed": true
+    },
+    {
+      "id": "M14 read",
+      "passed": true
+    },
+    {
+      "id": "M15 catalog",
+      "passed": true
+    },
+    {
+      "id": "campaigns.create",
+      "passed": true
+    },
+    {
+      "id": "campaigns.get",
+      "passed": true
+    },
+    {
+      "id": "campaigns.list",
+      "passed": true
+    },
+    {
+      "id": "campaigns.set_audience",
+      "passed": true
+    },
+    {
+      "id": "campaigns.add_message",
+      "passed": true
+    },
+    {
+      "id": "campaigns.schedule",
+      "passed": true
+    },
+    {
+      "id": "campaigns.launch",
+      "passed": true
+    },
+    {
+      "id": "campaigns.pause",
+      "passed": true
+    },
+    {
+      "id": "campaigns.resume",
+      "passed": true
+    },
+    {
+      "id": "campaigns.performance",
+      "passed": true
+    },
+    {
+      "id": "M15 read",
+      "passed": true
+    },
+    {
+      "id": "M16 catalog",
+      "passed": true
+    },
+    {
+      "id": "workflows.create",
+      "passed": true
+    },
+    {
+      "id": "workflows.get",
+      "passed": true
+    },
+    {
+      "id": "workflows.list",
+      "passed": true
+    },
+    {
+      "id": "workflows.add_step",
+      "passed": true
+    },
+    {
+      "id": "workflows.update_step",
+      "passed": true
+    },
+    {
+      "id": "workflows.remove_step",
+      "passed": true
+    },
+    {
+      "id": "workflows.validate",
+      "passed": true
+    },
+    {
+      "id": "workflows.publish",
+      "passed": true
+    },
+    {
+      "id": "workflows.pause",
+      "passed": true
+    },
+    {
+      "id": "workflows.history",
+      "passed": true
+    },
+    {
+      "id": "M16 read",
+      "passed": true
+    },
+    {
+      "id": "M17 catalog",
+      "passed": true
+    },
+    {
+      "id": "triggers.create",
+      "passed": true
+    },
+    {
+      "id": "triggers.get",
+      "passed": true
+    },
+    {
+      "id": "triggers.list",
+      "passed": true
+    },
+    {
+      "id": "triggers.set_event",
+      "passed": true
+    },
+    {
+      "id": "triggers.set_conditions",
+      "passed": true
+    },
+    {
+      "id": "triggers.bind",
+      "passed": true
+    },
+    {
+      "id": "triggers.enable",
+      "passed": true
+    },
+    {
+      "id": "triggers.disable",
+      "passed": true
+    },
+    {
+      "id": "triggers.test",
+      "passed": true
+    },
+    {
+      "id": "triggers.history",
+      "passed": true
+    },
+    {
+      "id": "M17 read",
+      "passed": true
+    },
+    {
+      "id": "M18 catalog",
+      "passed": true
+    },
+    {
+      "id": "forms.create",
+      "passed": true
+    },
+    {
+      "id": "forms.get",
+      "passed": true
+    },
+    {
+      "id": "forms.list",
+      "passed": true
+    },
+    {
+      "id": "forms.add_field",
+      "passed": true
+    },
+    {
+      "id": "forms.update_field",
+      "passed": true
+    },
+    {
+      "id": "forms.reorder",
+      "passed": true
+    },
+    {
+      "id": "forms.set_rules",
+      "passed": true
+    },
+    {
+      "id": "forms.publish",
+      "passed": true
+    },
+    {
+      "id": "forms.submit",
+      "passed": true
+    },
+    {
+      "id": "forms.submissions",
+      "passed": true
+    },
+    {
+      "id": "M18 read",
+      "passed": true
+    },
+    {
+      "id": "M19 catalog",
+      "passed": true
+    },
+    {
+      "id": "surveys.create",
+      "passed": true
+    },
+    {
+      "id": "surveys.get",
+      "passed": true
+    },
+    {
+      "id": "surveys.list",
+      "passed": true
+    },
+    {
+      "id": "surveys.add_question",
+      "passed": true
+    },
+    {
+      "id": "surveys.update_question",
+      "passed": true
+    },
+    {
+      "id": "surveys.set_branches",
+      "passed": true
+    },
+    {
+      "id": "surveys.publish",
+      "passed": true
+    },
+    {
+      "id": "surveys.close",
+      "passed": true
+    },
+    {
+      "id": "surveys.submit",
+      "passed": true
+    },
+    {
+      "id": "surveys.summary",
+      "passed": true
+    },
+    {
+      "id": "M19 read",
+      "passed": true
+    },
+    {
+      "id": "M20 catalog",
+      "passed": true
+    },
+    {
+      "id": "calendars.create",
+      "passed": true
+    },
+    {
+      "id": "calendars.get",
+      "passed": true
+    },
+    {
+      "id": "calendars.list",
+      "passed": true
+    },
+    {
+      "id": "calendars.update",
+      "passed": true
+    },
+    {
+      "id": "calendars.set_timezone",
+      "passed": true
+    },
+    {
+      "id": "calendars.assign_host",
+      "passed": true
+    },
+    {
+      "id": "calendars.set_duration",
+      "passed": true
+    },
+    {
+      "id": "calendars.set_buffer",
+      "passed": true
+    },
+    {
+      "id": "calendars.set_visibility",
+      "passed": true
+    },
+    {
+      "id": "calendars.archive",
+      "passed": true
+    },
+    {
+      "id": "M20 read",
+      "passed": true
+    },
+    {
+      "id": "M21 catalog",
+      "passed": true
+    },
+    {
+      "id": "appointments.create",
+      "passed": true
+    },
+    {
+      "id": "appointments.get",
+      "passed": true
+    },
+    {
+      "id": "appointments.search",
+      "passed": true
+    },
+    {
+      "id": "appointments.reschedule",
+      "passed": true
+    },
+    {
+      "id": "appointments.cancel",
+      "passed": true
+    },
+    {
+      "id": "appointments.assign_host",
+      "passed": true
+    },
+    {
+      "id": "appointments.add_attendee",
+      "passed": true
+    },
+    {
+      "id": "appointments.remove_attendee",
+      "passed": true
+    },
+    {
+      "id": "appointments.mark_no_show",
+      "passed": true
+    },
+    {
+      "id": "appointments.complete",
+      "passed": true
+    },
+    {
+      "id": "M21 read",
+      "passed": true
+    },
+    {
+      "id": "M22 catalog",
+      "passed": true
+    },
+    {
+      "id": "availability.set_weekly",
+      "passed": true
+    },
+    {
+      "id": "availability.get",
+      "passed": true
+    },
+    {
+      "id": "availability.add_override",
+      "passed": true
+    },
+    {
+      "id": "availability.remove_override",
+      "passed": true
+    },
+    {
+      "id": "availability.block",
+      "passed": true
+    },
+    {
+      "id": "availability.unblock",
+      "passed": true
+    },
+    {
+      "id": "availability.set_notice",
+      "passed": true
+    },
+    {
+      "id": "availability.set_horizon",
+      "passed": true
+    },
+    {
+      "id": "availability.find_slots",
+      "passed": true
+    },
+    {
+      "id": "availability.check_conflicts",
+      "passed": true
+    },
+    {
+      "id": "M22 read",
+      "passed": true
+    },
+    {
+      "id": "M23 catalog",
+      "passed": true
+    },
+    {
+      "id": "booking_pages.create",
+      "passed": true
+    },
+    {
+      "id": "booking_pages.get",
+      "passed": true
+    },
+    {
+      "id": "booking_pages.list",
+      "passed": true
+    },
+    {
+      "id": "booking_pages.update",
+      "passed": true
+    },
+    {
+      "id": "booking_pages.link_calendar",
+      "passed": true
+    },
+    {
+      "id": "booking_pages.set_intake",
+      "passed": true
+    },
+    {
+      "id": "booking_pages.set_message",
+      "passed": true
+    },
+    {
+      "id": "booking_pages.set_redirect",
+      "passed": true
+    },
+    {
+      "id": "booking_pages.publish",
+      "passed": true
+    },
+    {
+      "id": "booking_pages.unpublish",
+      "passed": true
+    },
+    {
+      "id": "M23 read",
+      "passed": true
+    },
+    {
+      "id": "M24 catalog",
+      "passed": true
+    },
+    {
+      "id": "events.create",
+      "passed": true
+    },
+    {
+      "id": "events.get",
+      "passed": true
+    },
+    {
+      "id": "events.search",
+      "passed": true
+    },
+    {
+      "id": "events.update",
+      "passed": true
+    },
+    {
+      "id": "events.set_capacity",
+      "passed": true
+    },
+    {
+      "id": "events.register",
+      "passed": true
+    },
+    {
+      "id": "events.cancel_registration",
+      "passed": true
+    },
+    {
+      "id": "events.waitlist",
+      "passed": true
+    },
+    {
+      "id": "events.promote",
+      "passed": true
+    },
+    {
+      "id": "events.check_in",
+      "passed": true
+    },
+    {
+      "id": "M24 read",
+      "passed": true
+    },
+    {
+      "id": "M25 catalog",
+      "passed": true
+    },
+    {
+      "id": "products.create",
+      "passed": true
+    },
+    {
+      "id": "products.get",
+      "passed": true
+    },
+    {
+      "id": "products.search",
+      "passed": true
+    },
+    {
+      "id": "products.update",
+      "passed": true
+    },
+    {
+      "id": "products.archive",
+      "passed": true
+    },
+    {
+      "id": "products.add_variant",
+      "passed": true
+    },
+    {
+      "id": "products.update_variant",
+      "passed": true
+    },
+    {
+      "id": "products.set_sku",
+      "passed": true
+    },
+    {
+      "id": "products.set_inventory",
+      "passed": true
+    },
+    {
+      "id": "products.availability",
+      "passed": true
+    },
+    {
+      "id": "M25 read",
+      "passed": true
+    },
+    {
+      "id": "M26 catalog",
+      "passed": true
+    },
+    {
+      "id": "prices.create",
+      "passed": true
+    },
+    {
+      "id": "prices.get",
+      "passed": true
+    },
+    {
+      "id": "prices.list",
+      "passed": true
+    },
+    {
+      "id": "prices.rename",
+      "passed": true
+    },
+    {
+      "id": "prices.set_amount",
+      "passed": true
+    },
+    {
+      "id": "prices.set_currency",
+      "passed": true
+    },
+    {
+      "id": "prices.set_interval",
+      "passed": true
+    },
+    {
+      "id": "prices.set_trial",
+      "passed": true
+    },
+    {
+      "id": "prices.set_default",
+      "passed": true
+    },
+    {
+      "id": "prices.archive",
+      "passed": true
+    },
+    {
+      "id": "M26 read",
+      "passed": true
+    },
+    {
+      "id": "M27 catalog",
+      "passed": true
+    },
+    {
+      "id": "quotes.create",
+      "passed": true
+    },
+    {
+      "id": "quotes.get",
+      "passed": true
+    },
+    {
+      "id": "quotes.search",
+      "passed": true
+    },
+    {
+      "id": "quotes.add_line",
+      "passed": true
+    },
+    {
+      "id": "quotes.update_line",
+      "passed": true
+    },
+    {
+      "id": "quotes.set_expiry",
+      "passed": true
+    },
+    {
+      "id": "quotes.apply_discount",
+      "passed": true
+    },
+    {
+      "id": "quotes.send",
+      "passed": true
+    },
+    {
+      "id": "quotes.accept",
+      "passed": true
+    },
+    {
+      "id": "quotes.convert",
+      "passed": true
+    },
+    {
+      "id": "M27 read",
+      "passed": true
+    },
+    {
+      "id": "M28 catalog",
+      "passed": true
+    },
+    {
+      "id": "invoices.create",
+      "passed": true
+    },
+    {
+      "id": "invoices.get",
+      "passed": true
+    },
+    {
+      "id": "invoices.search",
+      "passed": true
+    },
+    {
+      "id": "invoices.add_line",
+      "passed": true
+    },
+    {
+      "id": "invoices.update",
+      "passed": true
+    },
+    {
+      "id": "invoices.set_due_date",
+      "passed": true
+    },
+    {
+      "id": "invoices.issue",
+      "passed": true
+    },
+    {
+      "id": "invoices.remind",
+      "passed": true
+    },
+    {
+      "id": "invoices.void",
+      "passed": true
+    },
+    {
+      "id": "invoices.overdue",
+      "passed": true
+    },
+    {
+      "id": "M28 read",
+      "passed": true
+    },
+    {
+      "id": "M29 catalog",
+      "passed": true
+    },
+    {
+      "id": "payments.create_request",
+      "passed": true
+    },
+    {
+      "id": "payments.get_request",
+      "passed": true
+    },
+    {
+      "id": "payments.cancel_request",
+      "passed": true
+    },
+    {
+      "id": "payments.record",
+      "passed": true
+    },
+    {
+      "id": "payments.get",
+      "passed": true
+    },
+    {
+      "id": "payments.search",
+      "passed": true
+    },
+    {
+      "id": "payments.allocate",
+      "passed": true
+    },
+    {
+      "id": "payments.remove_allocation",
+      "passed": true
+    },
+    {
+      "id": "payments.receipt",
+      "passed": true
+    },
+    {
+      "id": "payments.failure",
+      "passed": true
+    },
+    {
+      "id": "M29 read",
+      "passed": true
+    },
+    {
+      "id": "M30 catalog",
+      "passed": true
+    },
+    {
+      "id": "subscriptions.create",
+      "passed": true
+    },
+    {
+      "id": "subscriptions.get",
+      "passed": true
+    },
+    {
+      "id": "subscriptions.search",
+      "passed": true
+    },
+    {
+      "id": "subscriptions.change_plan",
+      "passed": true
+    },
+    {
+      "id": "subscriptions.set_quantity",
+      "passed": true
+    },
+    {
+      "id": "subscriptions.set_trial_end",
+      "passed": true
+    },
+    {
+      "id": "subscriptions.pause",
+      "passed": true
+    },
+    {
+      "id": "subscriptions.resume",
+      "passed": true
+    },
+    {
+      "id": "subscriptions.cancel",
+      "passed": true
+    },
+    {
+      "id": "subscriptions.preview",
+      "passed": true
+    },
+    {
+      "id": "M30 read",
+      "passed": true
+    },
+    {
+      "id": "M31 catalog",
+      "passed": true
+    },
+    {
+      "id": "coupons.create",
+      "passed": true
+    },
+    {
+      "id": "coupons.get",
+      "passed": true
+    },
+    {
+      "id": "coupons.search",
+      "passed": true
+    },
+    {
+      "id": "coupons.describe",
+      "passed": true
+    },
+    {
+      "id": "coupons.set_discount",
+      "passed": true
+    },
+    {
+      "id": "coupons.set_window",
+      "passed": true
+    },
+    {
+      "id": "coupons.set_limit",
+      "passed": true
+    },
+    {
+      "id": "coupons.restrict",
+      "passed": true
+    },
+    {
+      "id": "coupons.validate",
+      "passed": true
+    },
+    {
+      "id": "coupons.deactivate",
+      "passed": true
+    },
+    {
+      "id": "M31 read",
+      "passed": true
+    },
+    {
+      "id": "M32 catalog",
+      "passed": true
+    },
+    {
+      "id": "orders.create",
+      "passed": true
+    },
+    {
+      "id": "orders.get",
+      "passed": true
+    },
+    {
+      "id": "orders.search",
+      "passed": true
+    },
+    {
+      "id": "orders.add_line",
+      "passed": true
+    },
+    {
+      "id": "orders.set_quantity",
+      "passed": true
+    },
+    {
+      "id": "orders.set_address",
+      "passed": true
+    },
+    {
+      "id": "orders.apply_coupon",
+      "passed": true
+    },
+    {
+      "id": "orders.submit",
+      "passed": true
+    },
+    {
+      "id": "orders.cancel",
+      "passed": true
+    },
+    {
+      "id": "orders.fulfill",
+      "passed": true
+    },
+    {
+      "id": "M32 read",
+      "passed": true
+    },
+    {
+      "id": "M33 catalog",
+      "passed": true
+    },
+    {
+      "id": "refunds.create",
+      "passed": true
+    },
+    {
+      "id": "refunds.get",
+      "passed": true
+    },
+    {
+      "id": "refunds.search",
+      "passed": true
+    },
+    {
+      "id": "refunds.set_reason",
+      "passed": true
+    },
+    {
+      "id": "refunds.set_amount",
+      "passed": true
+    },
+    {
+      "id": "refunds.balance",
+      "passed": true
+    },
+    {
+      "id": "refunds.approve",
+      "passed": true
+    },
+    {
+      "id": "refunds.reject",
+      "passed": true
+    },
+    {
+      "id": "refunds.execute",
+      "passed": true
+    },
+    {
+      "id": "refunds.status",
+      "passed": true
+    },
+    {
+      "id": "M33 read",
+      "passed": true
+    },
+    {
+      "id": "M34 catalog",
+      "passed": true
+    },
+    {
+      "id": "tax_rules.create",
+      "passed": true
+    },
+    {
+      "id": "tax_rules.get",
+      "passed": true
+    },
+    {
+      "id": "tax_rules.list",
+      "passed": true
+    },
+    {
+      "id": "tax_rules.set_rate",
+      "passed": true
+    },
+    {
+      "id": "tax_rules.set_region",
+      "passed": true
+    },
+    {
+      "id": "tax_rules.set_category",
+      "passed": true
+    },
+    {
+      "id": "tax_rules.set_inclusive",
+      "passed": true
+    },
+    {
+      "id": "tax_rules.exempt",
+      "passed": true
+    },
+    {
+      "id": "tax_rules.calculate",
+      "passed": true
+    },
+    {
+      "id": "tax_rules.deactivate",
+      "passed": true
+    },
+    {
+      "id": "M34 read",
+      "passed": true
+    },
+    {
+      "id": "M35 catalog",
+      "passed": true
+    },
+    {
+      "id": "websites.create",
+      "passed": true
+    },
+    {
+      "id": "websites.get",
+      "passed": true
+    },
+    {
+      "id": "websites.list",
+      "passed": true
+    },
+    {
+      "id": "websites.rename",
+      "passed": true
+    },
+    {
+      "id": "websites.add_page",
+      "passed": true
+    },
+    {
+      "id": "websites.set_home",
+      "passed": true
+    },
+    {
+      "id": "websites.set_navigation",
+      "passed": true
+    },
+    {
+      "id": "websites.set_seo",
+      "passed": true
+    },
+    {
+      "id": "websites.publish",
+      "passed": true
+    },
+    {
+      "id": "websites.unpublish",
+      "passed": true
+    },
+    {
+      "id": "M35 read",
+      "passed": true
+    },
+    {
+      "id": "M36 catalog",
+      "passed": true
+    },
+    {
+      "id": "funnels.create",
+      "passed": true
+    },
+    {
+      "id": "funnels.get",
+      "passed": true
+    },
+    {
+      "id": "funnels.list",
+      "passed": true
+    },
+    {
+      "id": "funnels.add_step",
+      "passed": true
+    },
+    {
+      "id": "funnels.reorder",
+      "passed": true
+    },
+    {
+      "id": "funnels.remove_step",
+      "passed": true
+    },
+    {
+      "id": "funnels.link_page",
+      "passed": true
+    },
+    {
+      "id": "funnels.set_goal",
+      "passed": true
+    },
+    {
+      "id": "funnels.publish",
+      "passed": true
+    },
+    {
+      "id": "funnels.metrics",
+      "passed": true
+    },
+    {
+      "id": "M36 read",
+      "passed": true
+    },
+    {
+      "id": "M37 catalog",
+      "passed": true
+    },
+    {
+      "id": "landing_pages.create",
+      "passed": true
+    },
+    {
+      "id": "landing_pages.get",
+      "passed": true
+    },
+    {
+      "id": "landing_pages.search",
+      "passed": true
+    },
+    {
+      "id": "landing_pages.update",
+      "passed": true
+    },
+    {
+      "id": "landing_pages.add_section",
+      "passed": true
+    },
+    {
+      "id": "landing_pages.reorder",
+      "passed": true
+    },
+    {
+      "id": "landing_pages.attach_form",
+      "passed": true
+    },
+    {
+      "id": "landing_pages.set_seo",
+      "passed": true
+    },
+    {
+      "id": "landing_pages.publish",
+      "passed": true
+    },
+    {
+      "id": "landing_pages.unpublish",
+      "passed": true
+    },
+    {
+      "id": "M37 read",
+      "passed": true
+    },
+    {
+      "id": "M38 catalog",
+      "passed": true
+    },
+    {
+      "id": "blogs.create",
+      "passed": true
+    },
+    {
+      "id": "blogs.get",
+      "passed": true
+    },
+    {
+      "id": "blogs.search",
+      "passed": true
+    },
+    {
+      "id": "blogs.update",
+      "passed": true
+    },
+    {
+      "id": "blogs.assign_author",
+      "passed": true
+    },
+    {
+      "id": "blogs.set_categories",
+      "passed": true
+    },
+    {
+      "id": "blogs.set_seo",
+      "passed": true
+    },
+    {
+      "id": "blogs.schedule",
+      "passed": true
+    },
+    {
+      "id": "blogs.publish",
+      "passed": true
+    },
+    {
+      "id": "blogs.unpublish",
+      "passed": true
+    },
+    {
+      "id": "M38 read",
+      "passed": true
+    },
+    {
+      "id": "M39 catalog",
+      "passed": true
+    },
+    {
+      "id": "media_assets.upload",
+      "passed": true
+    },
+    {
+      "id": "media_assets.get",
+      "passed": true
+    },
+    {
+      "id": "media_assets.search",
+      "passed": true
+    },
+    {
+      "id": "media_assets.rename",
+      "passed": true
+    },
+    {
+      "id": "media_assets.set_alt",
+      "passed": true
+    },
+    {
+      "id": "media_assets.move",
+      "passed": true
+    },
+    {
+      "id": "media_assets.replace",
+      "passed": true
+    },
+    {
+      "id": "media_assets.references",
+      "passed": true
+    },
+    {
+      "id": "media_assets.access_link",
+      "passed": true
+    },
+    {
+      "id": "media_assets.delete",
+      "passed": true
+    },
+    {
+      "id": "M39 read",
+      "passed": true
+    },
+    {
+      "id": "M40 catalog",
+      "passed": true
+    },
+    {
+      "id": "courses.create",
+      "passed": true
+    },
+    {
+      "id": "courses.get",
+      "passed": true
+    },
+    {
+      "id": "courses.search",
+      "passed": true
+    },
+    {
+      "id": "courses.update",
+      "passed": true
+    },
+    {
+      "id": "courses.add_section",
+      "passed": true
+    },
+    {
+      "id": "courses.reorder",
+      "passed": true
+    },
+    {
+      "id": "courses.assign_instructor",
+      "passed": true
+    },
+    {
+      "id": "courses.prerequisites",
+      "passed": true
+    },
+    {
+      "id": "courses.publish",
+      "passed": true
+    },
+    {
+      "id": "courses.archive",
+      "passed": true
+    },
+    {
+      "id": "M40 read",
+      "passed": true
+    },
+    {
+      "id": "M41 catalog",
+      "passed": true
+    },
+    {
+      "id": "lessons.create",
+      "passed": true
+    },
+    {
+      "id": "lessons.get",
+      "passed": true
+    },
+    {
+      "id": "lessons.search",
+      "passed": true
+    },
+    {
+      "id": "lessons.update",
+      "passed": true
+    },
+    {
+      "id": "lessons.attach",
+      "passed": true
+    },
+    {
+      "id": "lessons.move",
+      "passed": true
+    },
+    {
+      "id": "lessons.schedule",
+      "passed": true
+    },
+    {
+      "id": "lessons.criteria",
+      "passed": true
+    },
+    {
+      "id": "lessons.publish",
+      "passed": true
+    },
+    {
+      "id": "lessons.unpublish",
+      "passed": true
+    },
+    {
+      "id": "M41 read",
+      "passed": true
+    },
+    {
+      "id": "M42 catalog",
+      "passed": true
+    },
+    {
+      "id": "enrollments.enroll",
+      "passed": true
+    },
+    {
+      "id": "enrollments.get",
+      "passed": true
+    },
+    {
+      "id": "enrollments.search",
+      "passed": true
+    },
+    {
+      "id": "enrollments.set_expiry",
+      "passed": true
+    },
+    {
+      "id": "enrollments.suspend",
+      "passed": true
+    },
+    {
+      "id": "enrollments.resume",
+      "passed": true
+    },
+    {
+      "id": "enrollments.revoke",
+      "passed": true
+    },
+    {
+      "id": "enrollments.complete",
+      "passed": true
+    },
+    {
+      "id": "enrollments.progress",
+      "passed": true
+    },
+    {
+      "id": "enrollments.certificate",
+      "passed": true
+    },
+    {
+      "id": "M42 read",
+      "passed": true
+    },
+    {
+      "id": "M43 catalog",
+      "passed": true
+    },
+    {
+      "id": "communities.create",
+      "passed": true
+    },
+    {
+      "id": "communities.get",
+      "passed": true
+    },
+    {
+      "id": "communities.guidelines",
+      "passed": true
+    },
+    {
+      "id": "communities.channel",
+      "passed": true
+    },
+    {
+      "id": "communities.join",
+      "passed": true
+    },
+    {
+      "id": "communities.leave",
+      "passed": true
+    },
+    {
+      "id": "communities.post",
+      "passed": true
+    },
+    {
+      "id": "communities.reply",
+      "passed": true
+    },
+    {
+      "id": "communities.pin",
+      "passed": true
+    },
+    {
+      "id": "communities.remove",
+      "passed": true
+    },
+    {
+      "id": "M43 read",
+      "passed": true
+    },
+    {
+      "id": "M44 catalog",
+      "passed": true
+    },
+    {
+      "id": "memberships.create",
+      "passed": true
+    },
+    {
+      "id": "memberships.get",
+      "passed": true
+    },
+    {
+      "id": "memberships.list",
+      "passed": true
+    },
+    {
+      "id": "memberships.describe",
+      "passed": true
+    },
+    {
+      "id": "memberships.add_entitlement",
+      "passed": true
+    },
+    {
+      "id": "memberships.remove_entitlement",
+      "passed": true
+    },
+    {
+      "id": "memberships.grant",
+      "passed": true
+    },
+    {
+      "id": "memberships.set_expiry",
+      "passed": true
+    },
+    {
+      "id": "memberships.revoke",
+      "passed": true
+    },
+    {
+      "id": "memberships.access",
+      "passed": true
+    },
+    {
+      "id": "M44 read",
+      "passed": true
+    },
+    {
+      "id": "M45 catalog",
+      "passed": true
+    },
+    {
+      "id": "reviews.create",
+      "passed": true
+    },
+    {
+      "id": "reviews.send",
+      "passed": true
+    },
+    {
+      "id": "reviews.cancel",
+      "passed": true
+    },
+    {
+      "id": "reviews.requests",
+      "passed": true
+    },
+    {
+      "id": "reviews.record",
+      "passed": true
+    },
+    {
+      "id": "reviews.search",
+      "passed": true
+    },
+    {
+      "id": "reviews.get",
+      "passed": true
+    },
+    {
+      "id": "reviews.draft",
+      "passed": true
+    },
+    {
+      "id": "reviews.publish",
+      "passed": true
+    },
+    {
+      "id": "reviews.summary",
+      "passed": true
+    },
+    {
+      "id": "M45 read",
+      "passed": true
+    },
+    {
+      "id": "M46 catalog",
+      "passed": true
+    },
+    {
+      "id": "business_listings.create",
+      "passed": true
+    },
+    {
+      "id": "business_listings.get",
+      "passed": true
+    },
+    {
+      "id": "business_listings.search",
+      "passed": true
+    },
+    {
+      "id": "business_listings.set_name",
+      "passed": true
+    },
+    {
+      "id": "business_listings.set_address",
+      "passed": true
+    },
+    {
+      "id": "business_listings.set_phone",
+      "passed": true
+    },
+    {
+      "id": "business_listings.set_hours",
+      "passed": true
+    },
+    {
+      "id": "business_listings.set_categories",
+      "passed": true
+    },
+    {
+      "id": "business_listings.publish",
+      "passed": true
+    },
+    {
+      "id": "business_listings.status",
+      "passed": true
+    },
+    {
+      "id": "M46 read",
+      "passed": true
+    },
+    {
+      "id": "M47 catalog",
+      "passed": true
+    },
+    {
+      "id": "support_tickets.create",
+      "passed": true
+    },
+    {
+      "id": "support_tickets.get",
+      "passed": true
+    },
+    {
+      "id": "support_tickets.search",
+      "passed": true
+    },
+    {
+      "id": "support_tickets.assign",
+      "passed": true
+    },
+    {
+      "id": "support_tickets.priority",
+      "passed": true
+    },
+    {
+      "id": "support_tickets.set_status",
+      "passed": true
+    },
+    {
+      "id": "support_tickets.note",
+      "passed": true
+    },
+    {
+      "id": "support_tickets.reply",
+      "passed": true
+    },
+    {
+      "id": "support_tickets.link",
+      "passed": true
+    },
+    {
+      "id": "support_tickets.sla",
+      "passed": true
+    },
+    {
+      "id": "M47 read",
+      "passed": true
+    },
+    {
+      "id": "M48 catalog",
+      "passed": true
+    },
+    {
+      "id": "users.invite",
+      "passed": true
+    },
+    {
+      "id": "users.get",
+      "passed": true
+    },
+    {
+      "id": "users.list",
+      "passed": true
+    },
+    {
+      "id": "users.update",
+      "passed": true
+    },
+    {
+      "id": "users.assign_role",
+      "passed": true
+    },
+    {
+      "id": "users.revoke_role",
+      "passed": true
+    },
+    {
+      "id": "users.deactivate",
+      "passed": true
+    },
+    {
+      "id": "users.reactivate",
+      "passed": true
+    },
+    {
+      "id": "users.permissions",
+      "passed": true
+    },
+    {
+      "id": "users.audit",
+      "passed": true
+    },
+    {
+      "id": "M48 read",
+      "passed": true
+    },
+    {
+      "id": "M49 catalog",
+      "passed": true
+    },
+    {
+      "id": "teams.create",
+      "passed": true
+    },
+    {
+      "id": "teams.get",
+      "passed": true
+    },
+    {
+      "id": "teams.list",
+      "passed": true
+    },
+    {
+      "id": "teams.rename",
+      "passed": true
+    },
+    {
+      "id": "teams.add",
+      "passed": true
+    },
+    {
+      "id": "teams.remove",
+      "passed": true
+    },
+    {
+      "id": "teams.manager",
+      "passed": true
+    },
+    {
+      "id": "teams.strategy",
+      "passed": true
+    },
+    {
+      "id": "teams.workload",
+      "passed": true
+    },
+    {
+      "id": "teams.archive",
+      "passed": true
+    },
+    {
+      "id": "M49 read",
+      "passed": true
+    },
+    {
+      "id": "M50 catalog",
+      "passed": true
+    },
+    {
+      "id": "reports.create",
+      "passed": true
+    },
+    {
+      "id": "reports.get",
+      "passed": true
+    },
+    {
+      "id": "reports.list",
+      "passed": true
+    },
+    {
+      "id": "reports.filters",
+      "passed": true
+    },
+    {
+      "id": "reports.range",
+      "passed": true
+    },
+    {
+      "id": "reports.group",
+      "passed": true
+    },
+    {
+      "id": "reports.run",
+      "passed": true
+    },
+    {
+      "id": "reports.compare",
+      "passed": true
+    },
+    {
+      "id": "reports.export",
+      "passed": true
+    },
+    {
+      "id": "reports.schedule",
+      "passed": true
+    },
+    {
+      "id": "M50 read",
+      "passed": true
+    },
+    {
+      "id": "contact lifecycle",
+      "passed": true
+    }
+  ],
+  "failed": 0,
+  "discovery": {
+    "hits": 104,
+    "total": 104,
+    "cases": [
+      {
+        "query": "Find Sarah Morgan and tell me her phone number",
+        "context": "",
+        "expected": [
+          "contacts.search"
+        ],
+        "actions": [
+          "availability.find_slots",
+          "contacts.search",
+          "companies.search",
+          "leads.search",
+          "conversations.search",
+          "sms.search",
+          "business_listings.set_phone",
+          "opportunities.search",
+          "tasks.search",
+          "notes.search"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Change her phone to +12025550108",
+        "context": "Find Sarah Morgan in contacts. Found contact Sarah Morgan.",
+        "expected": [
+          "contacts.update"
+        ],
+        "actions": [
+          "business_listings.set_phone",
+          "contacts.update",
+          "subscriptions.change_plan",
+          "companies.update",
+          "leads.update",
+          "smart_lists.update_rules",
+          "forms.update_field",
+          "contacts.search",
+          "contacts.create",
+          "contacts.get"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Find the company with domain northstar.example.test",
+        "context": "",
+        "expected": [
+          "companies.search"
+        ],
+        "actions": [
+          "companies.search",
+          "companies.update",
+          "companies.create",
+          "companies.get",
+          "companies.archive",
+          "companies.link_contact",
+          "companies.unlink_contact",
+          "companies.merge",
+          "companies.list_contacts",
+          "availability.find_slots"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Who works at that company?",
+        "context": "We created a company named Northstar.",
+        "expected": [
+          "companies.list_contacts"
+        ],
+        "actions": [
+          "companies.search",
+          "companies.create",
+          "companies.get",
+          "companies.update",
+          "companies.archive",
+          "companies.link_contact",
+          "companies.unlink_contact",
+          "companies.merge",
+          "companies.list_contacts",
+          "companies.assign_manager"
+        ],
+        "missing": []
+      },
+      {
+        "query": "List new leads from Facebook",
+        "context": "",
+        "expected": [
+          "leads.search"
+        ],
+        "actions": [
+          "leads.search",
+          "smart_lists.list",
+          "smart_lists.duplicate",
+          "leads.create",
+          "leads.get",
+          "leads.assign_owner",
+          "leads.update_score",
+          "leads.disqualify",
+          "leads.convert",
+          "smart_lists.get"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Convert this qualified lead into a deal",
+        "context": "",
+        "expected": [
+          "leads.convert"
+        ],
+        "actions": [
+          "leads.convert",
+          "leads.get",
+          "leads.assign_owner",
+          "leads.update_score",
+          "leads.disqualify",
+          "leads.create",
+          "leads.search",
+          "leads.update",
+          "leads.set_source",
+          "quotes.convert"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Show open opportunities",
+        "context": "",
+        "expected": [
+          "opportunities.search"
+        ],
+        "actions": [
+          "opportunities.search",
+          "opportunities.move_stage",
+          "opportunities.mark_won",
+          "opportunities.mark_lost",
+          "opportunities.reopen",
+          "opportunities.create",
+          "opportunities.get",
+          "opportunities.update_value",
+          "opportunities.assign_owner",
+          "appointments.mark_no_show"
+        ],
+        "missing": []
+      },
+      {
+        "query": "We just won this sales opportunity",
+        "context": "",
+        "expected": [
+          "opportunities.mark_won"
+        ],
+        "actions": [
+          "opportunities.mark_won",
+          "opportunities.reopen",
+          "opportunities.create",
+          "opportunities.get",
+          "opportunities.search",
+          "opportunities.update_value",
+          "opportunities.move_stage",
+          "opportunities.assign_owner",
+          "opportunities.mark_lost",
+          "opportunities.set_close_date"
+        ],
+        "missing": []
+      },
+      {
+        "query": "List my sales pipelines",
+        "context": "",
+        "expected": [
+          "pipelines.list"
+        ],
+        "actions": [
+          "pipelines.list",
+          "smart_lists.list",
+          "pipelines.create",
+          "pipelines.rename",
+          "pipelines.archive",
+          "pipelines.rename_stage",
+          "smart_lists.get",
+          "smart_lists.duplicate",
+          "pipelines.get",
+          "pipelines.add_stage"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Add a stage to the sales pipeline",
+        "context": "",
+        "expected": [
+          "pipelines.add_stage"
+        ],
+        "actions": [
+          "pipelines.add_stage",
+          "pipelines.create",
+          "pipelines.rename_stage",
+          "pipelines.reorder_stages",
+          "pipelines.remove_stage",
+          "pipelines.list",
+          "pipelines.rename",
+          "opportunities.move_stage",
+          "pipelines.get",
+          "pipelines.archive"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Which tasks are due tomorrow?",
+        "context": "",
+        "expected": [
+          "tasks.search"
+        ],
+        "actions": [
+          "tasks.set_due_date",
+          "tasks.create",
+          "tasks.search",
+          "tasks.get",
+          "tasks.update_description",
+          "tasks.complete",
+          "tasks.cancel",
+          "tasks.assign_owner",
+          "tasks.set_priority",
+          "tasks.reopen"
+        ],
+        "missing": []
+      },
+      {
+        "query": "I finished the follow up task. Mark it complete.",
+        "context": "",
+        "expected": [
+          "tasks.complete"
+        ],
+        "actions": [
+          "tasks.complete",
+          "tasks.create",
+          "tasks.get",
+          "tasks.search",
+          "tasks.update_description",
+          "tasks.cancel",
+          "tasks.assign_owner",
+          "tasks.set_due_date",
+          "tasks.set_priority",
+          "tasks.reopen"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Find notes about a renewal",
+        "context": "",
+        "expected": [
+          "notes.search"
+        ],
+        "actions": [
+          "notes.search",
+          "notes.pin",
+          "notes.unpin",
+          "notes.create",
+          "notes.get",
+          "notes.delete",
+          "notes.attach",
+          "notes.detach",
+          "notes.update",
+          "notes.history"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Show previous revisions of that note",
+        "context": "",
+        "expected": [
+          "notes.history"
+        ],
+        "actions": [
+          "notes.search",
+          "notes.history",
+          "notes.delete",
+          "notes.pin",
+          "notes.unpin",
+          "notes.create",
+          "notes.get",
+          "notes.update",
+          "notes.attach",
+          "notes.detach"
+        ],
+        "missing": []
+      },
+      {
+        "query": "List my tags",
+        "context": "",
+        "expected": [
+          "tags.list"
+        ],
+        "actions": [
+          "tags.list",
+          "tags.list_records",
+          "smart_lists.list",
+          "tags.set_color",
+          "tags.remove",
+          "tags.usage",
+          "smart_lists.create",
+          "smart_lists.get",
+          "smart_lists.duplicate",
+          "pipelines.list"
+        ],
+        "missing": []
+      },
+      {
+        "query": "How many records use this tag?",
+        "context": "",
+        "expected": [
+          "tags.usage"
+        ],
+        "actions": [
+          "tags.usage",
+          "tags.list_records",
+          "tags.apply",
+          "tags.remove",
+          "tags.list",
+          "smart_lists.count",
+          "tags.rename",
+          "tags.set_color",
+          "tags.delete_unused",
+          "payments.record"
+        ],
+        "missing": []
+      },
+      {
+        "query": "List saved smart lists",
+        "context": "",
+        "expected": [
+          "smart_lists.list"
+        ],
+        "actions": [
+          "smart_lists.list",
+          "smart_lists.get",
+          "smart_lists.duplicate",
+          "smart_lists.delete",
+          "smart_lists.create",
+          "smart_lists.rename",
+          "smart_lists.update_rules",
+          "smart_lists.count",
+          "smart_lists.preview",
+          "smart_lists.export"
+        ],
+        "missing": []
+      },
+      {
+        "query": "How many contacts match this smart list?",
+        "context": "",
+        "expected": [
+          "smart_lists.count"
+        ],
+        "actions": [
+          "smart_lists.list",
+          "smart_lists.get",
+          "smart_lists.count",
+          "smart_lists.duplicate",
+          "smart_lists.create",
+          "smart_lists.rename",
+          "smart_lists.delete",
+          "companies.list_contacts",
+          "contacts.search",
+          "smart_lists.update_rules"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Which custom fields exist for a contact?",
+        "context": "",
+        "expected": [
+          "custom_fields.list"
+        ],
+        "actions": [
+          "custom_fields.create",
+          "custom_fields.archive",
+          "custom_fields.get",
+          "custom_fields.list",
+          "custom_fields.rename",
+          "custom_fields.set_help",
+          "custom_fields.set_validation",
+          "custom_fields.set_value",
+          "custom_fields.add_option",
+          "custom_fields.retire_option"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Set that custom field value to 500",
+        "context": "",
+        "expected": [
+          "custom_fields.set_value"
+        ],
+        "actions": [
+          "custom_fields.set_value",
+          "custom_fields.set_validation",
+          "custom_fields.set_help",
+          "custom_fields.archive",
+          "custom_fields.create",
+          "custom_fields.get",
+          "custom_fields.rename",
+          "custom_fields.list",
+          "custom_fields.add_option",
+          "custom_fields.retire_option"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Search conversations by phone",
+        "context": "",
+        "expected": [
+          "conversations.search"
+        ],
+        "actions": [
+          "conversations.search",
+          "conversations.mark_read",
+          "conversations.mark_unread",
+          "conversations.close",
+          "conversations.reopen",
+          "sms.search",
+          "contacts.search",
+          "companies.search",
+          "leads.search",
+          "conversations.get"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Which customers are still waiting for a reply?",
+        "context": "",
+        "expected": [
+          "conversations.unanswered"
+        ],
+        "actions": [
+          "communities.reply",
+          "support_tickets.reply",
+          "tax_rules.exempt",
+          "reviews.record",
+          "conversations.comment",
+          "conversations.summarize",
+          "conversations.unanswered",
+          "conversations.search",
+          "sms.receive",
+          "email.receive"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Find my scheduled SMS messages",
+        "context": "",
+        "expected": [
+          "sms.search"
+        ],
+        "actions": [
+          "sms.search",
+          "sms.cancel",
+          "sms.status",
+          "sms.opt_out",
+          "email.search",
+          "sms.preview",
+          "sms.send",
+          "sms.schedule",
+          "sms.get",
+          "campaigns.add_message"
+        ],
+        "missing": []
+      },
+      {
+        "query": "How many segments does this SMS use?",
+        "context": "",
+        "expected": [
+          "sms.preview"
+        ],
+        "actions": [
+          "sms.send",
+          "sms.schedule",
+          "sms.preview",
+          "sms.get",
+          "sms.status",
+          "sms.opt_out",
+          "tags.usage",
+          "sms.draft",
+          "sms.cancel",
+          "sms.search"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Find my draft emails",
+        "context": "",
+        "expected": [
+          "email.search"
+        ],
+        "actions": [
+          "email.draft",
+          "email.search",
+          "email.send",
+          "email.schedule",
+          "email.preview",
+          "email.cancel",
+          "email.get",
+          "email.status",
+          "email.receive",
+          "email.unsubscribe"
+        ],
+        "missing": []
+      },
+      {
+        "query": "The customer unsubscribed from email",
+        "context": "",
+        "expected": [
+          "email.unsubscribe"
+        ],
+        "actions": [
+          "email.receive",
+          "email.send",
+          "email.schedule",
+          "email.cancel",
+          "email.get",
+          "email.search",
+          "email.status",
+          "email.unsubscribe",
+          "email.draft",
+          "email.preview"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Find SMS templates for renewal",
+        "context": "",
+        "expected": [
+          "templates.search"
+        ],
+        "actions": [
+          "templates.search",
+          "sms.search",
+          "sms.send",
+          "sms.schedule",
+          "sms.get",
+          "sms.status",
+          "sms.opt_out",
+          "templates.create",
+          "templates.get",
+          "templates.archive"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Render my welcome template using sample variables",
+        "context": "",
+        "expected": [
+          "templates.render"
+        ],
+        "actions": [
+          "templates.render",
+          "templates.define_variables",
+          "templates.validate",
+          "templates.duplicate",
+          "templates.create",
+          "templates.get",
+          "templates.search",
+          "templates.update",
+          "templates.archive",
+          "templates.restore"
+        ],
+        "missing": []
+      },
+      {
+        "query": "List all draft campaigns",
+        "context": "",
+        "expected": [
+          "campaigns.list"
+        ],
+        "actions": [
+          "campaigns.list",
+          "smart_lists.list",
+          "campaigns.create",
+          "smart_lists.create",
+          "smart_lists.get",
+          "smart_lists.duplicate",
+          "campaigns.set_audience",
+          "pipelines.list",
+          "smart_lists.rename",
+          "smart_lists.delete"
+        ],
+        "missing": []
+      },
+      {
+        "query": "How did the campaign perform?",
+        "context": "",
+        "expected": [
+          "campaigns.performance"
+        ],
+        "actions": [
+          "campaigns.performance",
+          "campaigns.create",
+          "campaigns.list",
+          "campaigns.get",
+          "campaigns.set_audience",
+          "campaigns.add_message",
+          "campaigns.schedule",
+          "campaigns.launch",
+          "campaigns.pause",
+          "campaigns.resume"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Show all workflows",
+        "context": "",
+        "expected": [
+          "workflows.list"
+        ],
+        "actions": [
+          "workflows.create",
+          "workflows.list",
+          "workflows.get",
+          "workflows.add_step",
+          "workflows.update_step",
+          "workflows.remove_step",
+          "workflows.validate",
+          "workflows.publish",
+          "workflows.pause",
+          "workflows.history"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Validate the steps of this workflow",
+        "context": "",
+        "expected": [
+          "workflows.validate"
+        ],
+        "actions": [
+          "workflows.add_step",
+          "workflows.update_step",
+          "workflows.remove_step",
+          "workflows.validate",
+          "workflows.create",
+          "workflows.get",
+          "workflows.history",
+          "workflows.list",
+          "workflows.publish",
+          "workflows.pause"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Show published surveys",
+        "context": "",
+        "expected": [
+          "surveys.list"
+        ],
+        "actions": [
+          "surveys.list",
+          "surveys.submit",
+          "surveys.summary",
+          "surveys.create",
+          "surveys.get",
+          "surveys.add_question",
+          "surveys.update_question",
+          "surveys.publish",
+          "surveys.close",
+          "appointments.mark_no_show"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Summarize survey responses",
+        "context": "",
+        "expected": [
+          "surveys.summary"
+        ],
+        "actions": [
+          "surveys.submit",
+          "surveys.summary",
+          "surveys.list",
+          "surveys.publish",
+          "surveys.close",
+          "surveys.create",
+          "surveys.get",
+          "surveys.add_question",
+          "surveys.update_question",
+          "conversations.summarize"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Find active subscriptions",
+        "context": "",
+        "expected": [
+          "subscriptions.search"
+        ],
+        "actions": [
+          "subscriptions.search",
+          "subscriptions.create",
+          "subscriptions.get",
+          "subscriptions.change_plan",
+          "subscriptions.set_quantity",
+          "subscriptions.set_trial_end",
+          "subscriptions.pause",
+          "subscriptions.resume",
+          "subscriptions.cancel",
+          "subscriptions.preview"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Preview the next subscription invoice",
+        "context": "",
+        "expected": [
+          "subscriptions.preview"
+        ],
+        "actions": [
+          "subscriptions.preview",
+          "invoices.create",
+          "invoices.search",
+          "invoices.add_line",
+          "invoices.update",
+          "invoices.remind",
+          "invoices.void",
+          "invoices.overdue",
+          "subscriptions.set_quantity",
+          "invoices.get"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Search discount coupons",
+        "context": "",
+        "expected": [
+          "coupons.search"
+        ],
+        "actions": [
+          "coupons.search",
+          "coupons.set_discount",
+          "coupons.create",
+          "coupons.describe",
+          "coupons.validate",
+          "coupons.deactivate",
+          "quotes.apply_discount",
+          "coupons.get",
+          "coupons.set_window",
+          "coupons.restrict"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Validate the coupon for a draft order",
+        "context": "",
+        "expected": [
+          "coupons.validate"
+        ],
+        "actions": [
+          "coupons.validate",
+          "orders.apply_coupon",
+          "orders.create",
+          "orders.search",
+          "orders.get",
+          "orders.set_quantity",
+          "orders.submit",
+          "orders.cancel",
+          "coupons.deactivate",
+          "orders.set_address"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Find all my submitted orders",
+        "context": "",
+        "expected": [
+          "orders.search"
+        ],
+        "actions": [
+          "orders.search",
+          "orders.create",
+          "orders.apply_coupon",
+          "orders.cancel",
+          "orders.fulfill",
+          "orders.get",
+          "orders.add_line",
+          "orders.set_quantity",
+          "orders.set_address",
+          "orders.submit"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Set order shipping address",
+        "context": "",
+        "expected": [
+          "orders.set_address"
+        ],
+        "actions": [
+          "orders.set_address",
+          "orders.set_quantity",
+          "business_listings.set_address",
+          "orders.apply_coupon",
+          "orders.create",
+          "orders.get",
+          "orders.search",
+          "orders.fulfill",
+          "tax_rules.set_region",
+          "contacts.set_communication_preferences"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Search refund requests",
+        "context": "",
+        "expected": [
+          "refunds.search"
+        ],
+        "actions": [
+          "refunds.search",
+          "refunds.get",
+          "refunds.approve",
+          "refunds.reject",
+          "refunds.create",
+          "refunds.set_reason",
+          "refunds.set_amount",
+          "refunds.execute",
+          "payments.create_request",
+          "payments.get_request"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Check the refundable payment balance",
+        "context": "",
+        "expected": [
+          "refunds.balance"
+        ],
+        "actions": [
+          "refunds.balance",
+          "payments.get_request",
+          "payments.record",
+          "payments.get",
+          "payments.remove_allocation",
+          "payments.receipt",
+          "availability.check_conflicts",
+          "payments.create_request",
+          "payments.cancel_request",
+          "payments.search"
+        ],
+        "missing": []
+      },
+      {
+        "query": "List tax rules for this region",
+        "context": "",
+        "expected": [
+          "tax_rules.list"
+        ],
+        "actions": [
+          "tax_rules.list",
+          "tax_rules.set_region",
+          "tax_rules.create",
+          "tax_rules.get",
+          "tax_rules.deactivate",
+          "tax_rules.set_category",
+          "tax_rules.set_rate",
+          "tax_rules.set_inclusive",
+          "tax_rules.exempt",
+          "tax_rules.calculate"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Calculate tax for this order",
+        "context": "",
+        "expected": [
+          "tax_rules.calculate"
+        ],
+        "actions": [
+          "tax_rules.calculate",
+          "orders.create",
+          "orders.search",
+          "orders.set_address",
+          "orders.apply_coupon",
+          "tax_rules.create",
+          "tax_rules.list",
+          "tax_rules.set_category",
+          "orders.get",
+          "orders.add_line"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Show websites",
+        "context": "",
+        "expected": [
+          "websites.list"
+        ],
+        "actions": [
+          "websites.list",
+          "websites.create",
+          "websites.get",
+          "websites.rename",
+          "websites.add_page",
+          "websites.set_home",
+          "websites.publish",
+          "websites.unpublish",
+          "appointments.mark_no_show",
+          "blogs.search"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Set the site home page for this website",
+        "context": "",
+        "expected": [
+          "websites.set_home"
+        ],
+        "actions": [
+          "websites.set_home",
+          "websites.add_page",
+          "websites.set_seo",
+          "landing_pages.set_seo",
+          "websites.set_navigation",
+          "booking_pages.set_intake",
+          "booking_pages.set_message",
+          "booking_pages.set_redirect",
+          "websites.get",
+          "booking_pages.create"
+        ],
+        "missing": []
+      },
+      {
+        "query": "List funnels",
+        "context": "",
+        "expected": [
+          "funnels.list"
+        ],
+        "actions": [
+          "funnels.list",
+          "smart_lists.list",
+          "smart_lists.get",
+          "smart_lists.duplicate",
+          "funnels.create",
+          "funnels.get",
+          "pipelines.list",
+          "smart_lists.create",
+          "smart_lists.rename",
+          "smart_lists.delete"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Get funnel conversion metrics",
+        "context": "",
+        "expected": [
+          "funnels.metrics"
+        ],
+        "actions": [
+          "funnels.metrics",
+          "funnels.get",
+          "funnels.set_goal",
+          "funnels.create",
+          "funnels.list",
+          "funnels.publish",
+          "companies.get",
+          "leads.get",
+          "funnels.add_step",
+          "funnels.reorder"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Search all landing pages",
+        "context": "",
+        "expected": [
+          "landing_pages.search"
+        ],
+        "actions": [
+          "landing_pages.search",
+          "landing_pages.create",
+          "landing_pages.unpublish",
+          "landing_pages.get",
+          "landing_pages.update",
+          "landing_pages.add_section",
+          "landing_pages.reorder",
+          "landing_pages.attach_form",
+          "landing_pages.set_seo",
+          "landing_pages.publish"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Attach a form to my landing page",
+        "context": "",
+        "expected": [
+          "landing_pages.attach_form"
+        ],
+        "actions": [
+          "landing_pages.attach_form",
+          "landing_pages.create",
+          "landing_pages.unpublish",
+          "landing_pages.get",
+          "landing_pages.search",
+          "landing_pages.update",
+          "landing_pages.add_section",
+          "landing_pages.reorder",
+          "landing_pages.set_seo",
+          "landing_pages.publish"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Search blog posts",
+        "context": "",
+        "expected": [
+          "blogs.search"
+        ],
+        "actions": [
+          "blogs.search",
+          "blogs.create",
+          "blogs.get",
+          "blogs.update",
+          "blogs.assign_author",
+          "blogs.set_categories",
+          "blogs.publish",
+          "blogs.unpublish",
+          "blogs.set_seo",
+          "blogs.schedule"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Schedule blog post publication",
+        "context": "",
+        "expected": [
+          "blogs.schedule"
+        ],
+        "actions": [
+          "blogs.schedule",
+          "blogs.create",
+          "blogs.get",
+          "blogs.publish",
+          "blogs.unpublish",
+          "blogs.search",
+          "blogs.update",
+          "blogs.assign_author",
+          "blogs.set_categories",
+          "blogs.set_seo"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Search the media assets folder",
+        "context": "",
+        "expected": [
+          "media_assets.search"
+        ],
+        "actions": [
+          "media_assets.search",
+          "media_assets.move",
+          "media_assets.upload",
+          "media_assets.rename",
+          "media_assets.get",
+          "media_assets.set_alt",
+          "media_assets.delete",
+          "media_assets.replace",
+          "media_assets.references",
+          "media_assets.access_link"
+        ],
+        "missing": []
+      },
+      {
+        "query": "List asset references",
+        "context": "",
+        "expected": [
+          "media_assets.references"
+        ],
+        "actions": [
+          "media_assets.references",
+          "media_assets.search",
+          "smart_lists.list",
+          "smart_lists.get",
+          "smart_lists.duplicate",
+          "media_assets.get",
+          "media_assets.set_alt",
+          "pipelines.list",
+          "smart_lists.create",
+          "smart_lists.rename"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Search courses",
+        "context": "",
+        "expected": [
+          "courses.search"
+        ],
+        "actions": [
+          "courses.search",
+          "courses.update",
+          "courses.prerequisites",
+          "courses.publish",
+          "courses.archive",
+          "blogs.search",
+          "courses.create",
+          "courses.get",
+          "courses.add_section",
+          "courses.reorder"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Publish a course",
+        "context": "",
+        "expected": [
+          "courses.publish"
+        ],
+        "actions": [
+          "courses.publish",
+          "courses.search",
+          "courses.update",
+          "courses.prerequisites",
+          "courses.archive",
+          "websites.publish",
+          "courses.create",
+          "courses.get",
+          "courses.add_section",
+          "courses.reorder"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Search lessons",
+        "context": "",
+        "expected": [
+          "lessons.search"
+        ],
+        "actions": [
+          "lessons.search",
+          "lessons.get",
+          "lessons.update",
+          "blogs.search",
+          "lessons.create",
+          "lessons.attach",
+          "lessons.move",
+          "lessons.schedule",
+          "lessons.criteria",
+          "lessons.publish"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Unpublish lesson",
+        "context": "",
+        "expected": [
+          "lessons.unpublish"
+        ],
+        "actions": [
+          "lessons.unpublish",
+          "lessons.get",
+          "lessons.search",
+          "lessons.update",
+          "lessons.create",
+          "lessons.attach",
+          "lessons.move",
+          "lessons.schedule",
+          "lessons.criteria",
+          "lessons.publish"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Search enrollments",
+        "context": "",
+        "expected": [
+          "enrollments.search"
+        ],
+        "actions": [
+          "enrollments.search",
+          "blogs.search",
+          "enrollments.get",
+          "enrollments.set_expiry",
+          "enrollments.suspend",
+          "enrollments.resume",
+          "enrollments.revoke",
+          "contacts.search",
+          "companies.search",
+          "leads.search"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Get learner progress",
+        "context": "",
+        "expected": [
+          "enrollments.progress"
+        ],
+        "actions": [
+          "enrollments.progress",
+          "companies.get",
+          "enrollments.get",
+          "contacts.get",
+          "leads.get",
+          "opportunities.get",
+          "pipelines.get",
+          "tasks.get",
+          "notes.get",
+          "smart_lists.get"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Create a discussion channel",
+        "context": "",
+        "expected": [
+          "communities.channel"
+        ],
+        "actions": [
+          "communities.channel",
+          "contacts.create",
+          "companies.create",
+          "opportunities.create",
+          "pipelines.create",
+          "tasks.create",
+          "tags.create",
+          "campaigns.create",
+          "forms.create",
+          "calendars.create"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Pin a community post",
+        "context": "",
+        "expected": [
+          "communities.pin"
+        ],
+        "actions": [
+          "communities.pin",
+          "communities.post",
+          "communities.reply",
+          "communities.join",
+          "communities.leave",
+          "communities.create",
+          "communities.get",
+          "communities.guidelines",
+          "communities.remove",
+          "notes.pin"
+        ],
+        "missing": []
+      },
+      {
+        "query": "List membership plans",
+        "context": "",
+        "expected": [
+          "memberships.list"
+        ],
+        "actions": [
+          "memberships.list",
+          "smart_lists.list",
+          "memberships.create",
+          "memberships.get",
+          "smart_lists.get",
+          "smart_lists.duplicate",
+          "memberships.add_entitlement",
+          "memberships.remove_entitlement",
+          "memberships.grant",
+          "pipelines.list"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Check member access",
+        "context": "",
+        "expected": [
+          "memberships.access"
+        ],
+        "actions": [
+          "memberships.access",
+          "availability.check_conflicts",
+          "events.check_in",
+          "media_assets.access_link",
+          "refunds.balance",
+          "teams.add",
+          "teams.remove",
+          "memberships.add_entitlement",
+          "memberships.remove_entitlement",
+          "sms.status"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Search reviews",
+        "context": "",
+        "expected": [
+          "reviews.search"
+        ],
+        "actions": [
+          "reviews.search",
+          "reviews.requests",
+          "reviews.record",
+          "reviews.summary",
+          "blogs.search",
+          "reviews.create",
+          "reviews.send",
+          "reviews.cancel",
+          "reviews.get",
+          "reviews.draft"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Get review rating summary",
+        "context": "",
+        "expected": [
+          "reviews.summary"
+        ],
+        "actions": [
+          "reviews.summary",
+          "reviews.get",
+          "surveys.summary",
+          "reviews.record",
+          "reviews.requests",
+          "reviews.search",
+          "companies.get",
+          "refunds.get",
+          "reviews.create",
+          "reviews.send"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Search business listings",
+        "context": "",
+        "expected": [
+          "business_listings.search"
+        ],
+        "actions": [
+          "business_listings.search",
+          "business_listings.create",
+          "business_listings.set_hours",
+          "business_listings.get",
+          "business_listings.publish",
+          "business_listings.set_name",
+          "business_listings.set_address",
+          "business_listings.set_phone",
+          "business_listings.set_categories",
+          "business_listings.status"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Get listing sync status",
+        "context": "",
+        "expected": [
+          "business_listings.status"
+        ],
+        "actions": [
+          "business_listings.status",
+          "business_listings.get",
+          "email.status",
+          "sms.status",
+          "refunds.status",
+          "business_listings.search",
+          "companies.get",
+          "business_listings.publish",
+          "tasks.get",
+          "sms.get"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Search support tickets",
+        "context": "",
+        "expected": [
+          "support_tickets.search"
+        ],
+        "actions": [
+          "support_tickets.search",
+          "support_tickets.create",
+          "support_tickets.note",
+          "support_tickets.get",
+          "support_tickets.assign",
+          "support_tickets.priority",
+          "support_tickets.set_status",
+          "support_tickets.reply",
+          "support_tickets.link",
+          "support_tickets.sla"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Get ticket SLA status",
+        "context": "",
+        "expected": [
+          "support_tickets.sla"
+        ],
+        "actions": [
+          "support_tickets.sla",
+          "support_tickets.get",
+          "support_tickets.set_status",
+          "email.status",
+          "sms.status",
+          "refunds.status",
+          "business_listings.status",
+          "support_tickets.search",
+          "companies.get",
+          "support_tickets.priority"
+        ],
+        "missing": []
+      },
+      {
+        "query": "List users",
+        "context": "",
+        "expected": [
+          "users.list"
+        ],
+        "actions": [
+          "users.list",
+          "smart_lists.list",
+          "users.permissions",
+          "smart_lists.get",
+          "smart_lists.duplicate",
+          "users.get",
+          "users.update",
+          "users.assign_role",
+          "users.revoke_role",
+          "pipelines.list"
+        ],
+        "missing": []
+      },
+      {
+        "query": "View user audit activity",
+        "context": "",
+        "expected": [
+          "users.audit"
+        ],
+        "actions": [
+          "users.audit",
+          "contacts.view_activity_timeline",
+          "users.get",
+          "users.update",
+          "users.assign_role",
+          "users.revoke_role",
+          "users.invite",
+          "users.list",
+          "users.deactivate",
+          "users.reactivate"
+        ],
+        "missing": []
+      },
+      {
+        "query": "List teams",
+        "context": "",
+        "expected": [
+          "teams.list"
+        ],
+        "actions": [
+          "teams.list",
+          "smart_lists.list",
+          "smart_lists.get",
+          "smart_lists.duplicate",
+          "teams.create",
+          "teams.rename",
+          "teams.manager",
+          "teams.workload",
+          "teams.archive",
+          "pipelines.list"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Get team workload",
+        "context": "",
+        "expected": [
+          "teams.workload"
+        ],
+        "actions": [
+          "teams.workload",
+          "teams.get",
+          "teams.archive",
+          "teams.create",
+          "teams.list",
+          "teams.rename",
+          "teams.manager",
+          "companies.get",
+          "teams.add",
+          "teams.remove"
+        ],
+        "missing": []
+      },
+      {
+        "query": "List saved reports",
+        "context": "",
+        "expected": [
+          "reports.list"
+        ],
+        "actions": [
+          "reports.list",
+          "smart_lists.list",
+          "reports.create",
+          "smart_lists.get",
+          "smart_lists.duplicate",
+          "smart_lists.delete",
+          "reports.get",
+          "reports.run",
+          "workflows.list",
+          "pipelines.list"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Compare report periods",
+        "context": "",
+        "expected": [
+          "reports.compare"
+        ],
+        "actions": [
+          "reports.compare",
+          "reports.list",
+          "reports.create",
+          "reports.get",
+          "reports.filters",
+          "reports.range",
+          "reports.group",
+          "reports.run",
+          "reports.export",
+          "reports.schedule"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Search products by SKU",
+        "context": "",
+        "expected": [
+          "products.search"
+        ],
+        "actions": [
+          "products.search",
+          "products.set_sku",
+          "products.create",
+          "products.get",
+          "products.update",
+          "products.archive",
+          "products.add_variant",
+          "products.update_variant",
+          "blogs.search",
+          "contacts.search"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Check inventory availability for this product variant",
+        "context": "",
+        "expected": [
+          "products.availability"
+        ],
+        "actions": [
+          "products.update_variant",
+          "products.add_variant",
+          "products.availability",
+          "products.set_inventory",
+          "availability.check_conflicts",
+          "products.get",
+          "products.search",
+          "products.set_sku",
+          "products.create",
+          "products.update"
+        ],
+        "missing": []
+      },
+      {
+        "query": "List prices for this product",
+        "context": "",
+        "expected": [
+          "prices.list"
+        ],
+        "actions": [
+          "prices.list",
+          "products.search",
+          "smart_lists.list",
+          "prices.create",
+          "prices.set_default",
+          "products.create",
+          "products.archive",
+          "smart_lists.get",
+          "smart_lists.duplicate",
+          "products.get"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Change the price billing interval to monthly",
+        "context": "",
+        "expected": [
+          "prices.set_interval"
+        ],
+        "actions": [
+          "prices.set_interval",
+          "prices.rename",
+          "prices.list",
+          "prices.create",
+          "prices.get",
+          "prices.set_default",
+          "prices.archive",
+          "prices.set_amount",
+          "prices.set_currency",
+          "subscriptions.change_plan"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Apply a discount to this quote",
+        "context": "",
+        "expected": [
+          "quotes.apply_discount"
+        ],
+        "actions": [
+          "quotes.apply_discount",
+          "quotes.create",
+          "quotes.get",
+          "quotes.accept",
+          "quotes.convert",
+          "quotes.search",
+          "quotes.add_line",
+          "quotes.update_line",
+          "quotes.set_expiry",
+          "quotes.send"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Convert that accepted quote to an invoice",
+        "context": "",
+        "expected": [
+          "quotes.convert"
+        ],
+        "actions": [
+          "quotes.convert",
+          "quotes.get",
+          "quotes.create",
+          "quotes.accept",
+          "invoices.create",
+          "invoices.get",
+          "invoices.search",
+          "invoices.add_line",
+          "invoices.update",
+          "invoices.remind"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Show overdue invoices",
+        "context": "",
+        "expected": [
+          "invoices.overdue"
+        ],
+        "actions": [
+          "invoices.overdue",
+          "invoices.search",
+          "invoices.create",
+          "invoices.add_line",
+          "invoices.update",
+          "invoices.remind",
+          "invoices.void",
+          "invoices.get",
+          "invoices.set_due_date",
+          "invoices.issue"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Set an invoice due date",
+        "context": "",
+        "expected": [
+          "invoices.set_due_date"
+        ],
+        "actions": [
+          "invoices.set_due_date",
+          "tasks.set_due_date",
+          "opportunities.set_close_date",
+          "invoices.create",
+          "invoices.issue",
+          "invoices.overdue",
+          "invoices.search",
+          "invoices.add_line",
+          "invoices.update",
+          "invoices.remind"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Search payments by reference",
+        "context": "",
+        "expected": [
+          "payments.search"
+        ],
+        "actions": [
+          "payments.search",
+          "payments.record",
+          "payments.get_request",
+          "payments.get",
+          "payments.remove_allocation",
+          "payments.receipt",
+          "payments.create_request",
+          "payments.cancel_request",
+          "payments.allocate",
+          "payments.failure"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Show the payment failure reason",
+        "context": "",
+        "expected": [
+          "payments.failure"
+        ],
+        "actions": [
+          "payments.failure",
+          "payments.search",
+          "payments.get_request",
+          "payments.record",
+          "payments.get",
+          "payments.remove_allocation",
+          "payments.receipt",
+          "payments.create_request",
+          "payments.cancel_request",
+          "payments.allocate"
+        ],
+        "missing": []
+      },
+      {
+        "query": "List published booking pages",
+        "context": "",
+        "expected": [
+          "booking_pages.list"
+        ],
+        "actions": [
+          "booking_pages.list",
+          "booking_pages.get",
+          "booking_pages.create",
+          "booking_pages.publish",
+          "booking_pages.unpublish",
+          "booking_pages.update",
+          "booking_pages.link_calendar",
+          "landing_pages.search",
+          "booking_pages.set_message",
+          "booking_pages.set_intake"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Set the booking redirect URL",
+        "context": "",
+        "expected": [
+          "booking_pages.set_redirect"
+        ],
+        "actions": [
+          "booking_pages.set_redirect",
+          "booking_pages.set_message",
+          "booking_pages.set_intake",
+          "availability.set_notice",
+          "calendars.set_buffer",
+          "availability.set_horizon",
+          "booking_pages.create",
+          "booking_pages.get",
+          "booking_pages.update",
+          "booking_pages.publish"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Search group events by location",
+        "context": "",
+        "expected": [
+          "events.search"
+        ],
+        "actions": [
+          "events.search",
+          "events.create",
+          "events.update",
+          "triggers.set_event",
+          "events.get",
+          "events.set_capacity",
+          "blogs.search",
+          "contacts.search",
+          "companies.search",
+          "leads.search"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Promote the waitlisted event attendee",
+        "context": "",
+        "expected": [
+          "events.promote"
+        ],
+        "actions": [
+          "events.promote",
+          "events.set_capacity",
+          "events.search",
+          "events.update",
+          "events.register",
+          "triggers.set_event",
+          "appointments.remove_attendee",
+          "events.create",
+          "events.get",
+          "events.cancel_registration"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Search booked appointments",
+        "context": "",
+        "expected": [
+          "appointments.search"
+        ],
+        "actions": [
+          "appointments.search",
+          "appointments.create",
+          "appointments.get",
+          "appointments.reschedule",
+          "appointments.cancel",
+          "appointments.assign_host",
+          "appointments.add_attendee",
+          "appointments.remove_attendee",
+          "appointments.complete",
+          "blogs.search"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Reschedule that appointment to Friday",
+        "context": "",
+        "expected": [
+          "appointments.reschedule"
+        ],
+        "actions": [
+          "appointments.reschedule",
+          "appointments.create",
+          "appointments.get",
+          "appointments.search",
+          "appointments.cancel",
+          "appointments.assign_host",
+          "appointments.add_attendee",
+          "appointments.remove_attendee",
+          "appointments.complete",
+          "appointments.mark_no_show"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Get weekly working hours for the calendar",
+        "context": "",
+        "expected": [
+          "availability.get"
+        ],
+        "actions": [
+          "calendars.get",
+          "availability.get",
+          "availability.set_weekly",
+          "calendars.create",
+          "calendars.list",
+          "calendars.update",
+          "calendars.archive",
+          "companies.get",
+          "calendars.set_timezone",
+          "calendars.assign_host"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Find available appointment slots",
+        "context": "",
+        "expected": [
+          "availability.find_slots"
+        ],
+        "actions": [
+          "availability.find_slots",
+          "appointments.search",
+          "appointments.create",
+          "appointments.get",
+          "appointments.reschedule",
+          "appointments.cancel",
+          "appointments.assign_host",
+          "appointments.add_attendee",
+          "appointments.remove_attendee",
+          "appointments.complete"
+        ],
+        "missing": []
+      },
+      {
+        "query": "List booking calendars",
+        "context": "",
+        "expected": [
+          "calendars.list"
+        ],
+        "actions": [
+          "calendars.list",
+          "booking_pages.list",
+          "booking_pages.link_calendar",
+          "smart_lists.list",
+          "calendars.create",
+          "booking_pages.publish",
+          "smart_lists.get",
+          "smart_lists.duplicate",
+          "calendars.get",
+          "calendars.update"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Change my calendar timezone to Asia/Kolkata",
+        "context": "",
+        "expected": [
+          "calendars.set_timezone"
+        ],
+        "actions": [
+          "calendars.set_timezone",
+          "calendars.update",
+          "calendars.create",
+          "calendars.get",
+          "calendars.list",
+          "calendars.archive",
+          "calendars.assign_host",
+          "calendars.set_visibility",
+          "booking_pages.link_calendar",
+          "subscriptions.change_plan"
+        ],
+        "missing": []
+      },
+      {
+        "query": "List event triggers",
+        "context": "",
+        "expected": [
+          "triggers.list"
+        ],
+        "actions": [
+          "triggers.list",
+          "triggers.set_event",
+          "events.search",
+          "smart_lists.list",
+          "triggers.create",
+          "triggers.test",
+          "triggers.set_conditions",
+          "smart_lists.get",
+          "smart_lists.duplicate",
+          "triggers.get"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Test a trigger against a sample event",
+        "context": "",
+        "expected": [
+          "triggers.test"
+        ],
+        "actions": [
+          "triggers.test",
+          "triggers.set_event",
+          "triggers.create",
+          "triggers.list",
+          "triggers.set_conditions",
+          "triggers.get",
+          "triggers.bind",
+          "triggers.enable",
+          "triggers.history",
+          "events.search"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Show published forms",
+        "context": "",
+        "expected": [
+          "forms.list"
+        ],
+        "actions": [
+          "forms.submissions",
+          "forms.get",
+          "forms.list",
+          "forms.submit",
+          "landing_pages.attach_form",
+          "forms.create",
+          "forms.add_field",
+          "forms.update_field",
+          "forms.reorder",
+          "forms.set_rules"
+        ],
+        "missing": []
+      },
+      {
+        "query": "List the submissions for this form",
+        "context": "",
+        "expected": [
+          "forms.submissions"
+        ],
+        "actions": [
+          "forms.submissions",
+          "forms.list",
+          "smart_lists.list",
+          "smart_lists.get",
+          "smart_lists.duplicate",
+          "forms.reorder",
+          "forms.publish",
+          "pipelines.list",
+          "smart_lists.create",
+          "smart_lists.rename"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Create a contcat with the emial pat@example.test",
+        "context": "",
+        "expected": [
+          "contacts.create"
+        ],
+        "actions": [
+          "contacts.create",
+          "companies.create",
+          "opportunities.create",
+          "pipelines.create",
+          "tasks.create",
+          "tags.create",
+          "campaigns.create",
+          "forms.create",
+          "calendars.create",
+          "booking_pages.create"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Find a contact, create a company and link that contact to the company",
+        "context": "",
+        "expected": [
+          "contacts.search",
+          "companies.create",
+          "companies.link_contact"
+        ],
+        "actions": [
+          "companies.link_contact",
+          "companies.create",
+          "contacts.create",
+          "companies.unlink_contact",
+          "companies.list_contacts",
+          "companies.search",
+          "contacts.search",
+          "companies.archive",
+          "support_tickets.link",
+          "contacts.add_relationship"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Find a lead, convert that lead to an opportunity and create a follow-up task",
+        "context": "",
+        "expected": [
+          "leads.search",
+          "leads.convert",
+          "tasks.create"
+        ],
+        "actions": [
+          "leads.convert",
+          "tasks.create",
+          "opportunities.create",
+          "opportunities.search",
+          "tasks.search",
+          "leads.create",
+          "leads.search",
+          "leads.get",
+          "leads.assign_owner",
+          "leads.update_score"
+        ],
+        "missing": []
+      },
+      {
+        "query": "Find email templates and use one to draft an email for this contact",
+        "context": "",
+        "expected": [
+          "templates.search",
+          "email.draft"
+        ],
+        "actions": [
+          "contacts.search",
+          "email.search",
+          "email.draft",
+          "templates.search",
+          "email.schedule",
+          "contacts.create",
+          "contacts.update",
+          "email.send",
+          "email.unsubscribe",
+          "templates.create"
+        ],
+        "missing": []
+      }
+    ]
+  }
+}

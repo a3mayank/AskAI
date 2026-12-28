@@ -1,0 +1,270 @@
+{
+  "traces": [
+    {
+      "prompt": "Create a pipeline named Direct Sales with Discovery and Proposal stages. Create an opportunity named Orion Renewal worth 1250 in its Proposal stage.",
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "df9428ff-1fad-48f7-8e6a-36c0b36f2b5b",
+          "userMessageId": "4f75b397-df2e-4584-972b-8c47072c3701",
+          "assistantMessageId": "e29d8484-7526-4952-8da4-db5bf449e72c",
+          "executionId": "9c029eb9-1b71-4d94-95f9-aa1a4b428537"
+        },
+        {
+          "type": "session",
+          "id": "01a2b694-94f5-7ea2-9718-a63e891ec613"
+        },
+        {
+          "type": "tool_started",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "pipelines.create",
+            "input": {
+              "name": "Direct Sales",
+              "stages": [
+                "Discovery",
+                "Proposal"
+              ]
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "pipelines.create",
+            "input": {
+              "name": "Direct Sales",
+              "stages": [
+                "Discovery",
+                "Proposal"
+              ]
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M05.A01\",\"actionKey\":\"pipelines.create\",\"result\":{\"id\":\"765132e4-aec4-4957-8d7b-54d7d49a17fb\",\"name\":\"Direct Sales\",\"archivedAt\":null,\"updatedAt\":\"2026-12-27T08:18:47.644Z\",\"stages\":[{\"id\":\"805eb7eb-6748-46e9-a4ec-b2a3796f5630\",\"name\":\"Discovery\",\"position\":1,\"probability\":0,\"_count\":{\"opportunities\":0}},{\"id\":\"e90674b3-07e5-4c2a-ae65-cb628e5652b9\",\"name\":\"Proposal\",\"position\":2,\"probability\":0,\"_count\":{\"opportunities\":0}}]}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_4",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "opportunities.create",
+            "input": {
+              "name": "Orion Renewal",
+              "amount": 1250,
+              "stageId": "e90674b3-07e5-4c2a-ae65-cb628e5652b9"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_4",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "opportunities.create",
+            "input": {
+              "name": "Orion Renewal",
+              "amount": 1250,
+              "stageId": "e90674b3-07e5-4c2a-ae65-cb628e5652b9"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M04.A01\",\"actionKey\":\"opportunities.create\",\"result\":{\"id\":\"98256a8f-a2a9-46f5-812e-f672f112d198\",\"name\":\"Orion Renewal\",\"status\":\"open\",\"amount\":\"1250\",\"expectedClose\":null,\"leadId\":null,\"ownerId\":null,\"owner\":null,\"stageId\":\"e90674b3-07e5-4c2a-ae65-cb628e5652b9\",\"stage\":{\"name\":\"Proposal\",\"pipelineId\":\"765132e4-aec4-4957-8d7b-54d7d49a17fb\",\"probability\":0,\"pipeline\":{\"name\":\"Direct Sales\"}},\"updatedAt\":\"2026-12-27T08:18:51.094Z\",\"createdAt\":\"2026-12-27T08:18:51.094Z\"}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Created the **Direct Sales** pipeline with **Discovery** and **Proposal** stages, then created **Orion Renewal** for **1,250** in **Proposal**."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 39677,
+          "cachedInputTokens": 35751,
+          "outputTokens": 197
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 13411,
+          "firstUsefulResponseMs": 7684,
+          "confirmations": []
+        }
+      ]
+    },
+    {
+      "prompt": "Create one high priority task titled Call buyer linked to that opportunity.",
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "df9428ff-1fad-48f7-8e6a-36c0b36f2b5b",
+          "userMessageId": "8ae97ecc-df43-41a2-a1ff-97c0d96ac50f",
+          "assistantMessageId": "25c8fcc2-40b3-4a74-930e-6902c5951b1b",
+          "executionId": "0371c50e-727a-4fae-aca2-224783926b25"
+        },
+        {
+          "type": "session",
+          "id": "01a2b694-c82d-7a13-b704-397ebf83d3fb"
+        },
+        {
+          "type": "tool_started",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "in_progress",
+          "arguments": {
+            "query": "opportunities search"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "completed",
+          "arguments": {
+            "query": "opportunities search"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"M04.A03\",\"key\":\"opportunities.search\",\"name\":\"Search opportunities\",\"description\":\"Find deals by name, lead, owner, pipeline, stage or outcome.\",\"risk\":\"read\"},{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\"},{\"id\":\"M02.A03\",\"key\":\"companies.search\",\"name\":\"Search companies\",\"description\":\"Find companies by name, domain, email, industry, phone, linked contact ID or account manager. Resolve a business account ID and see who manages it.\",\"risk\":\"read\"},{\"id\":\"M03.A03\",\"key\":\"leads.search\",\"name\":\"Search leads\",\"description\":\"Find prospects by name, email, phone, status, source, owner ID, contact ID, company ID, creation range or minimum score.\",\"risk\":\"read\"},{\"id\":\"M04.A01\",\"key\":\"opportunities.create\",\"name\":\"Create opportunity\",\"description\":\"Create a standalone deal. For a lead use leads.convert instead.\",\"risk\":\"write\"},{\"id\":\"M04.A02\",\"key\":\"opportunities.get\",\"name\":\"Get opportunity details\",\"description\":\"Inspect deal owner, value, stage and close date.\",\"risk\":\"read\"},{\"id\":\"M04.A04\",\"key\":\"opportunities.update_value\",\"name\":\"Update opportunity value\",\"description\":\"Set a nonnegative deal amount with up to two decimal places.\",\"risk\":\"write\"},{\"id\":\"M04.A05\",\"key\":\"opportunities.move_stage\",\"name\":\"Move opportunity to stage\",\"description\":\"Move an open deal to an active pipeline stage by stage ID.\",\"risk\":\"write\"},{\"id\":\"M04.A06\",\"key\":\"opportunities.assign_owner\",\"name\":\"Assign opportunity owner\",\"description\":\"Assign a deal to an active user by full name, ID or email.\",\"risk\":\"write\"},{\"id\":\"M04.A07\",\"key\":\"opportunities.set_close_date\",\"name\":\"Set expected close date\",\"description\":\"Set the expected close timestamp with timezone or clear with null.\",\"risk\":\"write\"}]"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_4",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M04.A03",
+            "input": {
+              "query": "Orion Renewal"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_4",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M04.A03",
+            "input": {
+              "query": "Orion Renewal"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M04.A03\",\"actionKey\":\"opportunities.search\",\"result\":{\"opportunities\":[{\"id\":\"98256a8f-a2a9-46f5-812e-f672f112d198\",\"name\":\"Orion Renewal\",\"status\":\"open\",\"amount\":\"1250\",\"expectedClose\":null,\"leadId\":null,\"ownerId\":null,\"owner\":null,\"stageId\":\"e90674b3-07e5-4c2a-ae65-cb628e5652b9\",\"stage\":{\"name\":\"Proposal\",\"pipelineId\":\"765132e4-aec4-4957-8d7b-54d7d49a17fb\",\"probability\":0,\"pipeline\":{\"name\":\"Direct Sales\"}},\"updatedAt\":\"2026-12-27T08:18:51.094Z\",\"createdAt\":\"2026-12-27T08:18:51.094Z\"}],\"total\":1}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M06.A01",
+            "input": {
+              "title": "Call buyer",
+              "priority": "high",
+              "opportunityId": "98256a8f-a2a9-46f5-812e-f672f112d198"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M06.A01",
+            "input": {
+              "title": "Call buyer",
+              "priority": "high",
+              "opportunityId": "98256a8f-a2a9-46f5-812e-f672f112d198"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M06.A01\",\"actionKey\":\"tasks.create\",\"result\":{\"id\":\"8deb244f-b48e-447b-8414-30c1d8a7a66b\",\"title\":\"Call buyer\",\"description\":null,\"priority\":\"high\",\"status\":\"open\",\"dueAt\":null,\"ownerId\":null,\"owner\":null,\"contactId\":null,\"companyId\":null,\"leadId\":null,\"opportunityId\":\"98256a8f-a2a9-46f5-812e-f672f112d198\",\"createdAt\":\"2026-12-27T08:19:03.934Z\",\"updatedAt\":\"2026-12-27T08:19:03.934Z\"}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Created the high priority task **Call buyer**, linked to **Orion Renewal**."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 56174,
+          "cachedInputTokens": 50650,
+          "outputTokens": 207
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 12590,
+          "firstUsefulResponseMs": 8267,
+          "confirmations": []
+        }
+      ]
+    }
+  ]
+}

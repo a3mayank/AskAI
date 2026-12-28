@@ -1,0 +1,52 @@
+{
+  "name": "ask-ai",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "agent",
+    "mcp"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "export:catalog": "node evaluations/export.ts",
+    "report:audit": "node benchmarks/paired-audit.ts",
+    "report:core": "node --env-file-if-exists=.env benchmarks/report.ts",
+    "check:core": "bun run export:catalog && node evaluations/check-core.ts",
+    "demo:core": "node --env-file-if-exists=.env evaluations/demo.ts",
+    "check:actions": "node evaluations/check-actions.ts",
+    "check:workflows": "tsc --noEmit --strict --skipLibCheck --module esnext --moduleResolution bundler --target es2022 --types node --typeRoots backend/node_modules/@types --allowImportingTsExtensions benchmarks/core.ts benchmarks/paired-audit.ts evaluations/check-workflows.ts && node evaluations/check-workflows.ts",
+    "check:release": "bun run check:core && bun run check:workflows && bun run typecheck && bun run check:actions && bun run test:agent && bun run test:mcp && bun run build:frontend",
+    "typecheck": "bun run --filter \"@ask-ai/*\" typecheck",
+    "dev:backend": "bun run --filter @ask-ai/backend dev",
+    "test:backend": "bun run --filter @ask-ai/backend test",
+    "db:generate": "bun run --filter @ask-ai/backend db:generate",
+    "db:migrate": "bun run --filter @ask-ai/backend db:migrate",
+    "db:deploy": "bun run --filter @ask-ai/backend db:deploy",
+    "db:seed": "bun run --filter @ask-ai/backend db:seed",
+    "db:studio": "bun run --filter @ask-ai/backend db:studio",
+    "start:mcp": "bun run --filter @ask-ai/mcp start",
+    "test:mcp": "bun run --filter @ask-ai/mcp test",
+    "agent:chat": "bun run --filter @ask-ai/agent chat",
+    "test:agent": "bun run --filter @ask-ai/agent test",
+    "dev:frontend": "bun run --filter @ask-ai/frontend dev",
+    "build:frontend": "bun run --filter @ask-ai/frontend build",
+    "eval:contacts": "node --env-file-if-exists=.env scripts/validate-contacts-e2e.ts",
+    "benchmark:core": "node --env-file-if-exists=.env benchmarks/core.ts",
+    "benchmark:contacts-latency": "node --env-file-if-exists=.env benchmarks/contacts-latency.ts",
+    "eval:automations": "node --env-file-if-exists=.env scripts/validate-automations-e2e.ts",
+    "eval:email-templates": "node --env-file-if-exists=.env scripts/validate-email-templates-e2e.ts",
+    "eval:inbox": "node --env-file-if-exists=.env scripts/validate-inbox-e2e.ts",
+    "eval:lists-fields": "node --env-file-if-exists=.env scripts/validate-lists-fields-e2e.ts",
+    "eval:notes-tags": "node --env-file-if-exists=.env scripts/validate-notes-tags-e2e.ts",
+    "eval:sales": "node --env-file-if-exists=.env scripts/validate-sales-e2e.ts",
+    "eval:companies": "node --env-file-if-exists=.env scripts/validate-companies-e2e.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "packageManager": "bun@1.5.0"
+}

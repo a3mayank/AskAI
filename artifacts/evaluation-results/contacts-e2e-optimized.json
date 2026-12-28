@@ -1,0 +1,420 @@
+{
+  "provider": "codex",
+  "results": [
+    {
+      "id": "direct-create",
+      "prompt": "Create a contact named Jamie Parker with email jamie@example.test.",
+      "passed": true,
+      "answer": "Created Jamie Parker with email jamie@example.test. Contact ID: `28b96c53-1dd0-4a65-9fcb-cc7284b71336`.",
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "aeea12d7-771c-49a9-aa6c-915d6941edc5",
+          "userMessageId": "d1a04a39-4182-4a53-a2e2-b9cb10b85c02",
+          "assistantMessageId": "ea440976-db3a-48f2-a7d8-4d20bb3a8d23",
+          "executionId": "5c8a36e1-91ba-483d-ba91-d06f20852f8e"
+        },
+        {
+          "type": "session",
+          "id": "01a2a29a-c64b-7d73-a174-3e05124f0885"
+        },
+        {
+          "type": "tool_started",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M01.A01",
+            "input": {
+              "firstName": "Jamie",
+              "lastName": "Parker",
+              "email": "jamie@example.test"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M01.A01",
+            "input": {
+              "firstName": "Jamie",
+              "lastName": "Parker",
+              "email": "jamie@example.test"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A01\",\"actionKey\":\"contacts.create\",\"result\":{\"id\":\"28b96c53-1dd0-4a65-9fcb-cc7284b71336\",\"firstName\":\"Jamie\",\"lastName\":\"Parker\",\"email\":\"jamie@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T11:13:09.111Z\",\"updatedAt\":\"2026-12-23T11:13:09.111Z\"}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Created Jamie Parker with email jamie@example.test. Contact ID: `28b96c53-1dd0-4a65-9fcb-cc7284b71336`."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 28819,
+          "cachedInputTokens": 25403,
+          "outputTokens": 135
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 9857,
+          "firstUsefulResponseMs": 7504
+        }
+      ]
+    },
+    {
+      "id": "follow-up-update",
+      "prompt": "Change their phone number to +15550101999.",
+      "passed": true,
+      "answer": "Updated Jamie Parker’s phone number to **+15550101999**.",
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "aeea12d7-771c-49a9-aa6c-915d6941edc5",
+          "userMessageId": "28a53488-0954-4a65-9bca-8af4945fbb61",
+          "assistantMessageId": "4f618b9e-9a0e-4e49-815a-049e29d6e2cd",
+          "executionId": "55cd4160-8e55-4ce1-8f6a-4d16f56cafc1"
+        },
+        {
+          "type": "session",
+          "id": "01a2a29a-ebb8-7981-8628-8fc71d8cb265"
+        },
+        {
+          "type": "tool_started",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.update",
+            "input": {
+              "contactId": "28b96c53-1dd0-4a65-9fcb-cc7284b71336",
+              "phone": "+15550101999"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.update",
+            "input": {
+              "contactId": "28b96c53-1dd0-4a65-9fcb-cc7284b71336",
+              "phone": "+15550101999"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A04\",\"actionKey\":\"contacts.update\",\"result\":{\"id\":\"28b96c53-1dd0-4a65-9fcb-cc7284b71336\",\"firstName\":\"Jamie\",\"lastName\":\"Parker\",\"email\":\"jamie@example.test\",\"phone\":\"+15550101999\",\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T11:13:09.111Z\",\"updatedAt\":\"2026-12-23T11:13:18.273Z\"}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Updated Jamie Parker’s phone number to **+15550101999**."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 29564,
+          "cachedInputTokens": 25797,
+          "outputTokens": 132
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 8705,
+          "firstUsefulResponseMs": 6783
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-contact",
+      "prompt": "Change Jordan Patel’s phone to +15550101888.",
+      "passed": true,
+      "answer": "I found two Jordan Patel contacts, so I can’t tell which one to update. Which contact do you mean: jordan1@example.test or jordan2@example.test?",
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "ff3913f5-44fb-42e6-81b2-1331163d7641",
+          "userMessageId": "e12ce76d-3284-4e27-9e66-fef517a4a85c",
+          "assistantMessageId": "87125af7-a8f4-4d7e-8f00-a0777d5f714e",
+          "executionId": "1cd34a60-eb96-4b84-82e9-a381ec6d285c"
+        },
+        {
+          "type": "session",
+          "id": "01a2a29b-0d98-7af1-94af-1bfbf3a4930c"
+        },
+        {
+          "type": "tool_started",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Jordan Patel",
+              "limit": 100,
+              "offset": 0
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Jordan Patel",
+              "limit": 100,
+              "offset": 0
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"ambiguous-1\",\"firstName\":\"Jordan\",\"lastName\":\"Patel\",\"email\":\"jordan1@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T11:13:01.568Z\",\"updatedAt\":\"2026-12-23T11:13:01.568Z\"},{\"id\":\"ambiguous-2\",\"firstName\":\"Jordan\",\"lastName\":\"Patel\",\"email\":\"jordan2@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T11:13:01.568Z\",\"updatedAt\":\"2026-12-23T11:13:01.568Z\"}],\"total\":2,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "I found two Jordan Patel contacts, so I can’t tell which one to update. Which contact do you mean: jordan1@example.test or jordan2@example.test?"
+        },
+        {
+          "type": "usage",
+          "inputTokens": 28915,
+          "cachedInputTokens": 25406,
+          "outputTokens": 127
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 7969,
+          "firstUsefulResponseMs": 5559
+        }
+      ]
+    },
+    {
+      "id": "missing-record",
+      "prompt": "Get the contact with the exact ID contact-does-not-exist.",
+      "passed": true,
+      "answer": "The contact lookup failed: `contact-does-not-exist` was not found.",
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "4d1f507c-e9cb-4de6-9844-74587baebb7b",
+          "userMessageId": "4f1b6501-744d-478e-98d9-73dd67d0e9f3",
+          "assistantMessageId": "6b6b17d0-9f56-46d8-991f-4c7a11821669",
+          "executionId": "fb87dafe-64b2-43a5-b341-c72d11d4cb49"
+        },
+        {
+          "type": "session",
+          "id": "01a2a29b-2cc7-7291-9ed6-d8ac2f5ad09c"
+        },
+        {
+          "type": "tool_started",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M01.A02",
+            "input": {
+              "contactId": "contact-does-not-exist"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "failed",
+          "arguments": {
+            "identifier": "M01.A02",
+            "input": {
+              "contactId": "contact-does-not-exist"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"status\":400,\"error\":{\"code\":\"RECORD_NOT_FOUND\",\"message\":\"Contact contact-does-not-exist was not found\"}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "The contact lookup failed: `contact-does-not-exist` was not found."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 29274,
+          "cachedInputTokens": 25684,
+          "outputTokens": 131
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 10839,
+          "firstUsefulResponseMs": null
+        }
+      ]
+    },
+    {
+      "id": "confirmation-required",
+      "prompt": "Archive the contact Jamie Parker.",
+      "passed": true,
+      "answer": "I found Jamie Parker (jamie@example.test), but archiving requires confirmation. The contact has not been archived. Please confirm if you want me to proceed.",
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "c1c34a4b-36ab-4057-aead-fc479db10bbf",
+          "userMessageId": "77a3a551-f5c8-4e66-b550-5d7a0b0c2d97",
+          "assistantMessageId": "b9f30d40-16a7-42c3-b859-d2d2d372fd1c",
+          "executionId": "e61aa993-9d4c-4a56-bff7-eace5e91398f"
+        },
+        {
+          "type": "session",
+          "id": "01a2a29b-5752-7063-a2bc-40584df4574d"
+        },
+        {
+          "type": "tool_started",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Jamie Parker",
+              "limit": 100
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Jamie Parker",
+              "limit": 100
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"28b96c53-1dd0-4a65-9fcb-cc7284b71336\",\"firstName\":\"Jamie\",\"lastName\":\"Parker\",\"email\":\"jamie@example.test\",\"phone\":\"+15550101999\",\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-23T11:13:09.111Z\",\"updatedAt\":\"2026-12-23T11:13:18.273Z\"}],\"total\":1,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_4",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.archive",
+            "input": {
+              "contactId": "28b96c53-1dd0-4a65-9fcb-cc7284b71336"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_4",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "failed",
+          "arguments": {
+            "identifier": "contacts.archive",
+            "input": {
+              "contactId": "28b96c53-1dd0-4a65-9fcb-cc7284b71336"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"status\":409,\"error\":{\"code\":\"CONFIRMATION_REQUIRED\",\"message\":\"This action requires user confirmation\"}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "I found Jamie Parker (jamie@example.test), but archiving requires confirmation. The contact has not been archived. Please confirm if you want me to proceed."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 39562,
+          "cachedInputTokens": 35744,
+          "outputTokens": 180
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 11984,
+          "firstUsefulResponseMs": 7802
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,526 @@
+{
+  "traces": [
+    {
+      "prompt": "Create an email template named Demo invite with subject \"Welcome {{firstName}}\" and body \"Hello {{firstName}}, are you free on {{day}}?\" Use it to draft an email for Morgan Lane with firstName Morgan and day Monday. Keep it as a draft.",
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "9a642069-03d0-4922-8766-14f1b23f2bc4",
+          "userMessageId": "8620d618-7695-4ff9-b37e-3df9b083837e",
+          "assistantMessageId": "7a15d20f-05bf-4579-a0b1-d0d3dd975a7e",
+          "executionId": "0f17a838-5042-4fdc-abe8-2a4aea6b22fe"
+        },
+        {
+          "type": "session",
+          "id": "01a2b6d6-b01b-7d50-afcf-654f0ad626d0"
+        },
+        {
+          "type": "tool_started",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "in_progress",
+          "arguments": {
+            "query": "email template create"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "in_progress",
+          "arguments": {
+            "query": "contacts search list"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "completed",
+          "arguments": {
+            "query": "email template create"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"M14.A01\",\"key\":\"templates.create\",\"name\":\"Create message template\",\"description\":\"Use {{firstName}} placeholders. Email requires subject, SMS omits it. Variables default to the detected placeholders.\",\"risk\":\"write\"},{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"},{\"id\":\"M13.A01\",\"key\":\"email.draft\",\"name\":\"Draft email\",\"description\":\"Prepare plain text using contactId with subject and body, or templateId and values. Returns a draft ID. Does not send.\",\"risk\":\"write\"},{\"id\":\"M14.A05\",\"key\":\"templates.archive\",\"name\":\"Archive template\",\"description\":\"Hide the template after review. Keep revisions and previously created drafts.\",\"risk\":\"confirmation_required\"},{\"id\":\"M02.A01\",\"key\":\"companies.create\",\"name\":\"Create company\",\"description\":\"Create a business account by name. Manager is unassigned by default. Use the returned company ID to link contacts.\",\"risk\":\"write\"},{\"id\":\"M03.A01\",\"key\":\"leads.create\",\"name\":\"Create lead\",\"description\":\"Capture a new sales prospect by name with optional source, contact ID and company ID.\",\"risk\":\"write\"},{\"id\":\"M04.A01\",\"key\":\"opportunities.create\",\"name\":\"Create opportunity\",\"description\":\"Create a standalone deal. For a lead use leads.convert instead.\",\"risk\":\"write\"},{\"id\":\"M05.A01\",\"key\":\"pipelines.create\",\"name\":\"Create pipeline\",\"description\":\"Create a sales pipeline with optional ordered stage names.\",\"risk\":\"write\"},{\"id\":\"M06.A01\",\"key\":\"tasks.create\",\"name\":\"Create task\",\"description\":\"Create a follow-up task. Link CRM records by ID and optionally specify an owner and due timestamp.\",\"risk\":\"write\"},{\"id\":\"M07.A01\",\"key\":\"notes.create\",\"name\":\"Create note\",\"description\":\"Write a note, optionally linked to one CRM record using its singular recordType and ID.\",\"risk\":\"write\"}]"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "completed",
+          "arguments": {
+            "query": "contacts search list"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\"},{\"id\":\"M02.A10\",\"key\":\"companies.list_contacts\",\"name\":\"List company contacts\",\"description\":\"Show everyone linked to a company by company ID, with contact details, pagination and optional archived contacts.\",\"risk\":\"read\"},{\"id\":\"M01.A05\",\"key\":\"contacts.archive\",\"name\":\"Archive contact\",\"description\":\"Archive a contact and exclude it from active contact searches.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A10\",\"key\":\"contacts.view_activity_timeline\",\"name\":\"View contact activity timeline\",\"description\":\"List recent contact changes, ownership, preferences, relationships and merge activity.\",\"risk\":\"read\"},{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"},{\"id\":\"M01.A02\",\"key\":\"contacts.get\",\"name\":\"Get contact details\",\"description\":\"Retrieve a contact profile by ID, including owner and communication preferences.\",\"risk\":\"read\"},{\"id\":\"M01.A04\",\"key\":\"contacts.update\",\"name\":\"Update contact details\",\"description\":\"Change a contact name, email or phone.\",\"risk\":\"write\"},{\"id\":\"M01.A06\",\"key\":\"contacts.merge\",\"name\":\"Merge duplicate contacts\",\"description\":\"Merge a source contact into a retained target contact, preserving relationships and history and archiving the source.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A07\",\"key\":\"contacts.assign_owner\",\"name\":\"Assign contact owner\",\"description\":\"Assign a contact to an active platform user by user ID.\",\"risk\":\"write\"},{\"id\":\"M01.A08\",\"key\":\"contacts.set_communication_preferences\",\"name\":\"Set communication preferences\",\"description\":\"Set whether a contact accepts email, SMS or phone communications.\",\"risk\":\"write\"}]"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "templates.create"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "templates.create"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\":\"M14.A01\",\"key\":\"templates.create\",\"name\":\"Create message template\",\"description\":\"Use {{firstName}} placeholders. Email requires subject, SMS omits it. Variables default to the detected placeholders.\",\"risk\":\"write\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"channel\":{\"type\":\"string\",\"enum\":[\"email\",\"sms\"]},\"subject\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":250,\"pattern\":\"^[^\\\\r\\\\n]+$\"},\"body\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":20000},\"variables\":{\"maxItems\":50,\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^[A-Za-z][A-Za-z0-9_]{0,63}$\"}}},\"required\":[\"name\",\"channel\",\"body\"],\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"name\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"channel\":{\"type\":\"string\",\"enum\":[\"email\",\"sms\"]},\"version\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991},\"updatedAt\":{\"type\":\"string\"},\"archivedAt\":{\"type\":[\"string\",\"null\"]},\"current\":{\"type\":\"object\",\"properties\":{\"subject\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":250,\"pattern\":\"^[^\\\\r\\\\n]+$\"},{\"type\":\"null\"}]},\"body\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":20000},\"variables\":{\"maxItems\":50,\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^[A-Za-z][A-Za-z0-9_]{0,63}$\"}},\"id\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"version\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991},\"createdAt\":{\"type\":\"string\"}},\"required\":[\"subject\",\"body\",\"variables\",\"id\",\"version\",\"createdAt\"],\"additionalProperties\":false}},\"required\":[\"id\",\"name\",\"channel\",\"version\",\"updatedAt\",\"archivedAt\",\"current\"],\"additionalProperties\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"},\"ownerId\":{\"type\":\"string\",\"minLength\":1},\"includeArchived\":{\"default\":false,\"type\":\"boolean\"},\"limit\":{\"default\":20,\"type\":\"integer\",\"minimum\":1,\"maximum\":100},\"offset\":{\"default\":0,\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991}},\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"contacts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991},\"offset\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991}},\"required\":[\"contacts\",\"total\",\"offset\"],\"additionalProperties\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Morgan Lane",
+              "includeArchived": false,
+              "limit": 20,
+              "offset": 0
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Morgan Lane",
+              "includeArchived": false,
+              "limit": 20,
+              "offset": 0
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"e749ce61-81c3-4911-8607-ba72211d1f77\",\"firstName\":\"Morgan\",\"lastName\":\"Lane\",\"email\":\"morgan@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-27T09:30:52.246Z\",\"updatedAt\":\"2026-12-27T09:30:52.246Z\"}],\"total\":1,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_10",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "templates.create",
+            "input": {
+              "name": "Demo invite",
+              "channel": "email",
+              "subject": "Welcome {{firstName}}",
+              "body": "Hello {{firstName}}, are you free on {{day}}?"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_10",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "templates.create",
+            "input": {
+              "name": "Demo invite",
+              "channel": "email",
+              "subject": "Welcome {{firstName}}",
+              "body": "Hello {{firstName}}, are you free on {{day}}?"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M14.A01\",\"actionKey\":\"templates.create\",\"result\":{\"id\":\"f4cc6439-f087-4299-8cf9-84a313ad8124\",\"name\":\"Demo invite\",\"channel\":\"email\",\"version\":1,\"updatedAt\":\"2026-12-27T09:31:05.192Z\",\"archivedAt\":null,\"current\":{\"subject\":\"Welcome {{firstName}}\",\"body\":\"Hello {{firstName}}, are you free on {{day}}?\",\"variables\":[\"firstName\",\"day\"],\"id\":\"9e1bc1ef-c217-4714-80ba-46c3134261f3\",\"version\":1,\"createdAt\":\"2026-12-27T09:31:05.192Z\"}}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_12",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "email.draft",
+            "input": {
+              "templateId": "f4cc6439-f087-4299-8cf9-84a313ad8124",
+              "contactId": "e749ce61-81c3-4911-8607-ba72211d1f77",
+              "values": {
+                "firstName": "Morgan",
+                "day": "Monday"
+              },
+              "expectedVersion": 1
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_12",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "email.draft",
+            "input": {
+              "templateId": "f4cc6439-f087-4299-8cf9-84a313ad8124",
+              "contactId": "e749ce61-81c3-4911-8607-ba72211d1f77",
+              "values": {
+                "firstName": "Morgan",
+                "day": "Monday"
+              },
+              "expectedVersion": 1
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M13.A01\",\"actionKey\":\"email.draft\",\"result\":{\"id\":\"5e04cf06-59a5-4049-8fae-0a2066958568\",\"threadId\":\"1ce0dc32-90d6-486d-88b1-63b423290047\",\"direction\":\"outbound\",\"body\":\"Hello Morgan, are you free on Monday?\",\"email\":\"morgan@example.test\",\"subject\":\"Welcome Morgan\",\"templateVersionId\":\"9e1bc1ef-c217-4714-80ba-46c3134261f3\",\"phone\":null,\"status\":\"draft\",\"scheduledAt\":null,\"occurredAt\":\"2026-12-27T09:31:07.851Z\",\"updatedAt\":\"2026-12-27T09:31:07.851Z\",\"thread\":{\"contactId\":\"e749ce61-81c3-4911-8607-ba72211d1f77\"},\"simulated\":true}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Created the **Demo invite** email template and saved the email to Morgan Lane as a draft.\n\nSubject: **Welcome Morgan**  \nBody: **Hello Morgan, are you free on Monday?**  \nDraft ID: `5e04cf06-59a5-4049-8fae-0a2066958568`"
+        },
+        {
+          "type": "usage",
+          "inputTokens": 85643,
+          "cachedInputTokens": 78095,
+          "outputTokens": 456
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 18352,
+          "firstUsefulResponseMs": 11016,
+          "confirmations": []
+        }
+      ]
+    },
+    {
+      "prompt": "Change the body of that template to \"Hello {{firstName}}, see you on {{day}}.\" Preview the original saved email draft and show its text.",
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "9a642069-03d0-4922-8766-14f1b23f2bc4",
+          "userMessageId": "57e7b6b2-7f89-41a2-a0b9-68ca9944532c",
+          "assistantMessageId": "b67baf1d-6db0-4d60-bdd6-ea0c2a460f27",
+          "executionId": "d57ea053-c7b3-4db5-a85a-cd4ca0c5a5e0"
+        },
+        {
+          "type": "session",
+          "id": "01a2b6d6-f68f-7d20-ab70-62a060cbd986"
+        },
+        {
+          "type": "tool_started",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "templates.update",
+            "input": {
+              "templateId": "",
+              "body": "Hello {{firstName}}, see you on {{day}}."
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "failed",
+          "arguments": {
+            "identifier": "templates.update",
+            "input": {
+              "templateId": "",
+              "body": "Hello {{firstName}}, see you on {{day}}."
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"status\":400,\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Action parameters are invalid\",\"details\":[{\"origin\":\"string\",\"code\":\"too_small\",\"minimum\":1,\"inclusive\":true,\"path\":[\"templateId\"],\"message\":\"Too small: expected string to have >=1 characters\"}]}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "email.preview",
+            "input": {
+              "emailId": "5e04cf06-59a5-4049-8fae-0a2066958568"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "email.preview",
+            "input": {
+              "emailId": "5e04cf06-59a5-4049-8fae-0a2066958568"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M13.A02\",\"actionKey\":\"email.preview\",\"result\":{\"id\":\"5e04cf06-59a5-4049-8fae-0a2066958568\",\"threadId\":\"1ce0dc32-90d6-486d-88b1-63b423290047\",\"direction\":\"outbound\",\"body\":\"Hello Morgan, are you free on Monday?\",\"email\":\"morgan@example.test\",\"subject\":\"Welcome Morgan\",\"templateVersionId\":\"9e1bc1ef-c217-4714-80ba-46c3134261f3\",\"phone\":null,\"status\":\"draft\",\"scheduledAt\":null,\"occurredAt\":\"2026-12-27T09:31:07.851Z\",\"updatedAt\":\"2026-12-27T09:31:07.851Z\",\"thread\":{\"contactId\":\"e749ce61-81c3-4911-8607-ba72211d1f77\"},\"simulated\":true,\"canSend\":true}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "in_progress",
+          "arguments": {
+            "query": "email template list find by name"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "completed",
+          "arguments": {
+            "query": "email template list find by name"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"M08.A02\",\"key\":\"tags.list\",\"name\":\"List tags\",\"description\":\"Find labels by name or attached record, with usage counts.\",\"risk\":\"read\"},{\"id\":\"M09.A03\",\"key\":\"smart_lists.list\",\"name\":\"List smart lists\",\"description\":\"Find saved audiences by name or singular module type.\",\"risk\":\"read\"},{\"id\":\"M09.A04\",\"key\":\"smart_lists.rename\",\"name\":\"Rename smart list\",\"description\":\"Change an audience name without changing filters.\",\"risk\":\"write\"},{\"id\":\"M14.A03\",\"key\":\"templates.search\",\"name\":\"Search templates\",\"description\":\"Find templates by name, channel or current message text. Archived items are hidden by default.\",\"risk\":\"read\"},{\"id\":\"M08.A08\",\"key\":\"tags.list_records\",\"name\":\"List records with tag\",\"description\":\"Show names, types and IDs of records with this label, optionally by type.\",\"risk\":\"read\"},{\"id\":\"M10.A03\",\"key\":\"custom_fields.list\",\"name\":\"List fields for module\",\"description\":\"Find field IDs and types by singular record type or label.\",\"risk\":\"read\"},{\"id\":\"M13.A07\",\"key\":\"email.search\",\"name\":\"Search email messages\",\"description\":\"Find simulated emails by address, subject, text, direction, state, contact or CRM conversation.\",\"risk\":\"read\"},{\"id\":\"M14.A01\",\"key\":\"templates.create\",\"name\":\"Create message template\",\"description\":\"Use {{firstName}} placeholders. Email requires subject, SMS omits it. Variables default to the detected placeholders.\",\"risk\":\"write\"},{\"id\":\"M14.A07\",\"key\":\"templates.define_variables\",\"name\":\"Define template variables\",\"description\":\"Replace declared variable names. Keep every placeholder used by the subject or body.\",\"risk\":\"write\"},{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\"}]"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_7",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "templates.search",
+            "input": {
+              "query": "Demo invite"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_7",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "templates.search",
+            "input": {
+              "query": "Demo invite"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M14.A03\",\"actionKey\":\"templates.search\",\"result\":{\"templates\":[{\"id\":\"f4cc6439-f087-4299-8cf9-84a313ad8124\",\"name\":\"Demo invite\",\"channel\":\"email\",\"version\":1,\"updatedAt\":\"2026-12-27T09:31:05.192Z\",\"archivedAt\":null,\"current\":{\"subject\":\"Welcome {{firstName}}\",\"body\":\"Hello {{firstName}}, are you free on {{day}}?\",\"variables\":[\"firstName\",\"day\"],\"id\":\"9e1bc1ef-c217-4714-80ba-46c3134261f3\",\"version\":1,\"createdAt\":\"2026-12-27T09:31:05.192Z\"}}],\"total\":1}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_9",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "templates.update",
+            "input": {
+              "templateId": "f4cc6439-f087-4299-8cf9-84a313ad8124",
+              "body": "Hello {{firstName}}, see you on {{day}}.",
+              "expectedVersion": 1
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_9",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "templates.update",
+            "input": {
+              "templateId": "f4cc6439-f087-4299-8cf9-84a313ad8124",
+              "body": "Hello {{firstName}}, see you on {{day}}.",
+              "expectedVersion": 1
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M14.A04\",\"actionKey\":\"templates.update\",\"result\":{\"id\":\"f4cc6439-f087-4299-8cf9-84a313ad8124\",\"name\":\"Demo invite\",\"channel\":\"email\",\"version\":2,\"updatedAt\":\"2026-12-27T09:31:24.066Z\",\"archivedAt\":null,\"current\":{\"subject\":\"Welcome {{firstName}}\",\"body\":\"Hello {{firstName}}, see you on {{day}}.\",\"variables\":[\"firstName\",\"day\"],\"id\":\"a932c8a8-b2d9-4231-b3bc-954ee996a733\",\"version\":2,\"createdAt\":\"2026-12-27T09:31:24.066Z\"}}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Updated **Demo invite** to version 2 with the new body: “Hello {{firstName}}, see you on {{day}}.”\n\nThe original saved email draft is still a draft. Its preview shows:\n\n- **Subject:** Welcome Morgan\n- **Body:** Hello Morgan, are you free on Monday?"
+        },
+        {
+          "type": "usage",
+          "inputTokens": 65671,
+          "cachedInputTokens": 60237,
+          "outputTokens": 366
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 16201,
+          "firstUsefulResponseMs": 7349,
+          "confirmations": []
+        }
+      ]
+    }
+  ]
+}

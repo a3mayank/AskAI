@@ -1,0 +1,66 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { rm } from 'node:fs/promises';
+import { testDatabase } from './helpers/database.ts';
+import { createApp } from '../src/app.ts';
+import { createActionRegistry } from '../src/registry/index.ts';
+import { contactsModule } from '../src/modules/crm/contacts/index.ts';
+import { contactSchema } from '../src/modules/crm/contacts/contact.schema.ts';
+
+test('all ten contact actions change or read actual persisted state', async (context) => {
+  const { directory, db } = await testDatabase();
+  context.after(async () => { await db.$disconnect(); await rm(directory, { recursive: true, force: true }); });
+  const registry = createActionRegistry();
+  assert.equal(contactsModule.actions.length, 10);
+  assert.equal(registry.search('', 500).length, 500);
+  const run = (key: string, input: unknown, confirmed = false) => registry.get(`contacts.${key}`).execute(input, { db, confirmed });
+  await db.user.create({ data: { id: 'owner', name: 'Owner', email: 'owner@example.test' } });
+  const sarah = contactSchema.parse(await run('create', { firstName: 'Sarah', lastName: 'Morgan', email: 'sarah@example.test' }));
+  const duplicate = contactSchema.parse(await run('create', { firstName: 'Sarah', phone: '5551234' }));
+  const colleague = contactSchema.parse(await run('create', { firstName: 'Alex' }));
+  await assert.rejects(run('create', { firstName: 'Other', email: sarah.email }), /already exists/);
+  assert.deepEqual(await run('get', { contactId: sarah.id }), sarah);
+  const search = await run('search', { query: 'Sarah Morgan' });
+  assert.deepEqual(search, { contacts: [sarah], total: 1, offset: 0 });
+  await run('update', { contactId: sarah.id, lastName: 'Smith' });
+  await assert.rejects(run('assign_owner', { contactId: sarah.id, ownerId: 'missing' }), /active user/);
+  await run('assign_owner', { contactId: sarah.id, ownerId: 'owner' });
+  await run('set_communication_preferences', { contactId: duplicate.id, smsAllowed: false });
+  await run('add_relationship', { contactId: duplicate.id, relatedContactId: colleague.id, type: 'colleague' });
+  await run('add_relationship', { contactId: sarah.id, relatedContactId: colleague.id, type: 'colleague' });
+  await assert.rejects(run('merge', { sourceContactId: duplicate.id, targetContactId: sarah.id }), /confirmation/);
+  assert.equal((await db.contact.findUniqueOrThrow({ where: { id: duplicate.id } })).archivedAt, null);
+  await run('merge', { sourceContactId: duplicate.id, targetContactId: sarah.id }, true);
+  const merged = await db.contact.findUniqueOrThrow({ where: { id: sarah.id } });
+  assert.equal(merged.phone, '5551234');
+  assert.equal(merged.lastName, 'Smith');
+  assert.equal(merged.ownerId, 'owner');
+  assert.equal(merged.smsAllowed, false);
+  assert.equal((await db.contact.findUniqueOrThrow({ where: { id: duplicate.id } })).mergedIntoId, sarah.id);
+  assert.equal(await db.contactRelationship.count({ where: { contactId: sarah.id, relatedContactId: colleague.id } }), 1);
+  assert.equal(await db.contactRelationship.count({ where: { contactId: duplicate.id } }), 0);
+  const timeline = await run('view_activity_timeline', { contactId: sarah.id }) as { activities: { action: string }[]; total: number };
+  assert.ok(timeline.activities.some((activity) => activity.action === 'merged_contact'));
+  assert.ok(timeline.activities.some((activity) => activity.action === 'preferences_updated'));
+  await assert.rejects(run('archive', { contactId: colleague.id }), /confirmation/);
+  await run('archive', { contactId: colleague.id }, true);
+  assert.ok((await db.contact.findUniqueOrThrow({ where: { id: colleague.id } })).archivedAt);
+  const active = await run('search', {}) as { total: number };
+  assert.equal(active.total, 1);
+  await assert.rejects(run('update', { contactId: colleague.id, firstName: 'New' }), /archived/);
+  const app = createApp({ db });
+  try {
+    const list = await app.inject({ method: 'POST', url: '/actions/contacts.search/execute', payload: { input: { query: 'Sarah', includeArchived: true } } });
+    assert.equal(list.statusCode, 200);
+    assert.equal(list.json().result.total, 2);
+    const details = await app.inject(`/contacts/${sarah.id}`);
+    assert.equal(details.statusCode, 200);
+    assert.equal(details.json().phone, '5551234');
+    assert.equal(details.json().owner.name, 'Owner');
+    assert.equal(details.json().smsAllowed, false);
+    assert.equal(details.json().relationships[0].contact.id, colleague.id);
+    assert.equal(details.json().mergedFrom[0].id, duplicate.id);
+    assert.equal((await app.inject('/contacts/missing')).statusCode, 404);
+  } finally { await app.close(); }
+
+});

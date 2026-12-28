@@ -1,0 +1,338 @@
+{
+  "traces": [
+    {
+      "prompt": "Create Acme Corp, link Sarah Morgan to it, and show me everyone at the company.",
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "3039db24-4f9c-4266-8f00-7d7b74dd6de7",
+          "userMessageId": "b05e5e83-8a6d-4d05-87a9-13c7708275db",
+          "assistantMessageId": "f98f99eb-c4ac-4c50-8e52-856d9757d83d",
+          "executionId": "aa9063e3-2556-4c6f-a377-3cd9dcbe7b79"
+        },
+        {
+          "type": "session",
+          "id": "01a2b333-cadb-7e43-9cbb-cc0c974436a4"
+        },
+        {
+          "type": "tool_started",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "in_progress",
+          "arguments": {
+            "query": "contacts search find list"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "completed",
+          "arguments": {
+            "query": "contacts search find list"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\"},{\"id\":\"M02.A10\",\"key\":\"companies.list_contacts\",\"name\":\"List company contacts\",\"description\":\"Show everyone linked to a company by company ID, with contact details, pagination and optional archived contacts.\",\"risk\":\"read\"},{\"id\":\"M01.A05\",\"key\":\"contacts.archive\",\"name\":\"Archive contact\",\"description\":\"Archive a contact and exclude it from active contact searches.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A10\",\"key\":\"contacts.view_activity_timeline\",\"name\":\"View contact activity timeline\",\"description\":\"List recent contact changes, ownership, preferences, relationships and merge activity.\",\"risk\":\"read\"},{\"id\":\"M02.A03\",\"key\":\"companies.search\",\"name\":\"Search companies\",\"description\":\"Find companies by name, domain, email, industry, phone, linked contact ID or account manager. Resolve a business account ID and see who manages it.\",\"risk\":\"read\"},{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"},{\"id\":\"M01.A02\",\"key\":\"contacts.get\",\"name\":\"Get contact details\",\"description\":\"Retrieve a contact profile by ID, including owner and communication preferences.\",\"risk\":\"read\"},{\"id\":\"M01.A04\",\"key\":\"contacts.update\",\"name\":\"Update contact details\",\"description\":\"Change a contact name, email or phone.\",\"risk\":\"write\"},{\"id\":\"M01.A06\",\"key\":\"contacts.merge\",\"name\":\"Merge duplicate contacts\",\"description\":\"Merge a source contact into a retained target contact, preserving relationships and history and archiving the source.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A07\",\"key\":\"contacts.assign_owner\",\"name\":\"Assign contact owner\",\"description\":\"Assign a contact to an active platform user by user ID.\",\"risk\":\"write\"}]"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_4",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_4",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"},\"ownerId\":{\"type\":\"string\",\"minLength\":1},\"includeArchived\":{\"default\":false,\"type\":\"boolean\"},\"limit\":{\"default\":20,\"type\":\"integer\",\"minimum\":1,\"maximum\":100},\"offset\":{\"default\":0,\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991}},\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"contacts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991},\"offset\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991}},\"required\":[\"contacts\",\"total\",\"offset\"],\"additionalProperties\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Sarah Morgan",
+              "includeArchived": false,
+              "limit": 100,
+              "offset": 0
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Sarah Morgan",
+              "includeArchived": false,
+              "limit": 100,
+              "offset": 0
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"sarah-demo\",\"firstName\":\"Sarah\",\"lastName\":\"Morgan\",\"email\":\"sarah@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-26T16:34:05.094Z\",\"updatedAt\":\"2026-12-26T16:34:05.094Z\"}],\"total\":1,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "companies.create",
+            "input": {
+              "name": "Acme Corp"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "companies.create",
+            "input": {
+              "name": "Acme Corp"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M02.A01\",\"actionKey\":\"companies.create\",\"result\":{\"id\":\"38098d25-be7c-4b8e-a0d4-e56c123cc72a\",\"name\":\"Acme Corp\",\"domain\":null,\"industry\":null,\"email\":null,\"phone\":null,\"managerId\":null,\"manager\":null,\"contactCount\":0,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-26T16:34:16.463Z\",\"updatedAt\":\"2026-12-26T16:34:16.463Z\"}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_10",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "companies.link_contact",
+            "input": {
+              "companyId": "38098d25-be7c-4b8e-a0d4-e56c123cc72a",
+              "contactId": "sarah-demo"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_10",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "companies.link_contact",
+            "input": {
+              "companyId": "38098d25-be7c-4b8e-a0d4-e56c123cc72a",
+              "contactId": "sarah-demo"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M02.A06\",\"actionKey\":\"companies.link_contact\",\"result\":{\"companyId\":\"38098d25-be7c-4b8e-a0d4-e56c123cc72a\",\"contactId\":\"sarah-demo\",\"linked\":true,\"alreadyLinked\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_12",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "companies.list_contacts",
+            "input": {
+              "companyId": "38098d25-be7c-4b8e-a0d4-e56c123cc72a",
+              "limit": 100,
+              "offset": 0,
+              "includeArchived": false
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_12",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "companies.list_contacts",
+            "input": {
+              "companyId": "38098d25-be7c-4b8e-a0d4-e56c123cc72a",
+              "limit": 100,
+              "offset": 0,
+              "includeArchived": false
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M02.A10\",\"actionKey\":\"companies.list_contacts\",\"result\":{\"companyId\":\"38098d25-be7c-4b8e-a0d4-e56c123cc72a\",\"contacts\":[{\"id\":\"sarah-demo\",\"firstName\":\"Sarah\",\"lastName\":\"Morgan\",\"email\":\"sarah@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-26T16:34:05.094Z\",\"updatedAt\":\"2026-12-26T16:34:05.094Z\"}],\"total\":1,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Created **Acme Corp** and linked **Sarah Morgan**. The company currently has one contact:\n\n- Sarah Morgan — sarah@example.test"
+        },
+        {
+          "type": "usage",
+          "inputTokens": 90857,
+          "cachedInputTokens": 84694,
+          "outputTokens": 371
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 18210,
+          "firstUsefulResponseMs": 9519,
+          "confirmations": []
+        }
+      ]
+    },
+    {
+      "prompt": "Who manages that account?",
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "3039db24-4f9c-4266-8f00-7d7b74dd6de7",
+          "userMessageId": "5b273461-1628-4fa5-bd5a-33bd8937fd06",
+          "assistantMessageId": "d5c5797b-58a4-49ec-994e-75a813906228",
+          "executionId": "44490ee3-3ea2-445d-9fe6-1dd5744303e8"
+        },
+        {
+          "type": "session",
+          "id": "01a2b334-10f0-7722-8dcc-5fcfc021c9f3"
+        },
+        {
+          "type": "tool_started",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M02.A03",
+            "input": {
+              "query": "Acme Corp"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M02.A03",
+            "input": {
+              "query": "Acme Corp"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M02.A03\",\"actionKey\":\"companies.search\",\"result\":{\"companies\":[{\"id\":\"38098d25-be7c-4b8e-a0d4-e56c123cc72a\",\"name\":\"Acme Corp\",\"domain\":null,\"industry\":null,\"email\":null,\"phone\":null,\"managerId\":null,\"manager\":null,\"contactCount\":1,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-26T16:34:16.463Z\",\"updatedAt\":\"2026-12-26T16:34:16.463Z\"}],\"total\":1,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Acme Corp currently has no account manager assigned."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 27129,
+          "cachedInputTokens": 24189,
+          "outputTokens": 94
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 8944,
+          "firstUsefulResponseMs": 6840,
+          "confirmations": []
+        }
+      ]
+    }
+  ]
+}

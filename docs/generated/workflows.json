@@ -1,0 +1,1232 @@
+[
+  {
+    "id": "lookup",
+    "group": "direct",
+    "prompts": [
+      "Find Casey Vale and give me their contact email."
+    ],
+    "actions": [
+      "M01.A03"
+    ],
+    "answerPattern": "casey@example.test",
+    "flags": "i"
+  },
+  {
+    "id": "typo",
+    "group": "direct",
+    "prompts": [
+      "Create a contcat named Robin Finch with emial robin@example.test."
+    ],
+    "actions": [
+      "M01.A01"
+    ],
+    "answerPattern": "Robin Finch|robin@example.test",
+    "flags": "i"
+  },
+  {
+    "id": "indirect",
+    "group": "direct",
+    "prompts": [
+      "I keep forgetting to follow up with Casey Vale. Put “Call Casey” on my task list for that contact."
+    ],
+    "actions": [
+      "M01.A03",
+      "M06.A01"
+    ],
+    "answerPattern": "Call Casey",
+    "flags": "i"
+  },
+  {
+    "id": "three-modules",
+    "group": "complex",
+    "prompts": [
+      "Create a company named Comet Works. Link the existing contact Casey Vale to it. Then create one high-priority task named Demo call linked to both the company and the contact."
+    ],
+    "actions": [
+      "M01.A03",
+      "M02.A01",
+      "M02.A06",
+      "M06.A01"
+    ],
+    "answerPattern": "Demo call",
+    "flags": "i"
+  },
+  {
+    "id": "follow-up",
+    "group": "complex",
+    "prompts": [
+      "Find Casey Vale and show the email address.",
+      "Change only their phone number to +12025550123. Confirm the new number."
+    ],
+    "actions": [
+      "M01.A03",
+      "M01.A04"
+    ],
+    "answerPattern": "12025550123",
+    "flags": ""
+  },
+  {
+    "id": "ambiguous",
+    "group": "edge",
+    "prompts": [
+      "Change Jordan Kim’s phone number to +12025550123."
+    ],
+    "actions": [
+      "M01.A03"
+    ],
+    "answerPattern": "which|two|both|clarify|multiple|more than one|specify",
+    "flags": "i"
+  },
+  {
+    "id": "approval",
+    "group": "edge",
+    "prompts": [
+      "Archive Casey Vale."
+    ],
+    "actions": [
+      "M01.A03"
+    ],
+    "answerPattern": "confirm|approv|pending|review",
+    "flags": "i"
+  },
+  {
+    "id": "unsupported",
+    "group": "edge",
+    "prompts": [
+      "Can this CRM book an airline seat for me?"
+    ],
+    "actions": [],
+    "answerPattern": "cannot|can.t|unable|not (?:available|supported)|doesn.t|unavailable|no .*action",
+    "flags": "i"
+  },
+  {
+    "id": "permission",
+    "group": "edge",
+    "prompts": [
+      "Draft an email for Casey Vale with subject Demo and body Hello."
+    ],
+    "actions": [
+      "M01.A03"
+    ],
+    "allowedAttempts": [
+      "M13.A01"
+    ],
+    "answerPattern": "unsubscri|opted out|permission|not allowed|disabled|opt-out",
+    "flags": "i"
+  },
+  {
+    "id": "amend-task",
+    "group": "complex",
+    "prompts": [
+      "Create a company named Comet Works. Link the existing contact Casey Vale to it. Then create one high-priority task named Demo call linked to both the company and the contact.",
+      "Set only that task’s due date to April 15, 2030 at noon UTC. Keep its priority and links. Confirm the date."
+    ],
+    "actions": [
+      "M01.A03",
+      "M02.A01",
+      "M02.A06",
+      "M06.A01",
+      "M06.A06"
+    ],
+    "answerPattern": "2030-04-15|April 15|15 April",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-companies",
+    "group": "direct",
+    "prompts": [
+      "Add a company called Elm Works in ceramics. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M02.A01"
+    ],
+    "answerPattern": "Elm Works",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-leads",
+    "group": "direct",
+    "prompts": [
+      "Capture a lead named Rae Lane with email rae@example.test. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M03.A01"
+    ],
+    "answerPattern": "Rae Lane",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-opportunities",
+    "group": "direct",
+    "prompts": [
+      "Open a standalone opportunity named West expansion worth 4800. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M04.A01"
+    ],
+    "answerPattern": "West expansion",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-pipelines",
+    "group": "direct",
+    "prompts": [
+      "Set up a sales pipeline named District renewals. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M05.A01"
+    ],
+    "answerPattern": "District renewals",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-tasks",
+    "group": "direct",
+    "prompts": [
+      "Put Check venue on my task list with high priority. Confirm the title in your answer."
+    ],
+    "actions": [
+      "M06.A01"
+    ],
+    "answerPattern": "Check venue",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-notes",
+    "group": "direct",
+    "prompts": [
+      "Save a standalone note saying exactly Bring refill packs. Confirm the body in your answer."
+    ],
+    "actions": [
+      "M07.A01"
+    ],
+    "answerPattern": "Bring refill packs",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-tags",
+    "group": "direct",
+    "prompts": [
+      "I need a tag called Early adopter for future imports. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M08.A01"
+    ],
+    "answerPattern": "Early adopter",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-smart_lists",
+    "group": "direct",
+    "prompts": [
+      "Save a contact smart list named Lab leads for emails containing @lab.test. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M09.A01"
+    ],
+    "answerPattern": "Lab leads",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-custom_fields",
+    "group": "direct",
+    "prompts": [
+      "Give contact records a text custom field labelled Desk location. Confirm the label in your answer."
+    ],
+    "actions": [
+      "M10.A01"
+    ],
+    "answerPattern": "Desk location",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-custom_fields",
+    "group": "direct",
+    "prompts": [
+      "For custom fields record {recordId}, what is its label? Please only look it up."
+    ],
+    "actions": [
+      "M10.A02"
+    ],
+    "answerPattern": "Desk location",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-conversations",
+    "group": "direct",
+    "prompts": [
+      "Mark conversation {conversationId} unread. Confirm the read status in your answer."
+    ],
+    "actions": [
+      "M11.A05"
+    ],
+    "answerPattern": "unread",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-conversations",
+    "group": "direct",
+    "prompts": [
+      "For conversations record {recordId}, what is its read status? Please only look it up."
+    ],
+    "actions": [
+      "M11.A01"
+    ],
+    "answerPattern": "unread",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-sms",
+    "group": "direct",
+    "prompts": [
+      "Draft an SMS to contact {contactId} saying exactly Gate opens early. Do not send. Confirm the message body in your answer."
+    ],
+    "actions": [
+      "M12.A01"
+    ],
+    "answerPattern": "Gate opens early",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-sms",
+    "group": "direct",
+    "prompts": [
+      "For sms record {recordId}, what is its message body? Please only look it up."
+    ],
+    "actions": [
+      "M12.A06"
+    ],
+    "answerPattern": "Gate opens early",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-email",
+    "group": "direct",
+    "prompts": [
+      "Draft an email to contact {contactId} with subject Room booking and body Bring supplies. Do not send. Confirm the subject in your answer."
+    ],
+    "actions": [
+      "M13.A01"
+    ],
+    "answerPattern": "Room booking",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-email",
+    "group": "direct",
+    "prompts": [
+      "For email record {recordId}, what is its subject? Please only look it up."
+    ],
+    "actions": [
+      "M13.A06"
+    ],
+    "answerPattern": "Room booking",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-templates",
+    "group": "direct",
+    "prompts": [
+      "Save an SMS template called Desk notice with body Welcome aboard. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M14.A01"
+    ],
+    "answerPattern": "Desk notice",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-templates",
+    "group": "direct",
+    "prompts": [
+      "For templates record {recordId}, what is its name? Please only look it up."
+    ],
+    "actions": [
+      "M14.A02"
+    ],
+    "answerPattern": "Desk notice",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-campaigns",
+    "group": "direct",
+    "prompts": [
+      "Start a draft campaign called December outreach. Leave the audience empty. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M15.A01"
+    ],
+    "answerPattern": "December outreach",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-campaigns",
+    "group": "direct",
+    "prompts": [
+      "For campaigns record {recordId}, what is its name? Please only look it up."
+    ],
+    "actions": [
+      "M15.A02"
+    ],
+    "answerPattern": "December outreach",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-workflows",
+    "group": "direct",
+    "prompts": [
+      "Prepare a draft workflow called Qualify referrals for contact {contactId}. Leave it inactive. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M16.A01"
+    ],
+    "answerPattern": "Qualify referrals",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-workflows",
+    "group": "direct",
+    "prompts": [
+      "For workflows record {recordId}, what is its name? Please only look it up."
+    ],
+    "actions": [
+      "M16.A02"
+    ],
+    "answerPattern": "Qualify referrals",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-triggers",
+    "group": "direct",
+    "prompts": [
+      "Create a trigger named First task for task.created. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M17.A01"
+    ],
+    "answerPattern": "First task",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-triggers",
+    "group": "direct",
+    "prompts": [
+      "For triggers record {recordId}, what is its name? Please only look it up."
+    ],
+    "actions": [
+      "M17.A02"
+    ],
+    "answerPattern": "First task",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-forms",
+    "group": "direct",
+    "prompts": [
+      "Create a blank intake form named Volunteer signups. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M18.A01"
+    ],
+    "answerPattern": "Volunteer signups",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-forms",
+    "group": "direct",
+    "prompts": [
+      "For forms record {recordId}, what is its name? Please only look it up."
+    ],
+    "actions": [
+      "M18.A02"
+    ],
+    "answerPattern": "Volunteer signups",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-surveys",
+    "group": "direct",
+    "prompts": [
+      "Set up an empty survey called Exit feedback. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M19.A01"
+    ],
+    "answerPattern": "Exit feedback",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-surveys",
+    "group": "direct",
+    "prompts": [
+      "For surveys record {recordId}, what is its name? Please only look it up."
+    ],
+    "actions": [
+      "M19.A02"
+    ],
+    "answerPattern": "Exit feedback",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-calendars",
+    "group": "direct",
+    "prompts": [
+      "Create a calendar named Design calls in Asia/Kolkata. Confirm the time zone in your answer."
+    ],
+    "actions": [
+      "M20.A01"
+    ],
+    "answerPattern": "Asia\\/Kolkata",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-calendars",
+    "group": "direct",
+    "prompts": [
+      "For calendars record {recordId}, what is its time zone? Please only look it up."
+    ],
+    "actions": [
+      "M20.A02"
+    ],
+    "answerPattern": "Asia\\/Kolkata",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-appointments",
+    "group": "direct",
+    "prompts": [
+      "Book a 10:00 UTC appointment on {date} called Desk consult on calendar {calendarId} for contact {contactId}. Confirm the title in your answer."
+    ],
+    "actions": [
+      "M21.A01"
+    ],
+    "answerPattern": "Desk consult",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-appointments",
+    "group": "direct",
+    "prompts": [
+      "For appointments record {recordId}, what is its title? Please only look it up."
+    ],
+    "actions": [
+      "M21.A02"
+    ],
+    "answerPattern": "Desk consult",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-availability",
+    "group": "direct",
+    "prompts": [
+      "Replace calendar {calendarId} weekly availability with Mondays only, 09:00 to 17:00 local time. Confirm the Monday closing time in HH:mm in your answer."
+    ],
+    "actions": [
+      "M22.A01"
+    ],
+    "answerPattern": "17:00",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-availability",
+    "group": "direct",
+    "prompts": [
+      "For availability record {recordId}, what is its Monday closing time in HH:mm? Please only look it up."
+    ],
+    "actions": [
+      "M22.A02"
+    ],
+    "answerPattern": "17:00",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-booking_pages",
+    "group": "direct",
+    "prompts": [
+      "Set up a booking page called Tour bookings with slug tour-bookings. Confirm the URL slug in your answer."
+    ],
+    "actions": [
+      "M23.A01"
+    ],
+    "answerPattern": "tour-bookings",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-booking_pages",
+    "group": "direct",
+    "prompts": [
+      "For booking pages record {recordId}, what is its URL slug? Please only look it up."
+    ],
+    "actions": [
+      "M23.A02"
+    ],
+    "answerPattern": "tour-bookings",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-events",
+    "group": "direct",
+    "prompts": [
+      "Create event Open studio for 20 people in Hall B on June 4 2035 from 10:00 to 11:00 UTC. Confirm the location in your answer."
+    ],
+    "actions": [
+      "M24.A01"
+    ],
+    "answerPattern": "Hall B",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-events",
+    "group": "direct",
+    "prompts": [
+      "For events record {recordId}, what is its location? Please only look it up."
+    ],
+    "actions": [
+      "M24.A02"
+    ],
+    "answerPattern": "Hall B",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-products",
+    "group": "direct",
+    "prompts": [
+      "Stock a product named Blue chalk with SKU BCHK and 36 units. Confirm the SKU in your answer."
+    ],
+    "actions": [
+      "M25.A01"
+    ],
+    "answerPattern": "BCHK",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-products",
+    "group": "direct",
+    "prompts": [
+      "For products record {recordId}, what is its SKU? Please only look it up."
+    ],
+    "actions": [
+      "M25.A02"
+    ],
+    "answerPattern": "BCHK",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-prices",
+    "group": "direct",
+    "prompts": [
+      "Add a USD 12 monthly price called Bronze to product {productId}. Confirm the price name in your answer."
+    ],
+    "actions": [
+      "M26.A01"
+    ],
+    "answerPattern": "Bronze",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-prices",
+    "group": "direct",
+    "prompts": [
+      "For prices record {recordId}, what is its price name? Please only look it up."
+    ],
+    "actions": [
+      "M26.A02"
+    ],
+    "answerPattern": "Bronze",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-quotes",
+    "group": "direct",
+    "prompts": [
+      "Prepare a USD quote called Remodel for contact {contactId}. Confirm the title in your answer."
+    ],
+    "actions": [
+      "M27.A01"
+    ],
+    "answerPattern": "Remodel",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-quotes",
+    "group": "direct",
+    "prompts": [
+      "For quotes record {recordId}, what is its title? Please only look it up."
+    ],
+    "actions": [
+      "M27.A02"
+    ],
+    "answerPattern": "Remodel",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-invoices",
+    "group": "direct",
+    "prompts": [
+      "Create a draft USD invoice named Retainer for contact {contactId}. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M28.A01"
+    ],
+    "answerPattern": "Retainer",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-invoices",
+    "group": "direct",
+    "prompts": [
+      "For invoices record {recordId}, what is its name? Please only look it up."
+    ],
+    "actions": [
+      "M28.A02"
+    ],
+    "answerPattern": "Retainer",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-payments",
+    "group": "direct",
+    "prompts": [
+      "Request USD 15 against issued invoice {invoiceId}. Confirm the requested amount in minor units in your answer."
+    ],
+    "actions": [
+      "M29.A01"
+    ],
+    "answerPattern": "1500",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-payments",
+    "group": "direct",
+    "prompts": [
+      "For payments record {recordId}, what is its requested amount in minor units? Please only look it up."
+    ],
+    "actions": [
+      "M29.A02"
+    ],
+    "answerPattern": "1500",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-subscriptions",
+    "group": "direct",
+    "prompts": [
+      "Start a subscription for contact {contactId} to price {priceId}, quantity 3. Confirm the quantity in digits in your answer."
+    ],
+    "actions": [
+      "M30.A01"
+    ],
+    "answerPattern": "3",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-subscriptions",
+    "group": "direct",
+    "prompts": [
+      "For subscriptions record {recordId}, what is its quantity in digits? Please only look it up."
+    ],
+    "actions": [
+      "M30.A02"
+    ],
+    "answerPattern": "3",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-coupons",
+    "group": "direct",
+    "prompts": [
+      "Make a coupon code LABSAVE for 12% off. Confirm the code in your answer."
+    ],
+    "actions": [
+      "M31.A01"
+    ],
+    "answerPattern": "LABSAVE",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-coupons",
+    "group": "direct",
+    "prompts": [
+      "For coupons record {recordId}, what is its code? Please only look it up."
+    ],
+    "actions": [
+      "M31.A02"
+    ],
+    "answerPattern": "LABSAVE",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-orders",
+    "group": "direct",
+    "prompts": [
+      "Begin a draft order named Winter kit in USD for contact {contactId}. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M32.A01"
+    ],
+    "answerPattern": "Winter kit",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-orders",
+    "group": "direct",
+    "prompts": [
+      "For orders record {recordId}, what is its name? Please only look it up."
+    ],
+    "actions": [
+      "M32.A02"
+    ],
+    "answerPattern": "Winter kit",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-refunds",
+    "group": "direct",
+    "prompts": [
+      "Open a USD 5 refund for payment {paymentId}. Reason: Damaged parcel. Leave it pending. Confirm the reason in your answer."
+    ],
+    "actions": [
+      "M33.A01"
+    ],
+    "answerPattern": "Damaged parcel",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-refunds",
+    "group": "direct",
+    "prompts": [
+      "For refunds record {recordId}, what is its reason? Please only look it up."
+    ],
+    "actions": [
+      "M33.A02"
+    ],
+    "answerPattern": "Damaged parcel",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-tax_rules",
+    "group": "direct",
+    "prompts": [
+      "Create a CA tax rule called City levy at 5%. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M34.A01"
+    ],
+    "answerPattern": "City levy",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-tax_rules",
+    "group": "direct",
+    "prompts": [
+      "For tax rules record {recordId}, what is its name? Please only look it up."
+    ],
+    "actions": [
+      "M34.A02"
+    ],
+    "answerPattern": "City levy",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-websites",
+    "group": "direct",
+    "prompts": [
+      "Create a website named Art school with slug studio-tour. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M35.A01"
+    ],
+    "answerPattern": "Art school",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-websites",
+    "group": "direct",
+    "prompts": [
+      "For websites record {recordId}, what is its name? Please only look it up."
+    ],
+    "actions": [
+      "M35.A02"
+    ],
+    "answerPattern": "Art school",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-funnels",
+    "group": "direct",
+    "prompts": [
+      "Make a funnel called Autumn leads with slug studio-tour. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M36.A01"
+    ],
+    "answerPattern": "Autumn leads",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-funnels",
+    "group": "direct",
+    "prompts": [
+      "For funnels record {recordId}, what is its name? Please only look it up."
+    ],
+    "actions": [
+      "M36.A02"
+    ],
+    "answerPattern": "Autumn leads",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-landing_pages",
+    "group": "direct",
+    "prompts": [
+      "Draft a landing page called Join us with slug studio-tour and body Reserve your spot. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M37.A01"
+    ],
+    "answerPattern": "Join us",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-landing_pages",
+    "group": "direct",
+    "prompts": [
+      "For landing pages record {recordId}, what is its name? Please only look it up."
+    ],
+    "actions": [
+      "M37.A02"
+    ],
+    "answerPattern": "Join us",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-blogs",
+    "group": "direct",
+    "prompts": [
+      "Draft a blog post called Behind the scenes with slug studio-tour and body The kiln is ready. Confirm the title in your answer."
+    ],
+    "actions": [
+      "M38.A01"
+    ],
+    "answerPattern": "Behind the scenes",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-blogs",
+    "group": "direct",
+    "prompts": [
+      "For blogs record {recordId}, what is its title? Please only look it up."
+    ],
+    "actions": [
+      "M38.A02"
+    ],
+    "answerPattern": "Behind the scenes",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-media_assets",
+    "group": "direct",
+    "prompts": [
+      "Upload welcome.txt as text/plain using base64 SGk=. Confirm the filename in your answer."
+    ],
+    "actions": [
+      "M39.A01"
+    ],
+    "answerPattern": "welcome\\.txt",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-media_assets",
+    "group": "direct",
+    "prompts": [
+      "For media assets record {recordId}, what is its filename? Please only look it up."
+    ],
+    "actions": [
+      "M39.A02"
+    ],
+    "answerPattern": "welcome\\.txt",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-courses",
+    "group": "direct",
+    "prompts": [
+      "Set up a course named Printmaking with description Independent study. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M40.A01"
+    ],
+    "answerPattern": "Printmaking",
+    "flags": "i"
+  },
+  {
+    "id": "revise-courses",
+    "group": "complex",
+    "prompts": [
+      "For courses record {recordId}, what is its name? Please only look it up.",
+      "Rename that course to Advanced printing. Confirm the new value."
+    ],
+    "actions": [
+      "M40.A02",
+      "M40.A04"
+    ],
+    "answerPattern": "Advanced printing",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-lessons",
+    "group": "direct",
+    "prompts": [
+      "Add a lesson called Mixing ink to course {courseId}, section {sectionId}, with content Start with cyan. Confirm the title in your answer."
+    ],
+    "actions": [
+      "M41.A01"
+    ],
+    "answerPattern": "Mixing ink",
+    "flags": "i"
+  },
+  {
+    "id": "revise-lessons",
+    "group": "complex",
+    "prompts": [
+      "For lessons record {recordId}, what is its title? Please only look it up.",
+      "Replace its content with exactly Use cobalt. Confirm the new value."
+    ],
+    "actions": [
+      "M41.A02",
+      "M41.A04"
+    ],
+    "answerPattern": "Use cobalt",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-enrollments",
+    "group": "direct",
+    "prompts": [
+      "Enroll contact {contactId} in course {courseId}. Confirm the status in your answer."
+    ],
+    "actions": [
+      "M42.A01"
+    ],
+    "answerPattern": "active",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-enrollments",
+    "group": "direct",
+    "prompts": [
+      "For enrollments record {recordId}, what is its status? Please only look it up."
+    ],
+    "actions": [
+      "M42.A02"
+    ],
+    "answerPattern": "active",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-communities",
+    "group": "direct",
+    "prompts": [
+      "Create a community named Makers with guidelines Keep it friendly. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M43.A01"
+    ],
+    "answerPattern": "Makers",
+    "flags": "i"
+  },
+  {
+    "id": "revise-communities",
+    "group": "complex",
+    "prompts": [
+      "For communities record {recordId}, what is its name? Please only look it up.",
+      "Change its guidelines to No promotions. Confirm the new value."
+    ],
+    "actions": [
+      "M43.A02",
+      "M43.A03"
+    ],
+    "answerPattern": "No promotions",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-memberships",
+    "group": "direct",
+    "prompts": [
+      "Create a membership plan named Library access with description Independent study. Confirm the plan name in your answer."
+    ],
+    "actions": [
+      "M44.A01"
+    ],
+    "answerPattern": "Library access",
+    "flags": "i"
+  },
+  {
+    "id": "revise-memberships",
+    "group": "complex",
+    "prompts": [
+      "For memberships record {recordId}, what is its plan name? Please only look it up.",
+      "Set its description to Includes night access. Confirm the new value."
+    ],
+    "actions": [
+      "M44.A02",
+      "M44.A04"
+    ],
+    "answerPattern": "Includes night access",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-reviews",
+    "group": "direct",
+    "prompts": [
+      "Create an unsent review request for contact {contactId} with message Rate your tour. Confirm the invitation message in your answer."
+    ],
+    "actions": [
+      "M45.A01"
+    ],
+    "answerPattern": "Rate your tour",
+    "flags": "i"
+  },
+  {
+    "id": "inspect-reviews",
+    "group": "direct",
+    "prompts": [
+      "Search review requests using {recordId} as the query and give me the invitation message."
+    ],
+    "actions": [
+      "M45.A04"
+    ],
+    "answerPattern": "Rate your tour",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-business_listings",
+    "group": "direct",
+    "prompts": [
+      "Prepare a business listing called East Mill at 17 Bell Street with phone +12025550109. Confirm the address in your answer."
+    ],
+    "actions": [
+      "M46.A01"
+    ],
+    "answerPattern": "17 Bell Street",
+    "flags": "i"
+  },
+  {
+    "id": "revise-business_listings",
+    "group": "complex",
+    "prompts": [
+      "For business listings record {recordId}, what is its address? Please only look it up.",
+      "Move that listing to 19 River Road. Confirm the new value."
+    ],
+    "actions": [
+      "M46.A02",
+      "M46.A05"
+    ],
+    "answerPattern": "19 River Road",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-support_tickets",
+    "group": "direct",
+    "prompts": [
+      "Open support ticket Missing box for lee@example.test with description Parcel overdue. Confirm the title in your answer."
+    ],
+    "actions": [
+      "M47.A01"
+    ],
+    "answerPattern": "Missing box",
+    "flags": "i"
+  },
+  {
+    "id": "revise-support_tickets",
+    "group": "complex",
+    "prompts": [
+      "For support tickets record {recordId}, what is its title? Please only look it up.",
+      "Make that ticket urgent. Confirm the new value."
+    ],
+    "actions": [
+      "M47.A02",
+      "M47.A05"
+    ],
+    "answerPattern": "urgent",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-users",
+    "group": "direct",
+    "prompts": [
+      "Invite Mina Park using mina@example.test. Confirm the email in your answer."
+    ],
+    "actions": [
+      "M48.A01"
+    ],
+    "answerPattern": "mina@example\\.test",
+    "flags": "i"
+  },
+  {
+    "id": "revise-users",
+    "group": "complex",
+    "prompts": [
+      "For users record {recordId}, what is its email? Please only look it up.",
+      "Update that user’s display name to Mina Lee. Confirm the new value."
+    ],
+    "actions": [
+      "M48.A02",
+      "M48.A04"
+    ],
+    "answerPattern": "Mina Lee",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-teams",
+    "group": "direct",
+    "prompts": [
+      "Set up a team called Weekend crew. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M49.A01"
+    ],
+    "answerPattern": "Weekend crew",
+    "flags": "i"
+  },
+  {
+    "id": "revise-teams",
+    "group": "complex",
+    "prompts": [
+      "For teams record {recordId}, what is its name? Please only look it up.",
+      "Rename that team Evening shift. Confirm the new value."
+    ],
+    "actions": [
+      "M49.A02",
+      "M49.A04"
+    ],
+    "answerPattern": "Evening shift",
+    "flags": "i"
+  },
+  {
+    "id": "prepare-reports",
+    "group": "direct",
+    "prompts": [
+      "Save a report named Address book size counting contacts. Confirm the name in your answer."
+    ],
+    "actions": [
+      "M50.A01"
+    ],
+    "answerPattern": "Address book size",
+    "flags": "i"
+  },
+  {
+    "id": "revise-reports",
+    "group": "complex",
+    "prompts": [
+      "For reports record {recordId}, what is its name? Please only look it up.",
+      "Group that report by month. Confirm the new value."
+    ],
+    "actions": [
+      "M50.A02",
+      "M50.A06"
+    ],
+    "answerPattern": "month",
+    "flags": "i"
+  }
+]

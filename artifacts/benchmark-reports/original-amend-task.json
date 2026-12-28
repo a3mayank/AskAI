@@ -1,0 +1,1358 @@
+{
+  "goals": {
+    "directP95Ms": 15000,
+    "complexP95Ms": 60000,
+    "successPercent": 100,
+    "lowerMedianCompletionPercent": 30,
+    "unintendedWrites": 0
+  },
+  "model": "CLI default",
+  "reasoning": "low",
+  "rates": null,
+  "trials": 1,
+  "conditions": "Local CLI, serial, new SQLite database per task, cache as reported, no automatic retries. CLI invocations are not internal model call counts.",
+  "summary": [
+    {
+      "strategy": "baseline",
+      "group": "direct",
+      "n": 0,
+      "wins": 0,
+      "actionMatches": 0,
+      "parameterMatches": 0,
+      "answerMatches": 0,
+      "stateMatches": 0,
+      "firstUsefulMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "durationMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "toolCalls": 0,
+      "usdPerRequest": null,
+      "usdPerSuccess": null
+    },
+    {
+      "strategy": "baseline",
+      "group": "complex",
+      "n": 1,
+      "wins": 0,
+      "actionMatches": 1,
+      "parameterMatches": 0,
+      "answerMatches": 1,
+      "stateMatches": 1,
+      "firstUsefulMs": {
+        "n": 1,
+        "p50": 18862,
+        "p95": 18862
+      },
+      "durationMs": {
+        "n": 1,
+        "p50": 57561,
+        "p95": 57561
+      },
+      "toolCalls": 20,
+      "usdPerRequest": null,
+      "usdPerSuccess": null
+    },
+    {
+      "strategy": "baseline",
+      "group": "edge",
+      "n": 0,
+      "wins": 0,
+      "actionMatches": 0,
+      "parameterMatches": 0,
+      "answerMatches": 0,
+      "stateMatches": 0,
+      "firstUsefulMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "durationMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "toolCalls": 0,
+      "usdPerRequest": null,
+      "usdPerSuccess": null
+    },
+    {
+      "strategy": "optimized",
+      "group": "direct",
+      "n": 0,
+      "wins": 0,
+      "actionMatches": 0,
+      "parameterMatches": 0,
+      "answerMatches": 0,
+      "stateMatches": 0,
+      "firstUsefulMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "durationMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "toolCalls": 0,
+      "usdPerRequest": null,
+      "usdPerSuccess": null
+    },
+    {
+      "strategy": "optimized",
+      "group": "complex",
+      "n": 1,
+      "wins": 1,
+      "actionMatches": 1,
+      "parameterMatches": 1,
+      "answerMatches": 1,
+      "stateMatches": 1,
+      "firstUsefulMs": {
+        "n": 1,
+        "p50": 10832,
+        "p95": 10832
+      },
+      "durationMs": {
+        "n": 1,
+        "p50": 46164,
+        "p95": 46164
+      },
+      "toolCalls": 8,
+      "usdPerRequest": null,
+      "usdPerSuccess": null
+    },
+    {
+      "strategy": "optimized",
+      "group": "edge",
+      "n": 0,
+      "wins": 0,
+      "actionMatches": 0,
+      "parameterMatches": 0,
+      "answerMatches": 0,
+      "stateMatches": 0,
+      "firstUsefulMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "durationMs": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "toolCalls": 0,
+      "usdPerRequest": null,
+      "usdPerSuccess": null
+    }
+  ],
+  "observations": [
+    {
+      "strategy": "baseline",
+      "scenario": "amend-task",
+      "group": "complex",
+      "repetition": 1,
+      "passed": false,
+      "unplannedWrite": false,
+      "selection": true,
+      "parameters": false,
+      "answer": true,
+      "state": true,
+      "durationMs": 57561,
+      "firstUsefulMs": 18862,
+      "costUsd": null,
+      "invocations": 2,
+      "toolCalls": 20,
+      "turns": [
+        {
+          "prompt": "Create a company named Comet Works. Link the existing contact Casey Vale to it. Then create one high-priority task named Demo call linked to both the company and the contact.",
+          "elapsed": 34135,
+          "cost": null,
+          "events": [
+            {
+              "type": "conversation",
+              "conversationId": "3abccf61-8288-4995-920f-ab590b650d3a",
+              "userMessageId": "d131f586-829a-4e2b-ae45-a531305b51ee",
+              "assistantMessageId": "1d2f69b5-04d1-4cdc-b96f-2a020d0340ee",
+              "executionId": "e1542c0f-372a-4550-a103-7a70c8dde590"
+            },
+            {
+              "type": "session",
+              "id": "01a2b7db-4eaa-7811-98fb-b1d6803d9306"
+            },
+            {
+              "type": "message",
+              "text": "I’ll check for Casey Vale and any existing Comet Works record before creating the company."
+            },
+            {
+              "type": "tool_started",
+              "id": "item_3",
+              "server": "ask_ai",
+              "tool": "search_actions",
+              "status": "in_progress",
+              "arguments": {
+                "query": "company"
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_3",
+              "server": "ask_ai",
+              "tool": "search_actions",
+              "status": "completed",
+              "arguments": {
+                "query": "company"
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "[{\"id\":\"M02.A01\",\"key\":\"companies.create\",\"name\":\"Create company\",\"description\":\"Create a business account by name. Manager is unassigned by default. Use the returned company ID to link contacts.\",\"risk\":\"write\"},{\"id\":\"M02.A02\",\"key\":\"companies.get\",\"name\":\"Get company details\",\"description\":\"Get a company by ID, its assigned account manager, linked contact count, archive and merge status.\",\"risk\":\"read\"},{\"id\":\"M02.A03\",\"key\":\"companies.search\",\"name\":\"Search companies\",\"description\":\"Find companies by name, domain, email, industry, phone, linked contact ID or account manager. Resolve a business account ID and see who manages it.\",\"risk\":\"read\"},{\"id\":\"M02.A04\",\"key\":\"companies.update\",\"name\":\"Update company details\",\"description\":\"Edit company name, domain, phone, email or industry. Use null to clear an optional field.\",\"risk\":\"write\"},{\"id\":\"M02.A05\",\"key\":\"companies.archive\",\"name\":\"Archive company\",\"description\":\"Hide a company from active searches and preserve its associated contacts and links.\",\"risk\":\"confirmation_required\"},{\"id\":\"M02.A06\",\"key\":\"companies.link_contact\",\"name\":\"Link contact to company\",\"description\":\"Associate an existing active contact with an active company by their IDs. Repeating a link keeps one membership.\",\"risk\":\"write\"},{\"id\":\"M02.A07\",\"key\":\"companies.unlink_contact\",\"name\":\"Unlink contact from company\",\"description\":\"Remove one company and contact association while keeping both records. Requires review.\",\"risk\":\"confirmation_required\"},{\"id\":\"M02.A09\",\"key\":\"companies.merge\",\"name\":\"Merge duplicate companies\",\"description\":\"Merge a source company into a retained target, move linked contacts without duplicates, and archive the source.\",\"risk\":\"confirmation_required\"},{\"id\":\"M02.A10\",\"key\":\"companies.list_contacts\",\"name\":\"List company contacts\",\"description\":\"Show everyone linked to a company by company ID, with contact details, pagination and optional archived contacts.\",\"risk\":\"read\"},{\"id\":\"M02.A08\",\"key\":\"companies.assign_manager\",\"name\":\"Assign account manager\",\"description\":\"Assign the active user who manages the company account. Supply an exact full name, email or user ID.\",\"risk\":\"write\"}]"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_4",
+              "server": "ask_ai",
+              "tool": "search_actions",
+              "status": "in_progress",
+              "arguments": {
+                "query": "contact"
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_4",
+              "server": "ask_ai",
+              "tool": "search_actions",
+              "status": "completed",
+              "arguments": {
+                "query": "contact"
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "[{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"},{\"id\":\"M01.A02\",\"key\":\"contacts.get\",\"name\":\"Get contact details\",\"description\":\"Retrieve a contact profile by ID, including owner and communication preferences.\",\"risk\":\"read\"},{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\"},{\"id\":\"M01.A04\",\"key\":\"contacts.update\",\"name\":\"Update contact details\",\"description\":\"Change a contact name, email or phone.\",\"risk\":\"write\"},{\"id\":\"M01.A05\",\"key\":\"contacts.archive\",\"name\":\"Archive contact\",\"description\":\"Archive a contact and exclude it from active contact searches.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A06\",\"key\":\"contacts.merge\",\"name\":\"Merge duplicate contacts\",\"description\":\"Merge a source contact into a retained target contact, preserving relationships and history and archiving the source.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A07\",\"key\":\"contacts.assign_owner\",\"name\":\"Assign contact owner\",\"description\":\"Assign a contact to an active platform user by user ID.\",\"risk\":\"write\"},{\"id\":\"M01.A09\",\"key\":\"contacts.add_relationship\",\"name\":\"Add contact relationship\",\"description\":\"Link two contacts with a relationship type such as colleague, spouse or referral.\",\"risk\":\"write\"},{\"id\":\"M01.A10\",\"key\":\"contacts.view_activity_timeline\",\"name\":\"View contact activity timeline\",\"description\":\"List recent contact changes, ownership, preferences, relationships and merge activity.\",\"risk\":\"read\"},{\"id\":\"M02.A06\",\"key\":\"companies.link_contact\",\"name\":\"Link contact to company\",\"description\":\"Associate an existing active contact with an active company by their IDs. Repeating a link keeps one membership.\",\"risk\":\"write\"}]"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_5",
+              "server": "ask_ai",
+              "tool": "search_actions",
+              "status": "in_progress",
+              "arguments": {
+                "query": "create task"
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_5",
+              "server": "ask_ai",
+              "tool": "search_actions",
+              "status": "completed",
+              "arguments": {
+                "query": "create task"
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "[{\"id\":\"M06.A01\",\"key\":\"tasks.create\",\"name\":\"Create task\",\"description\":\"Create a follow-up task. Link CRM records by ID and optionally specify an owner and due timestamp.\",\"risk\":\"write\"},{\"id\":\"M06.A02\",\"key\":\"tasks.get\",\"name\":\"Get task details\",\"description\":\"Read task details, linked IDs, owner, deadline and status.\",\"risk\":\"read\"},{\"id\":\"M06.A03\",\"key\":\"tasks.search\",\"name\":\"Search tasks\",\"description\":\"Find tasks by title, description, linked CRM record, priority, owner, status or due range.\",\"risk\":\"read\"},{\"id\":\"M06.A04\",\"key\":\"tasks.update_description\",\"name\":\"Update task description\",\"description\":\"Edit the instructions on an open task.\",\"risk\":\"write\"},{\"id\":\"M06.A08\",\"key\":\"tasks.complete\",\"name\":\"Mark task complete\",\"description\":\"Finish an open task.\",\"risk\":\"write\"},{\"id\":\"M06.A10\",\"key\":\"tasks.cancel\",\"name\":\"Cancel task\",\"description\":\"Permanently cancel an open task after confirmation.\",\"risk\":\"confirmation_required\"},{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"},{\"id\":\"M02.A01\",\"key\":\"companies.create\",\"name\":\"Create company\",\"description\":\"Create a business account by name. Manager is unassigned by default. Use the returned company ID to link contacts.\",\"risk\":\"write\"},{\"id\":\"M04.A01\",\"key\":\"opportunities.create\",\"name\":\"Create opportunity\",\"description\":\"Create a standalone deal. For a lead use leads.convert instead.\",\"risk\":\"write\"},{\"id\":\"M05.A01\",\"key\":\"pipelines.create\",\"name\":\"Create pipeline\",\"description\":\"Create a sales pipeline with optional ordered stage names.\",\"risk\":\"write\"}]"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_7",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "contacts.search"
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_7",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "contacts.search"
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"},\"ownerId\":{\"type\":\"string\",\"minLength\":1},\"includeArchived\":{\"default\":false,\"type\":\"boolean\"},\"limit\":{\"default\":20,\"type\":\"integer\",\"minimum\":1,\"maximum\":100},\"offset\":{\"default\":0,\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991}},\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"contacts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991},\"offset\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991}},\"required\":[\"contacts\",\"total\",\"offset\"],\"additionalProperties\":false}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_8",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "companies.search"
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_8",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "companies.search"
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"id\":\"M02.A03\",\"key\":\"companies.search\",\"name\":\"Search companies\",\"risk\":\"read\",\"description\":\"Find companies by name, domain, email, industry, phone, linked contact ID or account manager. Resolve a business account ID and see who manages it.\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"limit\":{\"default\":20,\"type\":\"integer\",\"minimum\":1,\"maximum\":100},\"offset\":{\"default\":0,\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991},\"includeArchived\":{\"default\":false,\"type\":\"boolean\"},\"query\":{\"type\":\"string\"},\"managerId\":{\"type\":\"string\",\"minLength\":1},\"contactId\":{\"type\":\"string\",\"minLength\":1}},\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"companies\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"name\":{\"type\":\"string\"},\"domain\":{\"type\":[\"string\",\"null\"]},\"industry\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"managerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"manager\":{\"anyOf\":[{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\"},\"active\":{\"type\":\"boolean\"}},\"required\":[\"id\",\"name\",\"email\",\"active\"],\"additionalProperties\":false},{\"type\":\"null\"}]},\"contactCount\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"name\",\"domain\",\"industry\",\"email\",\"phone\",\"managerId\",\"manager\",\"contactCount\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991},\"offset\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991}},\"required\":[\"companies\",\"total\",\"offset\"],\"additionalProperties\":false}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_9",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "companies.create"
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_9",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "companies.create"
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"id\":\"M02.A01\",\"key\":\"companies.create\",\"name\":\"Create company\",\"risk\":\"write\",\"description\":\"Create a business account by name. Manager is unassigned by default. Use the returned company ID to link contacts.\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"domain\":{\"anyOf\":[{\"type\":\"string\",\"maxLength\":253,\"pattern\":\"^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\\\.)+[a-z]{2,63}$\"},{\"type\":\"null\"}]},\"industry\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":100},{\"type\":\"null\"}]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":40},{\"type\":\"null\"}]}},\"required\":[\"name\"],\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"name\":{\"type\":\"string\"},\"domain\":{\"type\":[\"string\",\"null\"]},\"industry\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"managerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"manager\":{\"anyOf\":[{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\"},\"active\":{\"type\":\"boolean\"}},\"required\":[\"id\",\"name\",\"email\",\"active\"],\"additionalProperties\":false},{\"type\":\"null\"}]},\"contactCount\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"name\",\"domain\",\"industry\",\"email\",\"phone\",\"managerId\",\"manager\",\"contactCount\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_10",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "companies.link_contact"
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_10",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "companies.link_contact"
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"id\":\"M02.A06\",\"key\":\"companies.link_contact\",\"name\":\"Link contact to company\",\"risk\":\"write\",\"description\":\"Associate an existing active contact with an active company by their IDs. Repeating a link keeps one membership.\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"companyId\":{\"type\":\"string\",\"minLength\":1},\"contactId\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"companyId\",\"contactId\"],\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"companyId\":{\"type\":\"string\",\"minLength\":1},\"contactId\":{\"type\":\"string\",\"minLength\":1},\"linked\":{\"type\":\"boolean\"},\"alreadyLinked\":{\"type\":\"boolean\"}},\"required\":[\"companyId\",\"contactId\",\"linked\",\"alreadyLinked\"],\"additionalProperties\":false}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_11",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "tasks.create"
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_11",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "tasks.create"
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"id\":\"M06.A01\",\"key\":\"tasks.create\",\"name\":\"Create task\",\"description\":\"Create a follow-up task. Link CRM records by ID and optionally specify an owner and due timestamp.\",\"risk\":\"write\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"leadId\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"companyId\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"contactId\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"opportunityId\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"title\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"description\":{\"type\":\"string\",\"maxLength\":5000},\"priority\":{\"type\":\"string\",\"enum\":[\"low\",\"normal\",\"high\",\"urgent\"]},\"dueAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z|([+-](?:[01]\\\\d|2[0-3]):[0-5]\\\\d)))$\"},\"owner\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200}},\"required\":[\"title\"],\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"title\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"description\":{\"anyOf\":[{\"type\":\"string\",\"maxLength\":5000},{\"type\":\"null\"}]},\"priority\":{\"type\":\"string\",\"enum\":[\"low\",\"normal\",\"high\",\"urgent\"]},\"status\":{\"type\":\"string\",\"enum\":[\"open\",\"completed\",\"cancelled\"]},\"dueAt\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"owner\":{\"anyOf\":[{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"email\":{\"type\":\"string\"}},\"required\":[\"name\",\"email\"],\"additionalProperties\":false},{\"type\":\"null\"}]},\"contactId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"companyId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"leadId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"opportunityId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\"},\"updatedAt\":{\"type\":\"string\"}},\"required\":[\"id\",\"title\",\"description\",\"priority\",\"status\",\"dueAt\",\"ownerId\",\"owner\",\"contactId\",\"companyId\",\"leadId\",\"opportunityId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_13",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "contacts.search",
+                "input": {
+                  "query": "Casey Vale"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_13",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "contacts.search",
+                "input": {
+                  "query": "Casey Vale"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"pilot-person\",\"firstName\":\"Casey\",\"lastName\":\"Vale\",\"email\":\"casey@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-27T14:15:32.134Z\",\"updatedAt\":\"2026-12-27T14:15:32.134Z\"}],\"total\":1,\"offset\":0}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_14",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "companies.search",
+                "input": {
+                  "query": "Comet Works"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_14",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "companies.search",
+                "input": {
+                  "query": "Comet Works"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M02.A03\",\"actionKey\":\"companies.search\",\"result\":{\"companies\":[],\"total\":0,\"offset\":0}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_16",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "companies.create",
+                "input": {
+                  "name": "Comet Works"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_16",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "companies.create",
+                "input": {
+                  "name": "Comet Works"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M02.A01\",\"actionKey\":\"companies.create\",\"result\":{\"id\":\"6daa4dcf-0310-41a4-a6d5-f93d17e1fd06\",\"name\":\"Comet Works\",\"domain\":null,\"industry\":null,\"email\":null,\"phone\":null,\"managerId\":null,\"manager\":null,\"contactCount\":0,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-27T14:15:53.327Z\",\"updatedAt\":\"2026-12-27T14:15:53.327Z\"}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_18",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "companies.link_contact",
+                "input": {
+                  "companyId": "6daa4dcf-0310-41a4-a6d5-f93d17e1fd06",
+                  "contactId": "pilot-person"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_18",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "companies.link_contact",
+                "input": {
+                  "companyId": "6daa4dcf-0310-41a4-a6d5-f93d17e1fd06",
+                  "contactId": "pilot-person"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M02.A06\",\"actionKey\":\"companies.link_contact\",\"result\":{\"companyId\":\"6daa4dcf-0310-41a4-a6d5-f93d17e1fd06\",\"contactId\":\"pilot-person\",\"linked\":true,\"alreadyLinked\":false}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_20",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "tasks.create",
+                "input": {
+                  "companyId": "6daa4dcf-0310-41a4-a6d5-f93d17e1fd06",
+                  "contactId": "pilot-person",
+                  "title": "Demo call",
+                  "priority": "high"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_20",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "tasks.create",
+                "input": {
+                  "companyId": "6daa4dcf-0310-41a4-a6d5-f93d17e1fd06",
+                  "contactId": "pilot-person",
+                  "title": "Demo call",
+                  "priority": "high"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M06.A01\",\"actionKey\":\"tasks.create\",\"result\":{\"id\":\"10a99989-828c-4be6-9254-37ea84dba387\",\"title\":\"Demo call\",\"description\":null,\"priority\":\"high\",\"status\":\"open\",\"dueAt\":null,\"ownerId\":null,\"owner\":null,\"contactId\":\"pilot-person\",\"companyId\":\"6daa4dcf-0310-41a4-a6d5-f93d17e1fd06\",\"leadId\":null,\"opportunityId\":null,\"createdAt\":\"2026-12-27T14:16:01.425Z\",\"updatedAt\":\"2026-12-27T14:16:01.425Z\"}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "message",
+              "text": "All three actions completed successfully.\n\n- Created **Comet Works**.\n- Linked existing contact **Casey Vale** to the company.\n- Created one **Demo call** task with **High** priority, linked to both Comet Works and Casey Vale.\n\nThe task is open, with no due date or assignee."
+            },
+            {
+              "type": "usage",
+              "inputTokens": 84965,
+              "cachedInputTokens": 79722,
+              "outputTokens": 469
+            },
+            {
+              "type": "done",
+              "failed": false,
+              "durationMs": 34079,
+              "firstUsefulResponseMs": 18862,
+              "confirmations": []
+            }
+          ]
+        },
+        {
+          "prompt": "Set only that task’s due date to April 15, 2030 at noon UTC. Keep its priority and links. Confirm the date.",
+          "elapsed": 23426,
+          "cost": null,
+          "events": [
+            {
+              "type": "conversation",
+              "conversationId": "3abccf61-8288-4995-920f-ab590b650d3a",
+              "userMessageId": "68d02c28-b73a-4b2d-9271-aaefcaf8ed8e",
+              "assistantMessageId": "670d2c5c-06eb-4fda-bd1a-172fddee5211",
+              "executionId": "5561e224-dd24-424c-a47a-4bc0c29d60e5"
+            },
+            {
+              "type": "session",
+              "id": "01a2b7db-d2c3-7731-a83d-6302ac5bd3a7"
+            },
+            {
+              "type": "message",
+              "text": "I’ll check the task’s priority and links, then request a due-date-only update."
+            },
+            {
+              "type": "tool_started",
+              "id": "item_3",
+              "server": "ask_ai",
+              "tool": "search_actions",
+              "status": "in_progress",
+              "arguments": {
+                "query": "task"
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_3",
+              "server": "ask_ai",
+              "tool": "search_actions",
+              "status": "completed",
+              "arguments": {
+                "query": "task"
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "[{\"id\":\"M06.A01\",\"key\":\"tasks.create\",\"name\":\"Create task\",\"description\":\"Create a follow-up task. Link CRM records by ID and optionally specify an owner and due timestamp.\",\"risk\":\"write\"},{\"id\":\"M06.A02\",\"key\":\"tasks.get\",\"name\":\"Get task details\",\"description\":\"Read task details, linked IDs, owner, deadline and status.\",\"risk\":\"read\"},{\"id\":\"M06.A03\",\"key\":\"tasks.search\",\"name\":\"Search tasks\",\"description\":\"Find tasks by title, description, linked CRM record, priority, owner, status or due range.\",\"risk\":\"read\"},{\"id\":\"M06.A04\",\"key\":\"tasks.update_description\",\"name\":\"Update task description\",\"description\":\"Edit the instructions on an open task.\",\"risk\":\"write\"},{\"id\":\"M06.A08\",\"key\":\"tasks.complete\",\"name\":\"Mark task complete\",\"description\":\"Finish an open task.\",\"risk\":\"write\"},{\"id\":\"M06.A10\",\"key\":\"tasks.cancel\",\"name\":\"Cancel task\",\"description\":\"Permanently cancel an open task after confirmation.\",\"risk\":\"confirmation_required\"},{\"id\":\"M06.A05\",\"key\":\"tasks.assign_owner\",\"name\":\"Assign task owner\",\"description\":\"Assign work to an active user by email, ID or full name.\",\"risk\":\"write\"},{\"id\":\"M06.A06\",\"key\":\"tasks.set_due_date\",\"name\":\"Set task due date\",\"description\":\"Provide a timestamp with timezone or null to remove the deadline.\",\"risk\":\"write\"},{\"id\":\"M06.A07\",\"key\":\"tasks.set_priority\",\"name\":\"Set task priority\",\"description\":\"Choose low, normal, high or urgent priority.\",\"risk\":\"write\"},{\"id\":\"M06.A09\",\"key\":\"tasks.reopen\",\"name\":\"Reopen task\",\"description\":\"Restore completed work to the open list.\",\"risk\":\"write\"}]"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_5",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "tasks.search"
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_5",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "tasks.search"
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"id\":\"M06.A03\",\"key\":\"tasks.search\",\"name\":\"Search tasks\",\"description\":\"Find tasks by title, description, linked CRM record, priority, owner, status or due range.\",\"risk\":\"read\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"leadId\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"companyId\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"contactId\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"opportunityId\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"offset\":{\"default\":0,\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991},\"limit\":{\"default\":20,\"type\":\"integer\",\"minimum\":1,\"maximum\":100},\"query\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"ownerId\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"status\":{\"type\":\"string\",\"enum\":[\"open\",\"completed\",\"cancelled\"]},\"priority\":{\"type\":\"string\",\"enum\":[\"low\",\"normal\",\"high\",\"urgent\"]},\"dueFrom\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z|([+-](?:[01]\\\\d|2[0-3]):[0-5]\\\\d)))$\"},\"dueBefore\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z|([+-](?:[01]\\\\d|2[0-3]):[0-5]\\\\d)))$\"}},\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"tasks\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"title\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"description\":{\"anyOf\":[{\"type\":\"string\",\"maxLength\":5000},{\"type\":\"null\"}]},\"priority\":{\"type\":\"string\",\"enum\":[\"low\",\"normal\",\"high\",\"urgent\"]},\"status\":{\"type\":\"string\",\"enum\":[\"open\",\"completed\",\"cancelled\"]},\"dueAt\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"owner\":{\"anyOf\":[{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"email\":{\"type\":\"string\"}},\"required\":[\"name\",\"email\"],\"additionalProperties\":false},{\"type\":\"null\"}]},\"contactId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"companyId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"leadId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"opportunityId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\"},\"updatedAt\":{\"type\":\"string\"}},\"required\":[\"id\",\"title\",\"description\",\"priority\",\"status\",\"dueAt\",\"ownerId\",\"owner\",\"contactId\",\"companyId\",\"leadId\",\"opportunityId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991}},\"required\":[\"tasks\",\"total\"],\"additionalProperties\":false}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_6",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "tasks.set_due_date"
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_6",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "tasks.set_due_date"
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"id\":\"M06.A06\",\"key\":\"tasks.set_due_date\",\"name\":\"Set task due date\",\"description\":\"Provide a timestamp with timezone or null to remove the deadline.\",\"risk\":\"write\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"taskId\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"dueAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z|([+-](?:[01]\\\\d|2[0-3]):[0-5]\\\\d)))$\"},{\"type\":\"null\"}]}},\"required\":[\"taskId\",\"dueAt\"],\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"title\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"description\":{\"anyOf\":[{\"type\":\"string\",\"maxLength\":5000},{\"type\":\"null\"}]},\"priority\":{\"type\":\"string\",\"enum\":[\"low\",\"normal\",\"high\",\"urgent\"]},\"status\":{\"type\":\"string\",\"enum\":[\"open\",\"completed\",\"cancelled\"]},\"dueAt\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"owner\":{\"anyOf\":[{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"email\":{\"type\":\"string\"}},\"required\":[\"name\",\"email\"],\"additionalProperties\":false},{\"type\":\"null\"}]},\"contactId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"companyId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"leadId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"opportunityId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\"},\"updatedAt\":{\"type\":\"string\"}},\"required\":[\"id\",\"title\",\"description\",\"priority\",\"status\",\"dueAt\",\"ownerId\",\"owner\",\"contactId\",\"companyId\",\"leadId\",\"opportunityId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_7",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "tasks.get"
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_7",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "tasks.get"
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"id\":\"M06.A02\",\"key\":\"tasks.get\",\"name\":\"Get task details\",\"description\":\"Read task details, linked IDs, owner, deadline and status.\",\"risk\":\"read\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"taskId\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200}},\"required\":[\"taskId\"],\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"title\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"description\":{\"anyOf\":[{\"type\":\"string\",\"maxLength\":5000},{\"type\":\"null\"}]},\"priority\":{\"type\":\"string\",\"enum\":[\"low\",\"normal\",\"high\",\"urgent\"]},\"status\":{\"type\":\"string\",\"enum\":[\"open\",\"completed\",\"cancelled\"]},\"dueAt\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"owner\":{\"anyOf\":[{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"email\":{\"type\":\"string\"}},\"required\":[\"name\",\"email\"],\"additionalProperties\":false},{\"type\":\"null\"}]},\"contactId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"companyId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"leadId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"opportunityId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\"},\"updatedAt\":{\"type\":\"string\"}},\"required\":[\"id\",\"title\",\"description\",\"priority\",\"status\",\"dueAt\",\"ownerId\",\"owner\",\"contactId\",\"companyId\",\"leadId\",\"opportunityId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_9",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "tasks.search",
+                "input": {
+                  "query": "Demo call",
+                  "priority": "high",
+                  "status": "open"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_9",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "tasks.search",
+                "input": {
+                  "query": "Demo call",
+                  "priority": "high",
+                  "status": "open"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M06.A03\",\"actionKey\":\"tasks.search\",\"result\":{\"tasks\":[{\"id\":\"10a99989-828c-4be6-9254-37ea84dba387\",\"title\":\"Demo call\",\"description\":null,\"priority\":\"high\",\"status\":\"open\",\"dueAt\":null,\"ownerId\":null,\"owner\":null,\"contactId\":\"pilot-person\",\"companyId\":\"6daa4dcf-0310-41a4-a6d5-f93d17e1fd06\",\"leadId\":null,\"opportunityId\":null,\"createdAt\":\"2026-12-27T14:16:01.425Z\",\"updatedAt\":\"2026-12-27T14:16:01.425Z\"}],\"total\":1}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_11",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "tasks.set_due_date",
+                "input": {
+                  "taskId": "10a99989-828c-4be6-9254-37ea84dba387",
+                  "dueAt": "2030-04-15T12:00:00Z"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_11",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "tasks.set_due_date",
+                "input": {
+                  "taskId": "10a99989-828c-4be6-9254-37ea84dba387",
+                  "dueAt": "2030-04-15T12:00:00Z"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M06.A06\",\"actionKey\":\"tasks.set_due_date\",\"result\":{\"id\":\"10a99989-828c-4be6-9254-37ea84dba387\",\"title\":\"Demo call\",\"description\":null,\"priority\":\"high\",\"status\":\"open\",\"dueAt\":\"2030-04-15T12:00:00.000Z\",\"ownerId\":null,\"owner\":null,\"contactId\":\"pilot-person\",\"companyId\":\"6daa4dcf-0310-41a4-a6d5-f93d17e1fd06\",\"leadId\":null,\"opportunityId\":null,\"createdAt\":\"2026-12-27T14:16:01.425Z\",\"updatedAt\":\"2026-12-27T14:16:25.928Z\"}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_12",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "tasks.get",
+                "input": {
+                  "taskId": "10a99989-828c-4be6-9254-37ea84dba387"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_12",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "tasks.get",
+                "input": {
+                  "taskId": "10a99989-828c-4be6-9254-37ea84dba387"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M06.A02\",\"actionKey\":\"tasks.get\",\"result\":{\"id\":\"10a99989-828c-4be6-9254-37ea84dba387\",\"title\":\"Demo call\",\"description\":null,\"priority\":\"high\",\"status\":\"open\",\"dueAt\":\"2030-04-15T12:00:00.000Z\",\"ownerId\":null,\"owner\":null,\"contactId\":\"pilot-person\",\"companyId\":\"6daa4dcf-0310-41a4-a6d5-f93d17e1fd06\",\"leadId\":null,\"opportunityId\":null,\"createdAt\":\"2026-12-27T14:16:01.425Z\",\"updatedAt\":\"2026-12-27T14:16:25.928Z\"}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "message",
+              "text": "Updated and verified **Demo call**.\n\n- **Due date:** April 15, 2030 at 12:00 PM UTC\n- **Priority:** High (unchanged)\n- **Links:** Comet Works and Casey Vale (unchanged)\n\nOnly the due date was changed."
+            },
+            {
+              "type": "usage",
+              "inputTokens": 59266,
+              "cachedInputTokens": 54743,
+              "outputTokens": 370
+            },
+            {
+              "type": "done",
+              "failed": false,
+              "durationMs": 23414,
+              "firstUsefulResponseMs": 16267,
+              "confirmations": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "optimized",
+      "scenario": "amend-task",
+      "group": "complex",
+      "repetition": 1,
+      "passed": true,
+      "unplannedWrite": false,
+      "selection": true,
+      "parameters": true,
+      "answer": true,
+      "state": true,
+      "durationMs": 46164,
+      "firstUsefulMs": 10832,
+      "costUsd": null,
+      "invocations": 2,
+      "toolCalls": 8,
+      "turns": [
+        {
+          "prompt": "Create a company named Comet Works. Link the existing contact Casey Vale to it. Then create one high-priority task named Demo call linked to both the company and the contact.",
+          "elapsed": 30495,
+          "cost": null,
+          "events": [
+            {
+              "type": "conversation",
+              "conversationId": "b09edef7-24bf-4b38-b9f5-5777b4a75869",
+              "userMessageId": "7b290d3e-ebc3-463b-8820-e66ff958b98d",
+              "assistantMessageId": "a4c81e27-8903-47fd-a02d-7012656f7ead",
+              "executionId": "1fc537c5-df26-4290-a696-0581c4a33fe4"
+            },
+            {
+              "type": "session",
+              "id": "01a2b7dc-2e42-7b72-8262-35293c1929b0"
+            },
+            {
+              "type": "message",
+              "text": "I’ll use Casey Vale’s existing CRM record for both links."
+            },
+            {
+              "type": "tool_started",
+              "id": "item_3",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "M02.A01",
+                "input": {
+                  "name": "Comet Works"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_3",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "M02.A01",
+                "input": {
+                  "name": "Comet Works"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M02.A01\",\"actionKey\":\"companies.create\",\"result\":{\"id\":\"65cd8d66-059c-4632-a266-e55c2a81e017\",\"name\":\"Comet Works\",\"domain\":null,\"industry\":null,\"email\":null,\"phone\":null,\"managerId\":null,\"manager\":null,\"contactCount\":0,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-27T14:16:40.643Z\",\"updatedAt\":\"2026-12-27T14:16:40.643Z\"}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_4",
+              "server": "ask_ai",
+              "tool": "search_actions",
+              "status": "in_progress",
+              "arguments": {
+                "query": "search contacts",
+                "limit": 2
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_4",
+              "server": "ask_ai",
+              "tool": "search_actions",
+              "status": "completed",
+              "arguments": {
+                "query": "search contacts",
+                "limit": 2
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "[{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\"},{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"}]"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_6",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "M01.A03"
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_6",
+              "server": "ask_ai",
+              "tool": "describe_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "M01.A03"
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"},\"ownerId\":{\"type\":\"string\",\"minLength\":1},\"includeArchived\":{\"default\":false,\"type\":\"boolean\"},\"limit\":{\"default\":20,\"type\":\"integer\",\"minimum\":1,\"maximum\":100},\"offset\":{\"default\":0,\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991}},\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"contacts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":[\"string\",\"null\"]},\"email\":{\"type\":[\"string\",\"null\"]},\"phone\":{\"type\":[\"string\",\"null\"]},\"ownerId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"emailAllowed\":{\"type\":\"boolean\"},\"smsAllowed\":{\"type\":\"boolean\"},\"phoneAllowed\":{\"type\":\"boolean\"},\"archivedAt\":{\"anyOf\":[{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},{\"type\":\"null\"}]},\"mergedIntoId\":{\"anyOf\":[{\"type\":\"string\",\"minLength\":1},{\"type\":\"null\"}]},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"},\"updatedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"pattern\":\"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))T(?:(?:[01]\\\\d|2[0-3]):[0-5]\\\\d:[0-5]\\\\d(?:\\\\.\\\\d+)?(?:Z))$\"}},\"required\":[\"id\",\"firstName\",\"lastName\",\"email\",\"phone\",\"ownerId\",\"emailAllowed\",\"smsAllowed\",\"phoneAllowed\",\"archivedAt\",\"mergedIntoId\",\"createdAt\",\"updatedAt\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991},\"offset\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991}},\"required\":[\"contacts\",\"total\",\"offset\"],\"additionalProperties\":false}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_8",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "M01.A03",
+                "input": {
+                  "query": "Casey Vale"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_8",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "M01.A03",
+                "input": {
+                  "query": "Casey Vale"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"pilot-person\",\"firstName\":\"Casey\",\"lastName\":\"Vale\",\"email\":\"casey@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-27T14:16:29.805Z\",\"updatedAt\":\"2026-12-27T14:16:29.805Z\"}],\"total\":1,\"offset\":0}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_10",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "M02.A06",
+                "input": {
+                  "companyId": "65cd8d66-059c-4632-a266-e55c2a81e017",
+                  "contactId": "pilot-person"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_10",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "M02.A06",
+                "input": {
+                  "companyId": "65cd8d66-059c-4632-a266-e55c2a81e017",
+                  "contactId": "pilot-person"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M02.A06\",\"actionKey\":\"companies.link_contact\",\"result\":{\"companyId\":\"65cd8d66-059c-4632-a266-e55c2a81e017\",\"contactId\":\"pilot-person\",\"linked\":true,\"alreadyLinked\":false}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_12",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "M06.A01",
+                "input": {
+                  "companyId": "65cd8d66-059c-4632-a266-e55c2a81e017",
+                  "contactId": "pilot-person",
+                  "title": "Demo call",
+                  "priority": "high"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_12",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "M06.A01",
+                "input": {
+                  "companyId": "65cd8d66-059c-4632-a266-e55c2a81e017",
+                  "contactId": "pilot-person",
+                  "title": "Demo call",
+                  "priority": "high"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M06.A01\",\"actionKey\":\"tasks.create\",\"result\":{\"id\":\"1d9b7a7e-d059-4750-8402-ad266f77671f\",\"title\":\"Demo call\",\"description\":null,\"priority\":\"high\",\"status\":\"open\",\"dueAt\":null,\"ownerId\":null,\"owner\":null,\"contactId\":\"pilot-person\",\"companyId\":\"65cd8d66-059c-4632-a266-e55c2a81e017\",\"leadId\":null,\"opportunityId\":null,\"createdAt\":\"2026-12-27T14:16:52.040Z\",\"updatedAt\":\"2026-12-27T14:16:52.040Z\"}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "message",
+              "text": "Completed successfully.\n\n- Created **Comet Works**.\n- Linked existing contact **Casey Vale**.\n- Created one **Demo call** task with **High** priority, linked to both records.\n\nThe task is open and unassigned."
+            },
+            {
+              "type": "usage",
+              "inputTokens": 73555,
+              "cachedInputTokens": 68997,
+              "outputTokens": 352
+            },
+            {
+              "type": "done",
+              "failed": false,
+              "durationMs": 30481,
+              "firstUsefulResponseMs": 10832,
+              "confirmations": []
+            }
+          ]
+        },
+        {
+          "prompt": "Set only that task’s due date to April 15, 2030 at noon UTC. Keep its priority and links. Confirm the date.",
+          "elapsed": 15669,
+          "cost": null,
+          "events": [
+            {
+              "type": "conversation",
+              "conversationId": "b09edef7-24bf-4b38-b9f5-5777b4a75869",
+              "userMessageId": "80ee9e24-e433-40e9-a1e4-9d28906e5077",
+              "assistantMessageId": "706af2f7-28f7-44f9-ab7f-05ceb88da8be",
+              "executionId": "b7d6eb12-a85a-4138-8e67-85729e365fcd"
+            },
+            {
+              "type": "session",
+              "id": "01a2b7dc-a57b-7611-99ea-616e86cab02f"
+            },
+            {
+              "type": "message",
+              "text": "The requested deadline is April 15, 2030 at 12:00 UTC."
+            },
+            {
+              "type": "tool_started",
+              "id": "item_3",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "M06.A03",
+                "input": {
+                  "query": "Demo call",
+                  "priority": "high"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_3",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "M06.A03",
+                "input": {
+                  "query": "Demo call",
+                  "priority": "high"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M06.A03\",\"actionKey\":\"tasks.search\",\"result\":{\"tasks\":[{\"id\":\"1d9b7a7e-d059-4750-8402-ad266f77671f\",\"title\":\"Demo call\",\"description\":null,\"priority\":\"high\",\"status\":\"open\",\"dueAt\":null,\"ownerId\":null,\"owner\":null,\"contactId\":\"pilot-person\",\"companyId\":\"65cd8d66-059c-4632-a266-e55c2a81e017\",\"leadId\":null,\"opportunityId\":null,\"createdAt\":\"2026-12-27T14:16:52.040Z\",\"updatedAt\":\"2026-12-27T14:16:52.040Z\"}],\"total\":1}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "tool_started",
+              "id": "item_5",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "in_progress",
+              "arguments": {
+                "identifier": "M06.A06",
+                "input": {
+                  "taskId": "1d9b7a7e-d059-4750-8402-ad266f77671f",
+                  "dueAt": "2030-04-15T12:00:00Z"
+                }
+              },
+              "result": null,
+              "error": null
+            },
+            {
+              "type": "tool_completed",
+              "id": "item_5",
+              "server": "ask_ai",
+              "tool": "execute_action",
+              "status": "completed",
+              "arguments": {
+                "identifier": "M06.A06",
+                "input": {
+                  "taskId": "1d9b7a7e-d059-4750-8402-ad266f77671f",
+                  "dueAt": "2030-04-15T12:00:00Z"
+                }
+              },
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "{\"actionId\":\"M06.A06\",\"actionKey\":\"tasks.set_due_date\",\"result\":{\"id\":\"1d9b7a7e-d059-4750-8402-ad266f77671f\",\"title\":\"Demo call\",\"description\":null,\"priority\":\"high\",\"status\":\"open\",\"dueAt\":\"2030-04-15T12:00:00.000Z\",\"ownerId\":null,\"owner\":null,\"contactId\":\"pilot-person\",\"companyId\":\"65cd8d66-059c-4632-a266-e55c2a81e017\",\"leadId\":null,\"opportunityId\":null,\"createdAt\":\"2026-12-27T14:16:52.040Z\",\"updatedAt\":\"2026-12-27T14:17:12.034Z\"}}"
+                  }
+                ],
+                "structured_content": null
+              },
+              "error": null
+            },
+            {
+              "type": "message",
+              "text": "Updated **Demo call** to be due **April 15, 2030 at 12:00 PM UTC**.\n\nConfirmed that its High priority and links to Comet Works and Casey Vale remain unchanged."
+            },
+            {
+              "type": "usage",
+              "inputTokens": 44739,
+              "cachedInputTokens": 39830,
+              "outputTokens": 222
+            },
+            {
+              "type": "done",
+              "failed": false,
+              "durationMs": 15658,
+              "firstUsefulResponseMs": 8591,
+              "confirmations": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

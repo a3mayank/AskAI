@@ -1,0 +1,700 @@
+{
+  "traces": [
+    {
+      "prompt": "Add a note saying \"Buyer prefers morning calls\" to Morgan Lane and create and apply the VIP tag to that contact.",
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "8e56ee56-b50c-4ecb-bcb3-220b3c1506c4",
+          "userMessageId": "2aa8acdf-b0fa-4a9d-b65d-69c3d7c15d86",
+          "assistantMessageId": "155e22cc-2244-46c7-a3f3-35b32928d3a6",
+          "executionId": "77709818-0b5d-44f0-80ff-ede122c230cc"
+        },
+        {
+          "type": "session",
+          "id": "01a2b6b3-ea7f-7c22-874b-7494aa264194"
+        },
+        {
+          "type": "tool_started",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "in_progress",
+          "arguments": {
+            "query": "find existing tags"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_4",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "in_progress",
+          "arguments": {
+            "query": "find search contacts by name"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "in_progress",
+          "arguments": {
+            "query": "create tag"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_4",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "completed",
+          "arguments": {
+            "query": "find search contacts by name"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\"},{\"id\":\"M02.A03\",\"key\":\"companies.search\",\"name\":\"Search companies\",\"description\":\"Find companies by name, domain, email, industry, phone, linked contact ID or account manager. Resolve a business account ID and see who manages it.\",\"risk\":\"read\"},{\"id\":\"M03.A03\",\"key\":\"leads.search\",\"name\":\"Search leads\",\"description\":\"Find prospects by name, email, phone, status, source, owner ID, contact ID, company ID, creation range or minimum score.\",\"risk\":\"read\"},{\"id\":\"M04.A03\",\"key\":\"opportunities.search\",\"name\":\"Search opportunities\",\"description\":\"Find deals by name, lead, owner, pipeline, stage or outcome.\",\"risk\":\"read\"},{\"id\":\"M06.A03\",\"key\":\"tasks.search\",\"name\":\"Search tasks\",\"description\":\"Find tasks by title, description, linked CRM record, priority, owner, status or due range.\",\"risk\":\"read\"},{\"id\":\"M07.A03\",\"key\":\"notes.search\",\"name\":\"Search notes\",\"description\":\"Find notes by text, pin state or linked record. Pinned notes appear first.\",\"risk\":\"read\"},{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"},{\"id\":\"M01.A02\",\"key\":\"contacts.get\",\"name\":\"Get contact details\",\"description\":\"Retrieve a contact profile by ID, including owner and communication preferences.\",\"risk\":\"read\"},{\"id\":\"M01.A04\",\"key\":\"contacts.update\",\"name\":\"Update contact details\",\"description\":\"Change a contact name, email or phone.\",\"risk\":\"write\"},{\"id\":\"M01.A05\",\"key\":\"contacts.archive\",\"name\":\"Archive contact\",\"description\":\"Archive a contact and exclude it from active contact searches.\",\"risk\":\"confirmation_required\"}]"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "completed",
+          "arguments": {
+            "query": "create tag"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"M08.A01\",\"key\":\"tags.create\",\"name\":\"Create tag\",\"description\":\"Create a case-insensitive unique label with optional #RRGGBB hex color.\",\"risk\":\"write\"},{\"id\":\"M05.A01\",\"key\":\"pipelines.create\",\"name\":\"Create pipeline\",\"description\":\"Create a sales pipeline with optional ordered stage names.\",\"risk\":\"write\"},{\"id\":\"M01.A01\",\"key\":\"contacts.create\",\"name\":\"Create contact\",\"description\":\"Create a CRM contact with name, email and phone.\",\"risk\":\"write\"},{\"id\":\"M02.A01\",\"key\":\"companies.create\",\"name\":\"Create company\",\"description\":\"Create a business account by name. Manager is unassigned by default. Use the returned company ID to link contacts.\",\"risk\":\"write\"},{\"id\":\"M03.A01\",\"key\":\"leads.create\",\"name\":\"Create lead\",\"description\":\"Capture a new sales prospect by name with optional source, contact ID and company ID.\",\"risk\":\"write\"},{\"id\":\"M04.A01\",\"key\":\"opportunities.create\",\"name\":\"Create opportunity\",\"description\":\"Create a standalone deal. For a lead use leads.convert instead.\",\"risk\":\"write\"},{\"id\":\"M04.A05\",\"key\":\"opportunities.move_stage\",\"name\":\"Move opportunity to stage\",\"description\":\"Move an open deal to an active pipeline stage by stage ID.\",\"risk\":\"write\"},{\"id\":\"M05.A06\",\"key\":\"pipelines.add_stage\",\"name\":\"Add pipeline stage\",\"description\":\"Append a stage with an optional percentage probability.\",\"risk\":\"write\"},{\"id\":\"M05.A07\",\"key\":\"pipelines.rename_stage\",\"name\":\"Rename pipeline stage\",\"description\":\"Change a stage name within this pipeline.\",\"risk\":\"write\"},{\"id\":\"M05.A08\",\"key\":\"pipelines.reorder_stages\",\"name\":\"Reorder pipeline stages\",\"description\":\"Supply every stage ID exactly once in desired order.\",\"risk\":\"write\"}]"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "completed",
+          "arguments": {
+            "query": "find existing tags"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"M08.A02\",\"key\":\"tags.list\",\"name\":\"List tags\",\"description\":\"Find labels by name or attached record, with usage counts.\",\"risk\":\"read\"},{\"id\":\"M08.A01\",\"key\":\"tags.create\",\"name\":\"Create tag\",\"description\":\"Create a case-insensitive unique label with optional #RRGGBB hex color.\",\"risk\":\"write\"},{\"id\":\"M08.A03\",\"key\":\"tags.rename\",\"name\":\"Rename tag\",\"description\":\"Change a label on every linked record.\",\"risk\":\"write\"},{\"id\":\"M08.A04\",\"key\":\"tags.set_color\",\"name\":\"Set tag color\",\"description\":\"Set a tag color using a six-digit hex code starting with #.\",\"risk\":\"write\"},{\"id\":\"M08.A05\",\"key\":\"tags.delete_unused\",\"name\":\"Delete unused tag\",\"description\":\"Delete a label with no linked records after review.\",\"risk\":\"confirmation_required\"},{\"id\":\"M08.A06\",\"key\":\"tags.apply\",\"name\":\"Apply tag to record\",\"description\":\"Add a label once to a CRM record using its singular recordType and ID.\",\"risk\":\"write\"},{\"id\":\"M08.A07\",\"key\":\"tags.remove\",\"name\":\"Remove tag from record\",\"description\":\"Remove a single assignment and retain the tag.\",\"risk\":\"write\"},{\"id\":\"M08.A08\",\"key\":\"tags.list_records\",\"name\":\"List records with tag\",\"description\":\"Show names, types and IDs of records with this label, optionally by type.\",\"risk\":\"read\"},{\"id\":\"M08.A09\",\"key\":\"tags.merge\",\"name\":\"Merge tags\",\"description\":\"Move assignments to the target without duplicates, then delete the source after review.\",\"risk\":\"confirmation_required\"},{\"id\":\"M08.A10\",\"key\":\"tags.usage\",\"name\":\"View tag usage counts\",\"description\":\"Count tag applications by CRM record type and in total.\",\"risk\":\"read\"}]"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_7",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "tags.list",
+            "input": {
+              "name": "VIP"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_7",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "failed",
+          "arguments": {
+            "identifier": "tags.list",
+            "input": {
+              "name": "VIP"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"status\":400,\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Action parameters are invalid\",\"details\":[{\"code\":\"unrecognized_keys\",\"keys\":[\"name\"],\"path\":[],\"message\":\"Unrecognized key: \\\"name\\\"\"}]}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Morgan Lane"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "contacts.search",
+            "input": {
+              "query": "Morgan Lane"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M01.A03\",\"actionKey\":\"contacts.search\",\"result\":{\"contacts\":[{\"id\":\"825785da-972e-44bc-804f-cd108ced3314\",\"firstName\":\"Morgan\",\"lastName\":\"Lane\",\"email\":\"morgan@example.test\",\"phone\":null,\"ownerId\":null,\"emailAllowed\":true,\"smsAllowed\":true,\"phoneAllowed\":true,\"archivedAt\":null,\"mergedIntoId\":null,\"createdAt\":\"2026-12-27T08:52:53.474Z\",\"updatedAt\":\"2026-12-27T08:52:53.474Z\"}],\"total\":1,\"offset\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_10",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "tags.list"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_10",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "tags.list"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\":\"M08.A02\",\"key\":\"tags.list\",\"name\":\"List tags\",\"description\":\"Find labels by name or attached record, with usage counts.\",\"risk\":\"read\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"offset\":{\"default\":0,\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991},\"limit\":{\"default\":20,\"type\":\"integer\",\"minimum\":1,\"maximum\":100},\"query\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"record\":{\"type\":\"object\",\"properties\":{\"recordType\":{\"type\":\"string\",\"enum\":[\"contact\",\"company\",\"lead\",\"opportunity\",\"pipeline\",\"stage\",\"task\"]},\"recordId\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200}},\"required\":[\"recordType\",\"recordId\"],\"additionalProperties\":false}},\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"tags\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"name\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"color\":{\"type\":\"string\",\"pattern\":\"^#[0-9a-fA-F]{6}$\"},\"_count\":{\"type\":\"object\",\"properties\":{\"links\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991}},\"required\":[\"links\"],\"additionalProperties\":false}},\"required\":[\"id\",\"name\",\"color\",\"_count\"],\"additionalProperties\":false}},\"total\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991}},\"required\":[\"tags\",\"total\"],\"additionalProperties\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_12",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "tags.list",
+            "input": {
+              "query": "VIP"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_12",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "tags.list",
+            "input": {
+              "query": "VIP"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M08.A02\",\"actionKey\":\"tags.list\",\"result\":{\"tags\":[],\"total\":0}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_14",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "tags.create"
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_14",
+          "server": "ask_ai",
+          "tool": "describe_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "tags.create"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\":\"M08.A01\",\"key\":\"tags.create\",\"name\":\"Create tag\",\"description\":\"Create a case-insensitive unique label with optional #RRGGBB hex color.\",\"risk\":\"write\",\"inputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"color\":{\"type\":\"string\",\"pattern\":\"^#[0-9a-fA-F]{6}$\"}},\"required\":[\"name\"],\"additionalProperties\":false},\"outputSchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"name\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200},\"color\":{\"type\":\"string\",\"pattern\":\"^#[0-9a-fA-F]{6}$\"},\"_count\":{\"type\":\"object\",\"properties\":{\"links\":{\"type\":\"integer\",\"minimum\":-9007199254740991,\"maximum\":9007199254740991}},\"required\":[\"links\"],\"additionalProperties\":false}},\"required\":[\"id\",\"name\",\"color\",\"_count\"],\"additionalProperties\":false}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_16",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "tags.create",
+            "input": {
+              "name": "VIP"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_16",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "tags.create",
+            "input": {
+              "name": "VIP"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M08.A01\",\"actionKey\":\"tags.create\",\"result\":{\"id\":\"5bd7818d-0d83-433b-8fe5-5fa60721a177\",\"name\":\"VIP\",\"color\":\"#64748b\",\"_count\":{\"links\":0}}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_18",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "notes.create",
+            "input": {
+              "body": "Buyer prefers morning calls",
+              "record": {
+                "recordType": "contact",
+                "recordId": "825785da-972e-44bc-804f-cd108ced3314"
+              }
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_18",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "notes.create",
+            "input": {
+              "body": "Buyer prefers morning calls",
+              "record": {
+                "recordType": "contact",
+                "recordId": "825785da-972e-44bc-804f-cd108ced3314"
+              }
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M07.A01\",\"actionKey\":\"notes.create\",\"result\":{\"id\":\"04854789-fbb5-4955-ac47-f9c19c918d19\",\"body\":\"Buyer prefers morning calls\",\"version\":1,\"pinned\":false,\"createdAt\":\"2026-12-27T08:53:14.982Z\",\"updatedAt\":\"2026-12-27T08:53:14.982Z\",\"links\":[{\"recordType\":\"contact\",\"recordId\":\"825785da-972e-44bc-804f-cd108ced3314\",\"recordName\":\"Morgan Lane\"}]}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_20",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "tags.apply",
+            "input": {
+              "tagId": "5bd7818d-0d83-433b-8fe5-5fa60721a177",
+              "recordType": "contact",
+              "recordId": "825785da-972e-44bc-804f-cd108ced3314"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_20",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "tags.apply",
+            "input": {
+              "tagId": "5bd7818d-0d83-433b-8fe5-5fa60721a177",
+              "recordType": "contact",
+              "recordId": "825785da-972e-44bc-804f-cd108ced3314"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M08.A06\",\"actionKey\":\"tags.apply\",\"result\":{\"id\":\"5bd7818d-0d83-433b-8fe5-5fa60721a177\",\"name\":\"VIP\",\"color\":\"#64748b\",\"_count\":{\"links\":1}}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Added the note “Buyer prefers morning calls” to Morgan Lane, created the VIP tag, and applied it to the contact."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 131195,
+          "cachedInputTokens": 124077,
+          "outputTokens": 560
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 26471,
+          "firstUsefulResponseMs": 12058,
+          "confirmations": []
+        }
+      ]
+    },
+    {
+      "prompt": "Pin that note and change that tag color to #4361ee.",
+      "events": [
+        {
+          "type": "conversation",
+          "conversationId": "8e56ee56-b50c-4ecb-bcb3-220b3c1506c4",
+          "userMessageId": "12d76571-d1fc-4ece-ae58-f7afa7e73986",
+          "assistantMessageId": "065b394b-1e1f-44d9-85a4-e6cde188d041",
+          "executionId": "d7df554c-2d05-4395-9be0-ef3c519c9ccf"
+        },
+        {
+          "type": "session",
+          "id": "01a2b6b4-5105-7d93-971f-51c07cee39ff"
+        },
+        {
+          "type": "tool_started",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M07.A08",
+            "input": {
+              "noteId": "Morgan Lane note: Buyer prefers morning calls"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_2",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "failed",
+          "arguments": {
+            "identifier": "M07.A08",
+            "input": {
+              "noteId": "Morgan Lane note: Buyer prefers morning calls"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"status\":400,\"error\":{\"code\":\"RECORD_NOT_FOUND\",\"message\":\"Note not found\"}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "in_progress",
+          "arguments": {
+            "query": "find/search notes and tags by text/name",
+            "limit": 20
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_3",
+          "server": "ask_ai",
+          "tool": "search_actions",
+          "status": "completed",
+          "arguments": {
+            "query": "find/search notes and tags by text/name",
+            "limit": 20
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "[{\"id\":\"M07.A03\",\"key\":\"notes.search\",\"name\":\"Search notes\",\"description\":\"Find notes by text, pin state or linked record. Pinned notes appear first.\",\"risk\":\"read\"},{\"id\":\"M02.A03\",\"key\":\"companies.search\",\"name\":\"Search companies\",\"description\":\"Find companies by name, domain, email, industry, phone, linked contact ID or account manager. Resolve a business account ID and see who manages it.\",\"risk\":\"read\"},{\"id\":\"M01.A03\",\"key\":\"contacts.search\",\"name\":\"Search contacts\",\"description\":\"Find contacts by name, email, phone, owner, or archive status; supports pagination.\",\"risk\":\"read\"},{\"id\":\"M03.A03\",\"key\":\"leads.search\",\"name\":\"Search leads\",\"description\":\"Find prospects by name, email, phone, status, source, owner ID, contact ID, company ID, creation range or minimum score.\",\"risk\":\"read\"},{\"id\":\"M04.A03\",\"key\":\"opportunities.search\",\"name\":\"Search opportunities\",\"description\":\"Find deals by name, lead, owner, pipeline, stage or outcome.\",\"risk\":\"read\"},{\"id\":\"M08.A02\",\"key\":\"tags.list\",\"name\":\"List tags\",\"description\":\"Find labels by name or attached record, with usage counts.\",\"risk\":\"read\"},{\"id\":\"M08.A03\",\"key\":\"tags.rename\",\"name\":\"Rename tag\",\"description\":\"Change a label on every linked record.\",\"risk\":\"write\"},{\"id\":\"M08.A08\",\"key\":\"tags.list_records\",\"name\":\"List records with tag\",\"description\":\"Show names, types and IDs of records with this label, optionally by type.\",\"risk\":\"read\"},{\"id\":\"M06.A03\",\"key\":\"tasks.search\",\"name\":\"Search tasks\",\"description\":\"Find tasks by title, description, linked CRM record, priority, owner, status or due range.\",\"risk\":\"read\"},{\"id\":\"M07.A02\",\"key\":\"notes.get\",\"name\":\"Get note\",\"description\":\"Read current note text, version, pin and linked records.\",\"risk\":\"read\"},{\"id\":\"M08.A10\",\"key\":\"tags.usage\",\"name\":\"View tag usage counts\",\"description\":\"Count tag applications by CRM record type and in total.\",\"risk\":\"read\"},{\"id\":\"M07.A01\",\"key\":\"notes.create\",\"name\":\"Create note\",\"description\":\"Write a note, optionally linked to one CRM record using its singular recordType and ID.\",\"risk\":\"write\"},{\"id\":\"M07.A04\",\"key\":\"notes.update\",\"name\":\"Update note\",\"description\":\"Replace text, saving a revision. Supply expectedVersion to protect concurrent edits.\",\"risk\":\"write\"},{\"id\":\"M07.A05\",\"key\":\"notes.delete\",\"name\":\"Delete note\",\"description\":\"Permanently delete a note, links and revisions after confirmation.\",\"risk\":\"confirmation_required\"},{\"id\":\"M07.A07\",\"key\":\"notes.detach\",\"name\":\"Detach note from record\",\"description\":\"Remove one record link while retaining the note and other links.\",\"risk\":\"write\"},{\"id\":\"M07.A08\",\"key\":\"notes.pin\",\"name\":\"Pin note\",\"description\":\"Set whether a note appears first in search results.\",\"risk\":\"write\"},{\"id\":\"M07.A09\",\"key\":\"notes.unpin\",\"name\":\"Unpin note\",\"description\":\"Set whether a note appears first in search results.\",\"risk\":\"write\"},{\"id\":\"M07.A10\",\"key\":\"notes.history\",\"name\":\"View note revision history\",\"description\":\"Show saved text versions newest first with timestamps.\",\"risk\":\"read\"},{\"id\":\"M08.A06\",\"key\":\"tags.apply\",\"name\":\"Apply tag to record\",\"description\":\"Add a label once to a CRM record using its singular recordType and ID.\",\"risk\":\"write\"},{\"id\":\"M08.A07\",\"key\":\"tags.remove\",\"name\":\"Remove tag from record\",\"description\":\"Remove a single assignment and retain the tag.\",\"risk\":\"write\"}]"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M08.A02",
+            "input": {
+              "query": "VIP",
+              "limit": 20
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_5",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M08.A02",
+            "input": {
+              "query": "VIP",
+              "limit": 20
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M08.A02\",\"actionKey\":\"tags.list\",\"result\":{\"tags\":[{\"id\":\"5bd7818d-0d83-433b-8fe5-5fa60721a177\",\"name\":\"VIP\",\"color\":\"#64748b\",\"_count\":{\"links\":1}}],\"total\":1}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M07.A03",
+            "input": {
+              "query": "Buyer prefers morning calls",
+              "limit": 20
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_6",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M07.A03",
+            "input": {
+              "query": "Buyer prefers morning calls",
+              "limit": 20
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M07.A03\",\"actionKey\":\"notes.search\",\"result\":{\"notes\":[{\"id\":\"04854789-fbb5-4955-ac47-f9c19c918d19\",\"body\":\"Buyer prefers morning calls\",\"version\":1,\"pinned\":false,\"createdAt\":\"2026-12-27T08:53:14.982Z\",\"updatedAt\":\"2026-12-27T08:53:14.982Z\",\"links\":[{\"recordType\":\"contact\",\"recordId\":\"825785da-972e-44bc-804f-cd108ced3314\",\"recordName\":\"Morgan Lane\"}]}],\"total\":1}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M07.A08",
+            "input": {
+              "noteId": "04854789-fbb5-4955-ac47-f9c19c918d19"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_8",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M07.A08",
+            "input": {
+              "noteId": "04854789-fbb5-4955-ac47-f9c19c918d19"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M07.A08\",\"actionKey\":\"notes.pin\",\"result\":{\"id\":\"04854789-fbb5-4955-ac47-f9c19c918d19\",\"body\":\"Buyer prefers morning calls\",\"version\":1,\"pinned\":true,\"createdAt\":\"2026-12-27T08:53:14.982Z\",\"updatedAt\":\"2026-12-27T08:53:35.529Z\",\"links\":[{\"recordType\":\"contact\",\"recordId\":\"825785da-972e-44bc-804f-cd108ced3314\",\"recordName\":\"Morgan Lane\"}]}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "tool_started",
+          "id": "item_9",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "in_progress",
+          "arguments": {
+            "identifier": "M08.A04",
+            "input": {
+              "tagId": "5bd7818d-0d83-433b-8fe5-5fa60721a177",
+              "color": "#4361ee"
+            }
+          },
+          "result": null,
+          "error": null
+        },
+        {
+          "type": "tool_completed",
+          "id": "item_9",
+          "server": "ask_ai",
+          "tool": "execute_action",
+          "status": "completed",
+          "arguments": {
+            "identifier": "M08.A04",
+            "input": {
+              "tagId": "5bd7818d-0d83-433b-8fe5-5fa60721a177",
+              "color": "#4361ee"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"actionId\":\"M08.A04\",\"actionKey\":\"tags.set_color\",\"result\":{\"id\":\"5bd7818d-0d83-433b-8fe5-5fa60721a177\",\"name\":\"VIP\",\"color\":\"#4361ee\",\"_count\":{\"links\":1}}}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null
+        },
+        {
+          "type": "message",
+          "text": "Pinned the “Buyer prefers morning calls” note on Morgan Lane and changed the VIP tag color to `#4361ee`."
+        },
+        {
+          "type": "usage",
+          "inputTokens": 53018,
+          "cachedInputTokens": 47787,
+          "outputTokens": 397
+        },
+        {
+          "type": "done",
+          "failed": false,
+          "durationMs": 17698,
+          "firstUsefulResponseMs": 12064,
+          "confirmations": []
+        }
+      ]
+    }
+  ]
+}
